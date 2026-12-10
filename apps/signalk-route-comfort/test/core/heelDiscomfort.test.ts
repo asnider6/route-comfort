@@ -3,7 +3,7 @@ import { HEEL_LABEL, HEEL_SOURCE, heelDiscomfort } from "../../src/core/heelDisc
 import type { Discomfort } from "../../src/core/discomfort";
 import type { SailAtSegment } from "../../src/core/sailPlan";
 import { MODERATE, type Thresholds } from "../../src/core/thresholds";
-import { degToRad, knToMps, radToDeg } from "../../src/core/units";
+import { degToRad, knToMps, radToDeg } from "@route-comfort/kernel";
 import { record, type RecordOverrides } from "../helpers/records";
 import { sailFor } from "../helpers/sailRecords";
 

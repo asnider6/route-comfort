@@ -4,7 +4,7 @@
  */
 import { routeSummaries } from "../core/assess";
 import { withTimeDifferences, type DepartureSummary } from "../core/departure";
-import type { LatLon } from "../core/types";
+import type { LatLon } from "@route-comfort/kernel";
 import type { ForecastMeta } from "../sources/SeaStateSource";
 import {
   advisoryText,

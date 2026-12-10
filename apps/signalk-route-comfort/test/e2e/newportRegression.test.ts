@@ -15,7 +15,7 @@ import { defaultSailPlanConfig, isHeelSailing } from "../../src/core/sailPlan";
 import { recordFor, segmentHazards } from "../../src/core/report";
 import { segmentMaxLengthM } from "../../src/core/segment";
 import { resolveThresholds } from "../../src/core/thresholds";
-import { knToMps } from "../../src/core/units";
+import { knToMps } from "@route-comfort/kernel";
 import { apparentWind } from "../../src/core/wind";
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { assessment } from "../helpers/assessment";

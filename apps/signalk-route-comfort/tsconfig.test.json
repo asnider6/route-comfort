@@ -7,5 +7,12 @@
     "allowImportingTsExtensions": true
   },
   "include": ["test", "scripts", "web", "vitest.config.mts"],
-  "references": [{ "path": "." }]
+  "references": [
+    {
+      "path": "."
+    },
+    {
+      "path": "../../packages/kernel"
+    }
+  ]
 }

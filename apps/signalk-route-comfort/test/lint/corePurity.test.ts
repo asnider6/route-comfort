@@ -2,23 +2,26 @@ import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 
 /**
- * The core-purity rule is the only automatic guard on "src/core never touches Signal K,
+ * The purity rule is the only automatic guard on "pure source never touches Signal K,
  * the network, the filesystem or the clock". These tests lint snippets as if they were a
- * core file, so a gap in the rule shows up as a failing test.
+ * file in each pure location, so a gap in the rule shows up as a failing test.
  */
 const eslint = new ESLint();
-// An existing core file, so the type-aware parser accepts the path; its text is replaced.
-const CORE_FILE = "apps/signalk-route-comfort/src/core/units.ts";
+// An existing file in each pure location, so the type-aware parser accepts the path; its text is replaced.
+const PURE_FILES = [
+  ["the app core", "apps/signalk-route-comfort/src/core/assess.ts"],
+  ["the kernel package", "packages/kernel/src/units.ts"],
+] as const;
 
-async function errorsFor(code: string): Promise<string[]> {
-  const [result] = await eslint.lintText(code, { filePath: CORE_FILE });
+async function errorsFor(code: string, filePath: string): Promise<string[]> {
+  const [result] = await eslint.lintText(code, { filePath });
   return (result?.messages ?? [])
     .filter((m) => m.severity === 2)
     .filter((m) => m.ruleId?.startsWith("no-restricted") || m.ruleId === "@typescript-eslint/no-require-imports")
     .map((m) => `${m.ruleId ?? "parse"}: ${m.message}`);
 }
 
-describe("core purity lint rule", () => {
+describe.each(PURE_FILES)("purity lint rule in %s", (_name, filePath) => {
   it.each([
     ["import fs from 'fs';\nexport const x = fs;", "fs"],
     ["import os from 'os';\nexport const x = os;", "os"],
@@ -40,7 +43,7 @@ describe("core purity lint rule", () => {
     ["export const m = import('fs');", "dynamic import"],
     ["export const h = setTimeout(() => 0, 1);", "timers"],
   ])("rejects %j (%s)", async (code) => {
-    expect(await errorsFor(code)).not.toEqual([]);
+    expect(await errorsFor(code, filePath)).not.toEqual([]);
   });
 
   it.each([
@@ -49,6 +52,6 @@ describe("core purity lint rule", () => {
     ["export const t = new Date(0).toISOString();", "new Date(ms) formatting a passed-in time"],
     ["import SunCalc from 'suncalc';\nexport const s = SunCalc;", "suncalc (pure)"],
   ])("allows %j (%s)", async (code) => {
-    expect(await errorsFor(code)).toEqual([]);
+    expect(await errorsFor(code, filePath)).toEqual([]);
   });
 });

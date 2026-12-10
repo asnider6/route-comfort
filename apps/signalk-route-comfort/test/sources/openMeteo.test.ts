@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { radToDeg } from "../../src/core/units";
+import { radToDeg } from "@route-comfort/kernel";
 import { cellKey, createOpenMeteoSource, lastIndexAtOrBefore, marineForecastEndMs } from "../../src/sources/openMeteo";
 import { fakeFetch, fixture, HOUR, OFFSHORE, PUGET, STRAIT, T0, type Fake } from "../helpers/openMeteoFake";
 

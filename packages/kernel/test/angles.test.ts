@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { angleDiffRad, interpolateAngleRad, wrap2Pi, wrapPi } from "../../src/core/angles";
-import { degToRad } from "../../src/core/units";
+import { angleDiffRad, interpolateAngleRad, wrap2Pi, wrapPi } from "../src/angles";
+import { degToRad } from "../src/units";
 
 const PI = Math.PI;
 

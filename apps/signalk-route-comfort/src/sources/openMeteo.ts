@@ -2,10 +2,17 @@
  * Open-Meteo sea-state source.
  * Fetches per 0.25° cell, converts to SI and radians, and answers lookups by linear interpolation in time.
  */
-import { interpolateAngleRad, wrap2Pi } from "../core/angles";
-import type { ConditionsLookup, LatLon, PointConditions, WaveKind, WaveSystem } from "../core/types";
-import { degToRad } from "../core/units";
-import { isValidWaveSystem } from "../core/types";
+import {
+  interpolateAngleRad,
+  wrap2Pi,
+  type ConditionsLookup,
+  type LatLon,
+  type PointConditions,
+  type WaveKind,
+  type WaveSystem,
+  degToRad,
+  isValidWaveSystem,
+} from "@route-comfort/kernel";
 import { inSequence } from "../sequence";
 import { createTtlCache } from "./cache";
 import type { ForecastGrid, ModelRun, SeaStateSource } from "./SeaStateSource";

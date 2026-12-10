@@ -1,5 +1,5 @@
 /** The From here heading as text. Pure. */
-import { mToNm } from "../src/core/units";
+import { mToNm } from "@route-comfort/kernel";
 import type { AssessBody, RouteChoice } from "./api";
 import type { Assessment } from "../src/plugin/store";
 import { formatClock, type Departure } from "./view";

@@ -9,8 +9,7 @@ import { recordFor, scheduleSegments, withCarriedSail } from "../../src/core/rep
 import { sailSchedule } from "../../src/core/sailSchedule";
 import { defaultSailPlanConfig, requiredSail, type SailAtSegment } from "../../src/core/sailPlan";
 import { resolveThresholds } from "../../src/core/thresholds";
-import type { ConditionsLookup, LatLon, PointConditions } from "../../src/core/types";
-import { degToRad, knToMps, nmToM } from "../../src/core/units";
+import { type ConditionsLookup, type LatLon, type PointConditions, degToRad, knToMps, nmToM } from "@route-comfort/kernel";
 import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { quiet, segment } from "../helpers/reports";
 import { loadFixtureRoute } from "../helpers/routes";

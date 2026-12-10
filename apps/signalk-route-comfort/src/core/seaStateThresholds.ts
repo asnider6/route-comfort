@@ -2,7 +2,7 @@
  * The limits the sea-state rules read, and the roll windows built from them. All SI. These are untested starting
  * points, meant to be tuned.
  */
-import { degToRad, knToMps } from "./units";
+import { degToRad, knToMps } from "@route-comfort/kernel";
 
 export interface SeaStateThresholds {
   windWarningMps: number;

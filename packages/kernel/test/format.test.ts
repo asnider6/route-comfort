@@ -1,18 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  asSentence,
-  fmtDeg,
-  hoursPhrase,
-  fmtDegVs,
-  fmtKn,
-  fmtKnVs,
-  fmtM,
-  fmtS,
-  fmtSteep,
-  sideLabel,
-  waveLabel,
-} from "../../src/core/format";
-import { degToRad, knToMps } from "../../src/core/units";
+import { asSentence, fmtDeg, hoursPhrase, fmtDegVs, fmtKn, fmtKnVs, fmtM, fmtS, fmtSteep, sideLabel, waveLabel } from "../src/format";
+import { degToRad, knToMps } from "../src/units";
 
 describe("format", () => {
   it("formats numbers for reasons", () => {

@@ -4,7 +4,7 @@
  */
 import type { PluginRouter } from "@signalk/server-api";
 import type { Request, Response } from "express";
-import { knToMps } from "../core/units";
+import { knToMps } from "@route-comfort/kernel";
 import type { Here } from "./here";
 import { isServiceError, serviceError, type AssessRequest, type AssessmentService } from "./service";
 import type { PluginSettings } from "./settings";

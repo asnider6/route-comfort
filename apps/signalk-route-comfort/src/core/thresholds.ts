@@ -4,7 +4,7 @@
  */
 import { HEEL_MODERATE, HEEL_SCALED_KEYS, type HeelThresholds } from "./heelThresholds";
 import { SEA_STATE_MODERATE, SEA_STATE_SCALED_KEYS, type SeaStateThresholds } from "./seaStateThresholds";
-import { knToMps } from "./units";
+import { knToMps } from "@route-comfort/kernel";
 
 /** The limits only the app reads: the on-board wording and the trip summary. */
 export interface AppThresholds {

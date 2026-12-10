@@ -3,8 +3,7 @@
  * (AWS²) and with the sail area's heeling fraction; the righting moment is taken as proportional
  * to sin φ · cos² φ, so sin φ / cos² φ = k · m · AWS², solved in closed form.
  */
-import { fmtDegVs } from "./format";
-import { degToRad, mpsToKn, radToDeg } from "./units";
+import { fmtDegVs, degToRad, mpsToKn, radToDeg } from "@route-comfort/kernel";
 
 export interface HeelCalibration {
   readonly k: number;

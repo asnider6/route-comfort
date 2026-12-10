@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MODERATE, resolveThresholds } from "../../src/core/thresholds";
-import { degToRad, knToMps, nmToM } from "../../src/core/units";
+import { degToRad, knToMps, nmToM } from "@route-comfort/kernel";
 import { DEFAULT_SAIL_STEPS } from "../../src/core/sailPlan";
 import { DEFAULT_SETTINGS, overridesToSi, settingsSchema, toAssessConfig, withDefaults } from "../../src/plugin/settings";
 

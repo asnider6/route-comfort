@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { destinationPoint, distanceM, initialBearingRad, intermediatePoint } from "../../src/core/geo";
-import { degToRad, radToDeg } from "../../src/core/units";
+import { degToRad, radToDeg } from "@route-comfort/kernel";
 
 describe("distanceM", () => {
   it("gives about 111 195 m for one degree of latitude", () => {

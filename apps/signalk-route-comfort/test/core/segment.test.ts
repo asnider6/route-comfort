@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { distanceM } from "../../src/core/geo";
 import { isRouteError, routeError, segmentMaxLengthM, segmentRoute } from "../../src/core/segment";
-import type { LatLon } from "../../src/core/types";
-import { nmToM } from "../../src/core/units";
+import { type LatLon, nmToM } from "@route-comfort/kernel";
 import { loadFixtureRoute } from "../helpers/routes";
 
 const M_PER_DEG_LAT = 111195.08;

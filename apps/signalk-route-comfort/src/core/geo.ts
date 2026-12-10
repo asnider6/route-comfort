@@ -1,7 +1,5 @@
 /** Great-circle helpers on a spherical Earth. Positions are degrees; results are SI. */
-import { wrap2Pi, wrapPi } from "./angles";
-import type { LatLon } from "./types";
-import { degToRad, radToDeg } from "./units";
+import { wrap2Pi, wrapPi, type LatLon, degToRad, radToDeg } from "@route-comfort/kernel";
 
 /** Mean Earth radius (IUGG), meters. */
 export const EARTH_RADIUS_M = 6371008.8;

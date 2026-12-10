@@ -2,7 +2,7 @@
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../src/core/discomfortSet";
 import type { DepartureSummary } from "../src/core/departure";
 import type { Limits } from "../src/core/limits";
-import { mpsToKn } from "../src/core/units";
+import { mpsToKn } from "@route-comfort/kernel";
 import type { Survey, SurveyCell } from "../src/plugin/survey";
 import { marineForecastEndMs } from "../src/sources/openMeteo";
 import type { AssessBody } from "./api";

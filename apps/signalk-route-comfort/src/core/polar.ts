@@ -2,8 +2,7 @@
  * Boat polars in the ORC/OpenCPN CSV layout shared with signalk-weather-routing:
  * a header row of TWS values (kn), then one row per TWA (degrees) with boat speeds (kn).
  */
-import { wrapPi } from "./angles";
-import { degToRad, knToMps, radToDeg } from "./units";
+import { wrapPi, degToRad, knToMps, radToDeg } from "@route-comfort/kernel";
 
 export interface Polar {
   /** Strictly increasing. */

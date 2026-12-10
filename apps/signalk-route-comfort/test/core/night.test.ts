@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isNight } from "../../src/core/night";
-import type { LatLon } from "../../src/core/types";
+import type { LatLon } from "@route-comfort/kernel";
 
 const SEATTLE: LatLon = { lat: 47.68, lon: -122.41 };
 /** 2026-12-02 20:00Z is noon in Seattle; 10:00Z is 2 am. */

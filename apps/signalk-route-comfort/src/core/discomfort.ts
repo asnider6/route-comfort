@@ -3,9 +3,8 @@
  * level and a reason with the actual numbers. Kept apart from safety (`hazards.ts`). A pure function
  * of the conditions record; thresholds come from `SeaStateThresholds`. Missing data is `unknown`, never `none`.
  */
-import { ANGLE_TOL_RAD, angleDiffRad } from "./angles";
+import { ANGLE_TOL_RAD, angleDiffRad, fmtDeg, fmtHz, fmtM, fmtS, sideLabel, waveLabel } from "@route-comfort/kernel";
 import type { ConditionsRecord, WaveConditions } from "./conditions";
-import { fmtDeg, fmtHz, fmtM, fmtS, sideLabel, waveLabel } from "./format";
 import { SEASICK_SOURCE, seasickPct, verticalAccelRmsMps2, wfWeight } from "./seasickness";
 import { rollWindows, type RollWindows, type SeaStateThresholds } from "./seaStateThresholds";
 

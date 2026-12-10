@@ -4,7 +4,7 @@
  */
 import type { Level } from "./discomfort";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "./discomfortSet";
-import { hoursPhrase } from "./format";
+import { hoursPhrase } from "@route-comfort/kernel";
 import { HAZARD_LABEL, SEVERITY_TITLE } from "./hazards";
 import { runsBy } from "./runs";
 import type { AppThresholds } from "./thresholds";

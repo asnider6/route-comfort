@@ -3,7 +3,7 @@
  * the course is never set from here.
  */
 import type { CourseInfo } from "@signalk/server-api";
-import type { LatLon } from "../core/types";
+import type { LatLon } from "@route-comfort/kernel";
 
 export interface ActiveRouteHere {
   readonly routeId: string;

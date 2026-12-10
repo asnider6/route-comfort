@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { routeFromHere } from "../../src/core/fromHere";
-import type { LatLon } from "../../src/core/types";
+import type { LatLon } from "@route-comfort/kernel";
 
 const at = (i: number): LatLon => ({ lat: 47.6, lon: -122.4 + 0.1 * i });
 const route: readonly [LatLon, LatLon, LatLon, LatLon, LatLon] = [at(0), at(1), at(2), at(3), at(4)];

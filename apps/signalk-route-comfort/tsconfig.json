@@ -9,5 +9,10 @@
     "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
     "inlineSources": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../../packages/kernel"
+    }
+  ]
 }

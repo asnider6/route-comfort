@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { rollWindows } from "../../src/core/seaStateThresholds";
 import { MODERATE, RETIRED_THRESHOLDS, resolveThresholds, SCALED_KEYS, type Thresholds } from "../../src/core/thresholds";
-import { degToRad, knToMps } from "../../src/core/units";
+import { degToRad, knToMps } from "@route-comfort/kernel";
 
 describe("rollWindows", () => {
   it("uses the windows as set for a roll period timed at the dock", () => {

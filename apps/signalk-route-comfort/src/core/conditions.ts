@@ -2,12 +2,10 @@
  * The conditions on board for one sailed option on one segment: what the boat meets,
  * with the boat's own figures alongside. Hazards, discomfort and the description all read this record.
  */
-import { wrapPi } from "./angles";
+import { wrapPi, type SailedOption, type SegmentMode, type PointConditions } from "@route-comfort/kernel";
 import { beaufortForce } from "./beaufort";
 import { CATEGORY_LIMITS, surfRidingSpeedMps, type DesignCategory, type SeakeepingBoat } from "./seakeepingBoat";
 import type { SeaStateThresholds } from "./seaStateThresholds";
-import type { SailedOption, SegmentMode } from "./types";
-import type { PointConditions } from "./types";
 import { analyzeWave, isValidWaveSystem, type WaveAnalysis } from "./waves";
 import { apparentWind, pointOfSail, type PointOfSail } from "./wind";
 

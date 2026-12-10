@@ -1,5 +1,4 @@
-import { ANGLE_TOL_RAD, wrapPi } from "./angles";
-import { degToRad } from "./units";
+import { ANGLE_TOL_RAD, wrapPi, degToRad } from "@route-comfort/kernel";
 
 export type PointOfSail = "closeHauled" | "closeReach" | "beamReach" | "broadReach" | "running";
 

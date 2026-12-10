@@ -6,7 +6,9 @@ import { builtinModules } from "node:module";
 import { fileURLToPath } from "node:url";
 import tseslint from "typescript-eslint";
 
-const CLOCK = "src/core must not read the clock: pass time in as an argument.";
+const CLOCK = "Pure code must not read the clock: pass time in as an argument.";
+// Source that stays pure: no Signal K, no I/O, no clock, no timers. Each pure package adds its src here; edges (the plugin layer, sources) do not.
+const PURE_SOURCE = ["apps/*/src/core/**/*.ts", "packages/kernel/src/**/*.ts"];
 const SWITCH = { selector: "SwitchStatement", message: "Prefer a lookup table or a chain of expressions." };
 const FOR_IN = { selector: "ForInStatement", message: "Prefer Object.entries/keys with map, filter and reduce." };
 const tsconfigRootDir = fileURLToPath(new URL(".", import.meta.url));
@@ -55,21 +57,20 @@ export default defineConfig(
     rules: { "@typescript-eslint/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }] },
   },
   {
-    // The core stays pure: no Signal K, no I/O, no clock, no timers. Time is passed in.
-    // test/lint/corePurity.test.ts checks this rule against known escape routes.
-    files: ["apps/*/src/core/**/*.ts"],
+    // Pure source stays pure. Time is passed in. test/lint/corePurity.test.ts checks this rule against known escape routes.
+    files: PURE_SOURCE,
     rules: {
       "no-restricted-imports": [
         "error",
         {
           patterns: [
-            { group: ["@signalk/*"], message: "src/core must not depend on Signal K." },
+            { group: ["@signalk/*"], message: "Pure code must not depend on Signal K." },
             {
               group: ["node:*", ...builtinModules, ...builtinModules.map((m) => `${m}/*`)],
-              message: "src/core must not do I/O.",
+              message: "Pure code must not do I/O.",
             },
-            { regex: "^(\\.\\./)+(plugin|sources|index)(/|$)", message: "src/core must not import outer layers." },
-            { regex: "(^|/)src/(plugin|sources|index)(/|$)", message: "src/core must not import outer layers." },
+            { regex: "^(\\.\\./)+(plugin|sources|index)(/|$)", message: "Pure code must not import outer layers." },
+            { regex: "(^|/)src/(plugin|sources|index)(/|$)", message: "Pure code must not import outer layers." },
           ],
         },
       ],
@@ -79,16 +80,16 @@ export default defineConfig(
         { selector: "MemberExpression[object.name='Date'][property.value='now']", message: CLOCK },
         { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: CLOCK },
         { selector: "CallExpression[callee.name='Date']", message: CLOCK },
-        { selector: "ImportExpression", message: "src/core must not load modules dynamically." },
-        { selector: "MemberExpression[object.name='globalThis']", message: "src/core must not reach for globals." },
+        { selector: "ImportExpression", message: "Pure code must not load modules dynamically." },
+        { selector: "MemberExpression[object.name='globalThis']", message: "Pure code must not reach for globals." },
         FOR_IN,
         SWITCH,
       ],
       "no-restricted-globals": [
         "error",
-        ...["fetch", "XMLHttpRequest", "WebSocket"].map((name) => ({ name, message: "src/core must not touch the network." })),
-        ...["process", "performance", "require"].map((name) => ({ name, message: "src/core must not touch the runtime." })),
-        ...["setTimeout", "setInterval", "setImmediate"].map((name) => ({ name, message: "src/core must not use timers." })),
+        ...["fetch", "XMLHttpRequest", "WebSocket"].map((name) => ({ name, message: "Pure code must not touch the network." })),
+        ...["process", "performance", "require"].map((name) => ({ name, message: "Pure code must not touch the runtime." })),
+        ...["setTimeout", "setInterval", "setImmediate"].map((name) => ({ name, message: "Pure code must not use timers." })),
       ],
     },
   },

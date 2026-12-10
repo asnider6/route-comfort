@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { surfRidingSpeedMps } from "../../src/core/seakeepingBoat";
-import { degToRad } from "../../src/core/units";
+import { degToRad } from "@route-comfort/kernel";
 
 describe("seakeeping boat physics", () => {
   it("computes surf-riding speed, only for following seas", () => {

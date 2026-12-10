@@ -1,4 +1,9 @@
 {
   "files": [],
-  "references": [{ "path": "apps/signalk-route-comfort" }, { "path": "apps/signalk-route-comfort/tsconfig.test.json" }]
+  "references": [
+    { "path": "packages/kernel" },
+    { "path": "packages/kernel/tsconfig.test.json" },
+    { "path": "apps/signalk-route-comfort" },
+    { "path": "apps/signalk-route-comfort/tsconfig.test.json" }
+  ]
 }

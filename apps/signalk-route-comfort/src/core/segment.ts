@@ -1,7 +1,6 @@
 /** Splits a route into short great-circle segments. */
 import { distanceM, initialBearingRad, intermediatePoint } from "./geo";
-import type { LatLon } from "./types";
-import { nmToM } from "./units";
+import { type LatLon, nmToM } from "@route-comfort/kernel";
 
 export interface Segment {
   index: number;

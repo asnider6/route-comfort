@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beaufortForce } from "../../src/core/beaufort";
-import { knToMps } from "../../src/core/units";
+import { knToMps } from "@route-comfort/kernel";
 
 describe("beaufortForce", () => {
   it("maps typical speeds", () => {

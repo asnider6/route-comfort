@@ -1,6 +1,5 @@
 /** The boat as the sea-state rules see it: five dimensions, each with where it came from, and the physics that needs only those. */
-import type { Valued } from "./provenance";
-import { knToMps } from "./units";
+import { type Valued, knToMps } from "@route-comfort/kernel";
 
 export type DesignCategory = "A" | "B" | "C" | "D";
 

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { LatLon } from "../../src/core/types";
+import type { LatLon } from "@route-comfort/kernel";
 
 interface RouteFixture {
   name: string;

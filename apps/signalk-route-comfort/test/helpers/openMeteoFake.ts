@@ -1,7 +1,7 @@
 /** A fake fetch serving the recorded Open-Meteo fixtures (test/fixtures/open-meteo). */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { LatLon } from "../../src/core/types";
+import type { LatLon } from "@route-comfort/kernel";
 
 export type Json = Record<string, unknown> & { hourly: Record<string, (number | null)[]> };
 export const fixture = (name: string): Json =>

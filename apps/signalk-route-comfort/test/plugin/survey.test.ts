@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { SeaStateSource } from "../../src/sources/SeaStateSource";
-import type { LatLon } from "../../src/core/types";
+import type { LatLon } from "@route-comfort/kernel";
 import type { Here } from "../../src/plugin/here";
 import { createService, isServiceError, type ServiceDeps, type ServiceError } from "../../src/plugin/service";
 import { withDefaults } from "../../src/plugin/settings";

@@ -9,10 +9,8 @@ import {
   type HazardKind,
 } from "../../src/core/hazards";
 import { celerityMps } from "../../src/core/waves";
-import { entered, estimated } from "../../src/core/provenance";
+import { entered, estimated, type WaveKind, type WaveSystem, degToRad, knToMps } from "@route-comfort/kernel";
 import { MODERATE } from "../../src/core/thresholds";
-import type { WaveKind, WaveSystem } from "../../src/core/types";
-import { degToRad, knToMps } from "../../src/core/units";
 import { PS37_CAT_B, PS37_PROFILE, record, type RecordOverrides } from "../helpers/records";
 
 const wave = (heightM: number, periodS: number, fromDeg: number, kind: WaveKind = "primarySwell"): WaveSystem => ({

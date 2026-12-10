@@ -8,14 +8,13 @@ import { buildConditions, type ConditionsRecord, type RecordInput } from "./cond
 import { describeOnBoard } from "./describe";
 import { LEVEL_RANK } from "./discomfort";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, discomfortSet, type DiscomfortKind, type DiscomfortSet } from "./discomfortSet";
-import { fmtKn, fmtM } from "./format";
+import { fmtKn, fmtM, type LatLon } from "@route-comfort/kernel";
 import { byHazardOrder, evaluateHazards, HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE, type Hazard } from "./hazards";
 import { heelDiscomfort } from "./heelDiscomfort";
 import { carriedSail, requiredSail, type SailAtSegment, type SailPlanConfig } from "./sailPlan";
 import type { SailFlag, ScheduleSegment } from "./sailSchedule";
 import type { Thresholds } from "./thresholds";
 import type { SailedOption, SegmentMode } from "./timeline";
-import type { LatLon } from "./types";
 
 /**
  * The record as stored and returned: what is not held elsewhere. The boat is held once (`assessment.boat`), and the

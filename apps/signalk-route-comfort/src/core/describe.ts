@@ -6,7 +6,7 @@
 import type { ConditionsRecord, WaveConditions } from "./conditions";
 import { LEVEL_RANK } from "./discomfort";
 import type { DiscomfortSet } from "./discomfortSet";
-import { fmtKn, fmtM, fmtS, sideLabel, waveLabel } from "./format";
+import { fmtKn, fmtM, fmtS, sideLabel, waveLabel } from "@route-comfort/kernel";
 import { heelPhrase } from "./heel";
 import type { SailAtSegment } from "./sailPlan";
 import type { Thresholds } from "./thresholds";

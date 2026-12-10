@@ -4,7 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ConditionsLookup, LatLon, WaveSystem } from "../../src/core/types";
+import type { ConditionsLookup, LatLon, WaveSystem } from "@route-comfort/kernel";
 
 interface FixtureSegment {
   readonly start: LatLon;

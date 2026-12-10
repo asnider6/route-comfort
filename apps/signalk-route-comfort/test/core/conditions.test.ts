@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LARGEST_WAVE_FACTOR } from "../../src/core/conditions";
-import { degToRad, knToMps } from "../../src/core/units";
-import type { WaveSystem } from "../../src/core/types";
+import { degToRad, knToMps, type WaveSystem } from "@route-comfort/kernel";
 import { PS37_CAT_B, PS37_PROFILE, record } from "../helpers/records";
 
 const swell = (heightM: number, periodS: number, fromDeg: number): WaveSystem => ({

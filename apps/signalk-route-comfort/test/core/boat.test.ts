@@ -12,7 +12,7 @@ import {
 /** The plugin's default assumed GM, m. */
 const DEFAULT_ASSUMED_GM_M = 0.5;
 import { DIMENSION_FITS, KEEL_DUMMIES, type DimensionFit, type Predictor } from "../../src/core/boatFits";
-import type { Valued } from "../../src/core/provenance";
+import type { Valued } from "@route-comfort/kernel";
 
 const PS37: BoatFields = {
   loaM: 11.25,

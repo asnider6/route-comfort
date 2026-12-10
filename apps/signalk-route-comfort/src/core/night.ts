@@ -1,6 +1,5 @@
 import SunCalc from "suncalc";
-import type { LatLon } from "./types";
-import { degToRad } from "./units";
+import { type LatLon, degToRad } from "@route-comfort/kernel";
 
 /** Sunrise/sunset altitude: the sun's upper limb on the horizon, with refraction. */
 const SUNSET_ALTITUDE_RAD = degToRad(-0.833);

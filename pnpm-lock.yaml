@@ -222,6 +222,9 @@ importers:
         specifier: ~1.9.0
         version: 1.9.0
     devDependencies:
+      '@route-comfort/kernel':
+        specifier: workspace:*
+        version: link:../../packages/kernel
       '@signalk/server-api':
         specifier: ^2.38.0
         version: 2.38.0
@@ -252,6 +255,8 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
+
+  packages/kernel: {}
 
 packages:
 

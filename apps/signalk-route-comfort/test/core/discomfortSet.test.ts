@@ -4,9 +4,7 @@ import { LEVEL_RANK } from "../../src/core/discomfort";
 import type { ConditionsRecord } from "../../src/core/conditions";
 import type { SailAtSegment } from "../../src/core/sailPlan";
 import { MODERATE, resolveThresholds, type Thresholds } from "../../src/core/thresholds";
-import type { WaveKind, WaveSystem } from "../../src/core/types";
-import { degToRad, knToMps } from "../../src/core/units";
-import { entered } from "../../src/core/provenance";
+import { type WaveKind, type WaveSystem, degToRad, knToMps, entered } from "@route-comfort/kernel";
 import { PS37_PROFILE, record, type RecordOverrides } from "../helpers/records";
 import { sailFor } from "../helpers/sailRecords";
 

@@ -12,7 +12,7 @@ import { sailSchedule, type SailSchedule } from "./sailSchedule";
 import { segmentRoute } from "./segment";
 import type { Thresholds } from "./thresholds";
 import { buildTimeline, type SailingParams, type TimedSegment } from "./timeline";
-import type { ConditionsLookup, LatLon } from "./types";
+import type { ConditionsLookup, LatLon } from "@route-comfort/kernel";
 
 export interface AssessConfig {
   segmentMaxLengthM: number;

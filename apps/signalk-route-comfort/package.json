@@ -33,6 +33,7 @@
     "suncalc": "~1.9.0"
   },
   "devDependencies": {
+    "@route-comfort/kernel": "workspace:*",
     "@signalk/server-api": "^2.38.0",
     "@testing-library/preact": "^3.2.6",
     "@types/express": "^4.17.25",

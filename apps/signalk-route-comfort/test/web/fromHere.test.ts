@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { M_PER_NM } from "../../src/core/units";
+import { M_PER_NM } from "@route-comfort/kernel";
 import { stripHours } from "../../web/chart";
 import { assessBody, fromHereHeading, hereRouteChoices, type Mode } from "../../web/fromHere";
 import { calm, T0, TZ, assessmentOf } from "../helpers/web";

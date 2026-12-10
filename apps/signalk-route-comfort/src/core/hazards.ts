@@ -5,9 +5,8 @@
  */
 import { CATEGORY_LIMITS } from "./seakeepingBoat";
 import type { ConditionsRecord, WaveConditions } from "./conditions";
-import { fmtKn, fmtKnVs, fmtM, fmtS, fmtSteep, sideLabel, waveLabel } from "./format";
+import { fmtKn, fmtKnVs, fmtM, fmtS, fmtSteep, sideLabel, waveLabel, type WaveKind } from "@route-comfort/kernel";
 import { rollWindows, type SeaStateThresholds } from "./seaStateThresholds";
-import type { WaveKind } from "./types";
 
 export type HazardSeverity = "caution" | "warning";
 

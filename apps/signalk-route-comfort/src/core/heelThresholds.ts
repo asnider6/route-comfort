@@ -1,7 +1,7 @@
 /**
  * The limits the sail plan and heel rating read. All SI. These are untested starting points, meant to be tuned.
  */
-import { degToRad } from "./units";
+import { degToRad } from "@route-comfort/kernel";
 
 export interface HeelThresholds {
   /** Heel the skipper will carry: the sail plan reefs to stay within it. */

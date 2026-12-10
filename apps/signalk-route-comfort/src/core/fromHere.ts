@@ -1,5 +1,5 @@
 import { distanceM } from "./geo";
-import type { LatLon } from "./types";
+import type { LatLon } from "@route-comfort/kernel";
 
 /** Within this distance of a waypoint the boat counts as being on it. */
 export const AT_WAYPOINT_M = 10;

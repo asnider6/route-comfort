@@ -3,7 +3,7 @@
  * are computed from the thresholds, so a changed preset changes the text; only the wording is written here.
  */
 import { resolveThresholds, SCALED_KEYS, type Preset, type Thresholds } from "../core/thresholds";
-import { mpsToKn, radToDeg } from "../core/units";
+import { mpsToKn, radToDeg } from "@route-comfort/kernel";
 
 interface Note {
   readonly meaning: string;

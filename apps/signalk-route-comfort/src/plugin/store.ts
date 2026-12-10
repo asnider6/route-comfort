@@ -12,7 +12,7 @@ import type { RouteAssessment } from "../core/assess";
 import type { BoatProfile } from "../core/boat";
 import type { DiscomfortKind } from "../core/discomfortSet";
 import type { HazardKind } from "../core/hazards";
-import type { LatLon } from "../core/types";
+import type { LatLon } from "@route-comfort/kernel";
 import type { Preset, Thresholds } from "../core/thresholds";
 import type { ForecastMeta } from "../sources/SeaStateSource";
 import { createSerializer } from "./serialize";

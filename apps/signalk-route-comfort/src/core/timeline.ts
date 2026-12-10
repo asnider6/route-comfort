@@ -2,13 +2,21 @@
  * The ETA chain along a route.
  * Each segment starts when the previous one ends; how fast it goes depends on the wind there and then.
  */
-import { angleDiffRad, wrap2Pi, wrapPi } from "./angles";
+import {
+  angleDiffRad,
+  wrap2Pi,
+  wrapPi,
+  type ConditionsLookup,
+  type PointConditions,
+  type SailedOption,
+  type SegmentMode,
+  mpsToKn,
+  radToDeg,
+} from "@route-comfort/kernel";
 import { bestVmg, speedAt, type Polar } from "./polar";
 import type { Segment } from "./segment";
-import type { ConditionsLookup, PointConditions, SailedOption, SegmentMode } from "./types";
 
 export type { SailedOption, SegmentMode };
-import { mpsToKn, radToDeg } from "./units";
 
 export interface SailingParams {
   polar: Polar | null;

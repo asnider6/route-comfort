@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Plugin, PluginRouter, ServerAPI } from "@signalk/server-api";
-import type { LatLon } from "./core/types";
+import type { LatLon } from "@route-comfort/kernel";
 import { loadBoatModels, modelSource, type BoatModels } from "./plugin/boatModels";
 import { createFreeboardWriter, type FreeboardState } from "./plugin/freeboard";
 import { readHere, type Here } from "./plugin/here";

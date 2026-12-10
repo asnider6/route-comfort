@@ -32,12 +32,12 @@ describe("functional lint rules", () => {
     ["export const f = (a: string) => { switch (a) { default: return 1; } };", "no-restricted-syntax"],
     ["export const f = (a: number, b: number, c: number, d: number, e: number) => a + b + c + d + e;", "max-params"],
   ])("flags %s in src/core", async (code, rule) => {
-    expect(await rulesFor(code, "apps/signalk-route-comfort/src/core/units.ts")).toContain(rule);
+    expect(await rulesFor(code, "apps/signalk-route-comfort/src/core/assess.ts")).toContain(rule);
   });
 
   it("leaves tests free to mutate fixtures", async () => {
     expect(
-      await rulesFor("let x = 1; x++; const a: number[] = []; a.push(x);", "apps/signalk-route-comfort/test/core/units.test.ts"),
+      await rulesFor("let x = 1; x++; const a: number[] = []; a.push(x);", "apps/signalk-route-comfort/test/core/assess.test.ts"),
     ).toEqual([]);
   });
 });

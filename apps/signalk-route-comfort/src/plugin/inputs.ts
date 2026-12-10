@@ -7,7 +7,7 @@ import { routeFromHere, type JoinRule } from "../core/fromHere";
 import { distanceM } from "../core/geo";
 import { isRouteError, segmentRoute } from "../core/segment";
 import { resolveThresholds, type Preset } from "../core/thresholds";
-import type { LatLon } from "../core/types";
+import type { LatLon } from "@route-comfort/kernel";
 import type { ForecastMeta } from "../sources/SeaStateSource";
 import type { Here } from "./here";
 import type { ServiceDeps } from "./service";

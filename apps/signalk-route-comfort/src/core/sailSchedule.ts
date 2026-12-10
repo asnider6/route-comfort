@@ -3,7 +3,7 @@
  * passage-long plan. Reefs go in the moment they are needed; they come out only when the lighter
  * step holds, and not in the dark. Pure: a single left fold over the segments in time order.
  */
-import { hoursPhrase } from "./format";
+import { hoursPhrase } from "@route-comfort/kernel";
 import type { SailPlanConfig, SailStep } from "./sailPlan";
 
 /** What makes a change harder to do, with its reason in words and numbers (`in a 3.4 m sea (rolling moderate)`). */

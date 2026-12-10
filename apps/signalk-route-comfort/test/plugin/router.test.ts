@@ -6,7 +6,7 @@ import express from "express";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import type { Here } from "../../src/plugin/here";
-import { knToMps } from "../../src/core/units";
+import { knToMps } from "@route-comfort/kernel";
 import { registerRoutes } from "../../src/plugin/router";
 import { serviceError, type AssessmentService } from "../../src/plugin/service";
 import { createStore } from "../../src/plugin/store";

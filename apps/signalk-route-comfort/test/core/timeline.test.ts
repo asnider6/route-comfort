@@ -1,12 +1,20 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { wrapPi } from "../../src/core/angles";
+import {
+  wrapPi,
+  type ConditionsLookup,
+  type LatLon,
+  type PointConditions,
+  degToRad,
+  knToMps,
+  mpsToKn,
+  nmToM,
+  radToDeg,
+} from "@route-comfort/kernel";
 import { parsePolar } from "../../src/core/polar";
 import { segmentRoute, type Segment } from "../../src/core/segment";
 import { buildTimeline, type SailingParams } from "../../src/core/timeline";
-import type { ConditionsLookup, LatLon, PointConditions } from "../../src/core/types";
-import { degToRad, knToMps, mpsToKn, nmToM, radToDeg } from "../../src/core/units";
 
 const polar = parsePolar(readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8"));
 const params: SailingParams = { polar, fallbackSpeedMps: knToMps(5), minSailSpeedMps: knToMps(3) };

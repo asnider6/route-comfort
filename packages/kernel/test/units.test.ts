@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { degToRad, knToMps, M_PER_NM, mpsToKn, mToNm, nmToM, radToDeg } from "../../src/core/units";
+import { degToRad, knToMps, M_PER_NM, mpsToKn, mToNm, nmToM, radToDeg } from "../src/units";
 
 describe("unit conversions", () => {
   it("converts knots to meters per second", () => {

@@ -7,7 +7,7 @@ import { assessRoute } from "../core/assess";
 import { DISCOMFORT_SOURCE } from "../core/discomfortSet";
 import { type JoinRule } from "../core/fromHere";
 import { HAZARD_SOURCE } from "../core/hazards";
-import type { LatLon } from "../core/types";
+import type { LatLon } from "@route-comfort/kernel";
 import type { SeaStateSource } from "../sources/SeaStateSource";
 import type { FreeboardWriter } from "./freeboard";
 import type { Here } from "./here";

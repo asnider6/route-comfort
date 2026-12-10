@@ -2,11 +2,18 @@
  * Deep-water wave physics and wave-vs-boat geometry.
  * Conventions: wave direction is where the waves come FROM; μ = 0 is head seas, μ = π following seas.
  */
-import { ANGLE_TOL_RAD, wrapPi } from "./angles";
-import { isValidWaveSystem, type AngleClass, type WaveKind, type WaveSide, type WaveSystem } from "./types";
+import {
+  ANGLE_TOL_RAD,
+  wrapPi,
+  isValidWaveSystem,
+  type AngleClass,
+  type WaveKind,
+  type WaveSide,
+  type WaveSystem,
+  degToRad,
+} from "@route-comfort/kernel";
 
 export { isValidWaveSystem, type AngleClass, type WaveSide };
-import { degToRad } from "./units";
 
 /** Standard gravity, m/s². */
 export const G = 9.80665;

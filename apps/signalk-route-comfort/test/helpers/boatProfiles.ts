@@ -1,5 +1,5 @@
 import { resolveBoat, type BoatProfile } from "../../src/core/boat";
-import { entered } from "../../src/core/provenance";
+import { entered } from "@route-comfort/kernel";
 
 /** The PS37 from settings alone, resolved by the boat estimator: an estimated roll period, an assumed category A. */
 export const PS37_PROFILE: BoatProfile = resolveBoat({

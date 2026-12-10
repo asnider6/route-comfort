@@ -1,5 +1,5 @@
 import { DIMENSION_FITS, KEEL_DUMMIES, type DimensionFit, type Predictor } from "./boatFits";
-import { entered, estimated, fromModel, fromSignalK, type Valued } from "./provenance";
+import { entered, estimated, fromModel, fromSignalK, type Valued } from "@route-comfort/kernel";
 
 export type DesignCategory = "A" | "B" | "C" | "D";
 

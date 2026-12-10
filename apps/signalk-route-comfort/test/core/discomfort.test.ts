@@ -3,9 +3,7 @@ import { SEA_MOTION_SOURCE, evaluateDiscomfort, resonanceLevel, type Discomfort,
 import { SEASICK_SOURCE } from "../../src/core/seasickness";
 import type { ConditionsRecord } from "../../src/core/conditions";
 import { MODERATE, type Thresholds } from "../../src/core/thresholds";
-import type { WaveKind, WaveSystem } from "../../src/core/types";
-import { degToRad } from "../../src/core/units";
-import { entered } from "../../src/core/provenance";
+import { type WaveKind, type WaveSystem, degToRad, entered } from "@route-comfort/kernel";
 import { PS37_PROFILE, record, type RecordOverrides } from "../helpers/records";
 
 const rate = (r: ConditionsRecord, t: Thresholds): ReturnType<typeof evaluateDiscomfort> => evaluateDiscomfort(r, t);
