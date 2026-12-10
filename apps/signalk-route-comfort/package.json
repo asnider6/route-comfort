@@ -1,5 +1,6 @@
 {
   "name": "signalk-route-comfort",
+  "private": true,
   "version": "0.1.0",
   "description": "Signal K plugin that checks each wave system along a route against seakeeping hazards for your boat, and compares routes and departure times against your limits. Advisory only.",
   "license": "Apache-2.0",
