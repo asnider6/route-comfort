@@ -1,5 +1,5 @@
 /** The skipper's limits, remembered between visits. The storage is passed in; only the page touches window.localStorage. */
-import { DISCOMFORT_KINDS } from "../src/core/discomfort";
+import { DISCOMFORT_KINDS } from "../src/core/discomfortSet";
 import { DEFAULT_LIMITS, type DiscomfortLimit, type HazardLimit, type Limits } from "../src/core/limits";
 
 export const LIMITS_KEY = "route-comfort.limits";

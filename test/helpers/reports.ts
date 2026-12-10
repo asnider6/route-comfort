@@ -1,6 +1,7 @@
 import type { RecordInput } from "../../src/core/conditions";
 import { assessOption, type AssessedOption, type SegmentReport } from "../../src/core/report";
-import type { DiscomfortKind, Level } from "../../src/core/discomfort";
+import type { Level } from "../../src/core/discomfort";
+import type { DiscomfortKind } from "../../src/core/discomfortSet";
 import type { Hazard } from "../../src/core/hazards";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { MODERATE } from "../../src/core/thresholds";

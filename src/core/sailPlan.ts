@@ -4,15 +4,25 @@
  * Pure: reads the conditions record and the plan; thresholds come in as an argument.
  */
 import type { ConditionsRecord } from "./conditions";
-import type { SailAtSegment, SailBasis } from "./discomfort";
-
-export type { SailAtSegment, SailBasis };
 import { fmtKn, fmtKnVs } from "./format";
 import { calibrate, fmtHeel, HEEL_DISPLAY_MAX_RAD, heelPhrase, heelRad, type HeelCalibration } from "./heel";
 import type { HazardKind } from "./hazards";
 import type { Thresholds } from "./thresholds";
 import { degToRad, knToMps, radToDeg } from "./units";
 import { apparentWind, type PointOfSail } from "./wind";
+
+/** The sail carried on a segment, as the sail plan works it out: the heel discomfort reads it. */
+export type SailBasis = "heel" | "downwind" | "motoring" | "unknown";
+
+export interface SailAtSegment {
+  readonly step: number | null;
+  readonly stepName: string | null;
+  readonly heelRad: number | null;
+  readonly gustHeelRad: number | null;
+  readonly gustAwsMps: number | null;
+  readonly basis: SailBasis;
+  readonly reason: string;
+}
 
 export interface SailStep {
   readonly name: string;

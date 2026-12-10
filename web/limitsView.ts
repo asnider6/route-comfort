@@ -1,5 +1,5 @@
 /** The skipper's limits and what a departure runs over, as the page's text. Pure. */
-import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../src/core/discomfort";
+import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../src/core/discomfortSet";
 import { HAZARD_LABEL, SEVERITY_TITLE } from "../src/core/hazards";
 import type { SegmentReport } from "../src/core/report";
 import { limitRuns, type DiscomfortLimit, type HazardLimit, type LimitRun, type Limits } from "../src/core/limits";

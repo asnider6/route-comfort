@@ -1,5 +1,5 @@
 /** The compare grid as data: one column per route (or departure), one cell per row, marked against the skipper's limits. Pure. */
-import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "../src/core/discomfort";
+import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "../src/core/discomfortSet";
 import type { DepartureSummary } from "../src/core/departure";
 import { checkLimits, type Limits } from "../src/core/limits";
 import type { Survey, SurveyCell } from "../src/plugin/survey";

@@ -6,17 +6,11 @@ import type { BoatProfile } from "./boat";
 import type { SeakeepingBoat } from "./seakeepingBoat";
 import { buildConditions, type ConditionsRecord, type RecordInput } from "./conditions";
 import { describeOnBoard } from "./describe";
-import {
-  DISCOMFORT_KINDS,
-  DISCOMFORT_LABEL,
-  evaluateDiscomfort,
-  heelDiscomfort,
-  LEVEL_RANK,
-  type DiscomfortKind,
-  type DiscomfortSet,
-} from "./discomfort";
+import { LEVEL_RANK } from "./discomfort";
+import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, discomfortSet, type DiscomfortKind, type DiscomfortSet } from "./discomfortSet";
 import { fmtKn, fmtM } from "./format";
 import { byHazardOrder, evaluateHazards, HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE, type Hazard } from "./hazards";
+import { heelDiscomfort } from "./heelDiscomfort";
 import { carriedSail, requiredSail, type SailAtSegment, type SailPlanConfig } from "./sailPlan";
 import type { SailFlag, ScheduleSegment } from "./sailSchedule";
 import type { Thresholds } from "./thresholds";
@@ -78,7 +72,7 @@ export function assessOption(input: RecordInput, t: Thresholds, p: SailPlanConfi
     p,
     t,
   );
-  const discomfort = evaluateDiscomfort(record, t, sail);
+  const discomfort = discomfortSet(record, t, sail);
   const { boat: _boat, mode: _mode, tack: _tack, headingRad: _heading, boatSpeedMps: _speed, ...conditions } = record;
   return {
     option: input.option,

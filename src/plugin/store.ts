@@ -10,7 +10,7 @@ import { promisify } from "node:util";
 import { gunzip, gzip } from "node:zlib";
 import type { RouteAssessment } from "../core/assess";
 import type { BoatProfile } from "../core/boat";
-import type { DiscomfortKind } from "../core/discomfort";
+import type { DiscomfortKind } from "../core/discomfortSet";
 import type { HazardKind } from "../core/hazards";
 import type { LatLon } from "../core/types";
 import type { Preset, Thresholds } from "../core/thresholds";

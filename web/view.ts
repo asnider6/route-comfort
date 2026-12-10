@@ -5,7 +5,8 @@
  */
 import { estimatedFields, type BoatFields, type BoatProfile } from "../src/core/boat";
 import { hasTiming } from "../src/core/departure";
-import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind, type Level } from "../src/core/discomfort";
+import type { Level } from "../src/core/discomfort";
+import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "../src/core/discomfortSet";
 import { fmtDeg, fmtKn, fmtM, fmtS, hoursPhrase, sideLabel, waveLabel } from "../src/core/format";
 import { HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE, type Hazard } from "../src/core/hazards";
 import type { Provenance, Valued } from "../src/core/provenance";

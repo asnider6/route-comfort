@@ -7,7 +7,7 @@ import {
   withTimeDifferences,
   type DepartureSummary,
 } from "../../src/core/departure";
-import { DISCOMFORT_KINDS } from "../../src/core/discomfort";
+import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { MODERATE, resolveThresholds } from "../../src/core/thresholds";
 import { HOUR_MS, NOON, hazard, noForecast, quiet, rated, segment, windOnly } from "../helpers/reports";
 

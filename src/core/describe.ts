@@ -4,7 +4,8 @@
  * discomfort ratings. Missing data reads as missing, never as calm. Display units only here.
  */
 import type { ConditionsRecord, WaveConditions } from "./conditions";
-import { LEVEL_RANK, type DiscomfortSet } from "./discomfort";
+import { LEVEL_RANK } from "./discomfort";
+import type { DiscomfortSet } from "./discomfortSet";
 import { fmtKn, fmtM, fmtS, sideLabel, waveLabel } from "./format";
 import { heelPhrase } from "./heel";
 import type { SailAtSegment } from "./sailPlan";

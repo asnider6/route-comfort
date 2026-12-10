@@ -1,5 +1,5 @@
 /** The week of departures as data: which departures to survey, what to say about them, and the compact grid built from the survey. Pure. */
-import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../src/core/discomfort";
+import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../src/core/discomfortSet";
 import type { DepartureSummary } from "../src/core/departure";
 import type { Limits } from "../src/core/limits";
 import { mpsToKn } from "../src/core/units";

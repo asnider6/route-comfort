@@ -1,27 +1,14 @@
 import { describe, expect, it } from "vitest";
-import {
-  DISCOMFORT_KINDS,
-  DISCOMFORT_LABEL,
-  DISCOMFORT_SOURCE,
-  LEVEL_RANK,
-  evaluateDiscomfort,
-  heelDiscomfort,
-  resonanceLevel,
-  type Discomfort,
-  type DiscomfortKind,
-} from "../../src/core/discomfort";
+import { SEA_MOTION_SOURCE, evaluateDiscomfort, resonanceLevel, type Discomfort, type SeaMotionKind } from "../../src/core/discomfort";
 import { SEASICK_SOURCE } from "../../src/core/seasickness";
 import type { ConditionsRecord } from "../../src/core/conditions";
-import type { SailAtSegment } from "../../src/core/sailPlan";
-import { MODERATE, resolveThresholds, type Thresholds } from "../../src/core/thresholds";
+import { MODERATE, type Thresholds } from "../../src/core/thresholds";
 import type { WaveKind, WaveSystem } from "../../src/core/types";
-import { degToRad, knToMps, radToDeg } from "../../src/core/units";
+import { degToRad } from "../../src/core/units";
 import { entered } from "../../src/core/provenance";
 import { PS37_PROFILE, record, type RecordOverrides } from "../helpers/records";
-import { sailFor } from "../helpers/sailRecords";
 
-/** Rated with the sail the default plan requires, as the pipeline does before smoothing. */
-const rate = (r: ConditionsRecord, t: Thresholds): ReturnType<typeof evaluateDiscomfort> => evaluateDiscomfort(r, t, sailFor(r, t));
+const rate = (r: ConditionsRecord, t: Thresholds): ReturnType<typeof evaluateDiscomfort> => evaluateDiscomfort(r, t);
 
 const wave = (heightM: number, periodS: number, fromDeg: number, kind: WaveKind = "primarySwell"): WaveSystem => ({
   kind,
@@ -31,51 +18,10 @@ const wave = (heightM: number, periodS: number, fromDeg: number, kind: WaveKind 
 });
 
 /** Heading is 0, so 0° is ahead, 90° the beam, 180° astern. Wind from ahead by default. */
-const of = (kind: DiscomfortKind, over: RecordOverrides = {}): Discomfort => rate(record(over), MODERATE)[kind];
+const of = (kind: SeaMotionKind, over: RecordOverrides = {}): Discomfort => rate(record(over), MODERATE)[kind];
 
 const ROLL_S = PS37_PROFILE.rollPeriodS.value;
 const RUNNING: RecordOverrides["wind"] = { twsMps: 8, twdRad: Math.PI };
-
-describe("DISCOMFORT_SOURCE", () => {
-  it("names a source for every kind", () => {
-    expect(Object.keys(DISCOMFORT_SOURCE)).toEqual([...DISCOMFORT_KINDS]);
-    DISCOMFORT_KINDS.forEach((kind) => {
-      expect(DISCOMFORT_SOURCE[kind].length).toBeGreaterThan(0);
-    });
-  });
-});
-
-describe("evaluateDiscomfort: shape", () => {
-  it("has the five kinds in order, with labels and level ranks", () => {
-    expect(DISCOMFORT_KINDS).toEqual(["seasickness", "slamming", "roll", "heel", "confusedSea"]);
-    expect(DISCOMFORT_LABEL.roll).toBe("rolling");
-    expect(DISCOMFORT_LABEL.confusedSea).toBe("confused sea");
-    expect(LEVEL_RANK).toEqual({
-      unknown: 0,
-      none: 0,
-      low: 1,
-      moderate: 2,
-      high: 3,
-    });
-    const set = rate(record(), MODERATE);
-    expect(Object.keys(set)).toEqual([...DISCOMFORT_KINDS]);
-  });
-
-  it("gives every rated level a reason with numbers", () => {
-    const set = rate(
-      record({
-        wind: { twsMps: knToMps(25), twdRad: 0 },
-        waves: [wave(4, 7, 0), wave(1.6, 9, 90, "windSea")],
-      }),
-      MODERATE,
-    );
-    const rated = DISCOMFORT_KINDS.map((k) => set[k]).filter((d) => d.level !== "none" && d.level !== "unknown");
-    expect(rated.length).toBeGreaterThanOrEqual(3);
-    rated.forEach((d) => {
-      expect(d.reason).toMatch(/\d/);
-    });
-  });
-});
 
 describe("seasickness", () => {
   it("reproduces the checked values: low, moderate, high", () => {
@@ -88,7 +34,7 @@ describe("seasickness", () => {
     expect(mod.level).toBe("moderate");
     expect(high.pct).toBeCloseTo(34.902, 2);
     expect(high.level).toBe("high");
-    expect(DISCOMFORT_SOURCE.seasickness).toBe(SEASICK_SOURCE);
+    expect(SEA_MOTION_SOURCE.seasickness).toBe(SEASICK_SOURCE);
     expect(low.judgement).toBe(false);
   });
 
@@ -194,10 +140,6 @@ describe("a combined sea with no breakdown", () => {
     expect(d.level).toBe("unknown");
     expect(d.reason).toBe("2.4 m combined sea, direction and period unknown");
   });
-
-  it("leaves the heel to the wind, which it does not need waves for", () => {
-    expect(of("heel", { waves: null, combinedHsM: 2.4 }).level).not.toBe("unknown");
-  });
 });
 
 describe("slamming", () => {
@@ -299,14 +241,6 @@ describe("roll", () => {
       expect(d.level).toBe("high");
       expect(d.reason).toContain("encounter period");
     });
-
-    it("follows the preset and an override", () => {
-      const r = record({ waves: [farBeam(1.6)] });
-      expect(rate(r, resolveThresholds("conservative")).roll.level).toBe("moderate");
-      expect(rate(r, MODERATE).roll.level).toBe("none");
-      expect(rate(r, resolveThresholds("bold")).roll.level).toBe("none");
-      expect(rate(r, resolveThresholds("moderate", { beamSwellRollHsM: 1.5 })).roll.level).toBe("moderate");
-    });
   });
 
   it("is moderate at 1.3 x a timed roll period, none at 2 x", () => {
@@ -315,20 +249,6 @@ describe("roll", () => {
     const far = of("roll", { boat: timed, waves: [beam(2 * ROLL_S)] });
     expect(far.level).toBe("none");
     expect(far.reason).toContain("No beam or quarter seas near the roll period");
-  });
-
-  it("takes the moderate band from rollModerateWindowFactor: 3 widens it, 1 leaves no band beyond high", () => {
-    const r = record({ boat: timed, waves: [beam(1.5 * ROLL_S)] });
-    expect(rate(r, resolveThresholds("moderate", { rollModerateWindowFactor: 3 })).roll.level).toBe("moderate");
-    expect(rate(r, MODERATE).roll.level).toBe("none");
-    const edge = record({ boat: timed, waves: [beam(1.3 * ROLL_S)] });
-    expect(rate(edge, resolveThresholds("moderate", { rollModerateWindowFactor: 1 })).roll.level).toBe("none");
-  });
-
-  it("says the moderate window in the reason from the threshold", () => {
-    const r = record({ boat: timed, waves: [beam(1.5 * ROLL_S)] });
-    const d = rate(r, resolveThresholds("moderate", { rollModerateWindowFactor: 3 })).roll;
-    expect(d.reason).toContain("moderate within 60%");
   });
 
   it("is high for a quarter sea at the roll period, naming the side", () => {
@@ -406,119 +326,6 @@ describe("roll", () => {
 
   it("is unknown without a breakdown", () => {
     expect(of("roll", { waves: null }).level).toBe("unknown");
-  });
-});
-
-describe("heel", () => {
-  const closeHauled = (kn: number): RecordOverrides => ({
-    wind: { twsMps: knToMps(kn), twdRad: degToRad(45) },
-    option: { boatSpeedMps: 0 },
-  });
-  const heelSail = (deg: number, over: Partial<SailAtSegment> = {}): SailAtSegment => ({
-    step: 1,
-    stepName: "First reef",
-    heelRad: degToRad(deg),
-    gustHeelRad: null,
-    gustAwsMps: null,
-    basis: "heel",
-    reason: `Heeling about ${deg}° with the First reef in 20 kn apparent; no gust forecast; default reef point (no owner reef point set)`,
-    ...over,
-  });
-  const heelOf = (sail: SailAtSegment, over: RecordOverrides = closeHauled(20), t: Thresholds = MODERATE): Discomfort =>
-    evaluateDiscomfort(record(over), t, sail).heel;
-
-  it("is high when the heel is above the tolerance, with the sail's reason", () => {
-    const sail = heelSail(23);
-    const d = heelOf(sail);
-    expect(d.level).toBe("high");
-    expect(d.reason).toBe(sail.reason);
-  });
-
-  it("is moderate at 16°, low at 8°, each with the sail's reason", () => {
-    const moderate = heelSail(16);
-    const low = heelSail(8);
-    expect(heelOf(moderate)).toMatchObject({ level: "moderate", reason: moderate.reason });
-    expect(heelOf(low)).toMatchObject({ level: "low", reason: low.reason });
-  });
-
-  it("takes a heel equal to the moderate threshold as moderate, and follows the scaled tolerance", () => {
-    expect(heelOf(heelSail(15)).level).toBe("moderate");
-    expect(heelOf(heelSail(18), closeHauled(20), resolveThresholds("conservative")).level).toBe("high");
-    expect(heelOf(heelSail(18)).level).toBe("moderate");
-  });
-
-  it("is moderate at the tolerance itself, high only above it, and none with no heel", () => {
-    const tolerance = radToDeg(MODERATE.heelToleranceRad);
-    expect(heelOf(heelSail(tolerance)).level).toBe("moderate");
-    expect(heelOf(heelSail(tolerance + 0.1)).level).toBe("high");
-    expect(heelOf(heelSail(0)).level).toBe("none");
-  });
-
-  it("reads the sail's heel on a close reach, and names a broad reach when it is downwind", () => {
-    const closeReach = of("heel", { wind: { twsMps: knToMps(14), twdRad: degToRad(70) }, option: { boatSpeedMps: 2.5 } });
-    expect(["low", "moderate", "high"]).toContain(closeReach.level);
-    const broad = record({ wind: { twsMps: knToMps(27), twdRad: degToRad(135) } });
-    const downwind = heelDiscomfort(
-      broad,
-      MODERATE,
-      heelSail(0, { basis: "downwind", heelRad: null, reason: "Broad reaching in 27 kn true (judgement)" }),
-    );
-    expect(downwind.level).toBe("none");
-    expect(downwind.reason).toContain("on a broad reach");
-  });
-
-  it("is none when motoring in a known wind, and unknown when motoring with no wind forecast", () => {
-    const motoring = { mode: "motoring" as const };
-    const sail = heelSail(0, { basis: "motoring", heelRad: null, reason: "Motoring: no sails up" });
-    expect(heelDiscomfort({ ...record(closeHauled(20)), ...motoring }, MODERATE, sail)).toMatchObject({ level: "none" });
-    expect(heelDiscomfort({ ...record(closeHauled(20)), ...motoring, wind: null }, MODERATE, sail)).toMatchObject({
-      level: "unknown",
-      reason: "No wind forecast here",
-    });
-  });
-
-  it("is none downwind, naming the point of sail", () => {
-    const sail = heelSail(0, {
-      basis: "downwind",
-      heelRad: null,
-      reason: "Running in 27 kn true, above the 25 kn downwind reef point (judgement)",
-    });
-    const d = heelOf(sail, { wind: { twsMps: knToMps(27), twdRad: Math.PI } });
-    expect(d.level).toBe("none");
-    expect(d.reason).toContain("running");
-    expect(d.reason).toContain(sail.reason);
-  });
-
-  it("is none when motoring: no sails up", () => {
-    const sail: SailAtSegment = {
-      step: null,
-      stepName: null,
-      heelRad: null,
-      gustHeelRad: null,
-      gustAwsMps: null,
-      basis: "motoring",
-      reason: "Motoring: no sails up",
-    };
-    expect(heelOf(sail)).toMatchObject({ level: "none", reason: "Motoring: no sails up" });
-  });
-
-  it("is unknown with no wind, and always judgement", () => {
-    const r = record({ wind: { twsMps: null, twdRad: null } });
-    const u = evaluateDiscomfort(r, MODERATE, sailFor(r)).heel;
-    expect(u.level).toBe("unknown");
-    expect(u.reason).toBe("No wind forecast here");
-    expect(u.judgement).toBe(true);
-    expect(heelOf(heelSail(23)).judgement).toBe(true);
-  });
-
-  it("reads the required sail in the pipeline: a working plan close-hauled in 27 kn is not high", () => {
-    const d = of("heel", closeHauled(27));
-    expect(["low", "moderate"]).toContain(d.level);
-    expect(d.reason).toMatch(/reef/);
-  });
-
-  it("does not depend on waves", () => {
-    expect(of("heel", { ...closeHauled(27), waves: null }).level).toBe(of("heel", closeHauled(27)).level);
   });
 });
 

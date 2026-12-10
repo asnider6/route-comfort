@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/assess";
 import { parsePolar } from "../../src/core/polar";
 import { segmentMaxLengthM } from "../../src/core/segment";
-import { DISCOMFORT_KINDS } from "../../src/core/discomfort";
+import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { recordFor, scheduleSegments, withCarriedSail } from "../../src/core/report";
 import { sailSchedule } from "../../src/core/sailSchedule";
 import { defaultSailPlanConfig, requiredSail, type SailAtSegment } from "../../src/core/sailPlan";

@@ -1,5 +1,5 @@
 /**
- * Discomfort by kind: seasickness, slamming, roll, heel and confused sea, each with a
+ * Discomfort from the sea's motion: seasickness, slamming, roll and confused sea, each with a
  * level and a reason with the actual numbers. Kept apart from safety (`hazards.ts`). A pure function
  * of the conditions record; thresholds come from `Thresholds`. Missing data is `unknown`, never `none`.
  */
@@ -8,24 +8,10 @@ import type { ConditionsRecord, WaveConditions } from "./conditions";
 import { fmtDeg, fmtHz, fmtM, fmtS, sideLabel, waveLabel } from "./format";
 import { SEASICK_SOURCE, seasickPct, verticalAccelRmsMps2, wfWeight } from "./seasickness";
 import { rollWindows, type RollWindows, type Thresholds } from "./thresholds";
-import { POINT_OF_SAIL_LABEL } from "./wind";
 
-/** The sail carried on a segment, as the sail plan works it out: the heel discomfort reads it. */
-export type SailBasis = "heel" | "downwind" | "motoring" | "unknown";
+export type SeaMotionKind = "seasickness" | "slamming" | "roll" | "confusedSea";
 
-export interface SailAtSegment {
-  readonly step: number | null;
-  readonly stepName: string | null;
-  readonly heelRad: number | null;
-  readonly gustHeelRad: number | null;
-  readonly gustAwsMps: number | null;
-  readonly basis: SailBasis;
-  readonly reason: string;
-}
-
-export type DiscomfortKind = "seasickness" | "slamming" | "roll" | "heel" | "confusedSea";
-
-export const DISCOMFORT_KINDS: readonly DiscomfortKind[] = ["seasickness", "slamming", "roll", "heel", "confusedSea"] as const;
+export const SEA_MOTION_KINDS: readonly SeaMotionKind[] = ["seasickness", "slamming", "roll", "confusedSea"] as const;
 
 export type Level = "none" | "low" | "moderate" | "high" | "unknown";
 
@@ -46,36 +32,31 @@ export interface Discomfort {
   readonly pct?: number;
 }
 
-export type DiscomfortSet = Readonly<Record<DiscomfortKind, Discomfort>>;
-
-export const DISCOMFORT_LABEL: Readonly<Record<DiscomfortKind, string>> = {
+export const SEA_MOTION_LABEL: Readonly<Record<SeaMotionKind, string>> = {
   seasickness: "seasickness",
   slamming: "slamming",
   roll: "rolling",
-  heel: "heel",
   confusedSea: "confused sea",
 } as const;
 
 /** Where each kind's rule comes from. Stored once with an assessment, not on every rating. */
-export const DISCOMFORT_SOURCE: Readonly<Record<DiscomfortKind, string>> = {
+export const SEA_MOTION_SOURCE: Readonly<Record<SeaMotionKind, string>> = {
   seasickness: SEASICK_SOURCE,
   slamming: "Ochi's slamming conditions (bow emergence); NORDFORSK 1987 uses 3% slam probability for ships; estimate, no hull model",
   roll: "IMO MSC.1/Circ.1228 (resonance, adapted from ships); judgement for rolly downwind",
-  heel: "Heel model calibrated from one reef point, for the sail step the plan carries; the tolerance and the moderate angle are judgement",
   confusedSea: "v1 cross-sea rule; judgement",
 };
 
 /** What each kind normally carries; the roll kind is judgement only for its downwind case. */
-const JUDGEMENT: Readonly<Record<DiscomfortKind, boolean>> = {
+const JUDGEMENT: Readonly<Record<SeaMotionKind, boolean>> = {
   seasickness: false,
   slamming: false,
   roll: false,
-  heel: true,
   confusedSea: true,
 };
 
 const make = (
-  kind: DiscomfortKind,
+  kind: SeaMotionKind,
   level: Level,
   reason: string,
   extra: Partial<Pick<Discomfort, "judgement" | "pct">> = {},
@@ -108,7 +89,7 @@ const isQuarterOrFollowing = (w: WaveConditions): boolean => w.angleClass === "q
 
 /** Run a kind's rule over the wave systems, or report `unknown` when there is no breakdown. */
 const withWaves =
-  (kind: DiscomfortKind, rule: (waves: readonly WaveConditions[], r: ConditionsRecord, t: Thresholds) => Discomfort) =>
+  (kind: SeaMotionKind, rule: (waves: readonly WaveConditions[], r: ConditionsRecord, t: Thresholds) => Discomfort) =>
   (r: ConditionsRecord, t: Thresholds): Discomfort =>
     r.waves === null
       ? make(
@@ -257,32 +238,6 @@ const roll = withWaves("roll", (waves, r, t) => {
   return make("roll", "none", `No beam or quarter seas near the roll period (${fmtS(rollPeriod.value)}) and no big following sea on a run`);
 });
 
-const heelLevel = (heelRad: number, t: Thresholds): Level => {
-  if (heelRad > t.heelToleranceRad) return "high";
-  if (heelRad >= t.heelModerateRad) return "moderate";
-  return heelRad > 0 ? "low" : "none";
-};
-
-/**
- * Heel in the mean apparent wind for the sail step carried. High only when no step keeps
- * heel within the skipper's tolerance; off the wind and motoring there is no heel to speak of.
- */
-export const heelDiscomfort = (r: ConditionsRecord, t: Thresholds, sail: SailAtSegment): Discomfort => {
-  const wind = r.wind;
-  if (wind === null) return make("heel", "unknown", "No wind forecast here");
-  if (r.mode === "motoring" || sail.basis === "motoring") return make("heel", "none", "Motoring: no sails up");
-  if (sail.basis === "unknown") return make("heel", "unknown", sail.reason);
-  if (sail.basis === "downwind")
-    return make(
-      "heel",
-      "none",
-      `Little heel ${wind.pointOfSail === "running" ? "when running" : `on a ${POINT_OF_SAIL_LABEL[wind.pointOfSail].toLowerCase()}`}: ${sail.reason}`,
-    );
-  const heelRad = sail.heelRad;
-  if (heelRad === null) return make("heel", "unknown", sail.reason);
-  return make("heel", heelLevel(heelRad, t), sail.reason);
-};
-
 /** Ranks a pair that makes the sea high above any that does not: more than any wave height, so only its own height breaks a tie. */
 const HIGH_PAIR_RANK = 1000;
 
@@ -315,15 +270,10 @@ const confusedSea = withWaves("confusedSea", (waves, _r, t) => {
       );
 });
 
-const EVALUATORS: Readonly<Record<DiscomfortKind, (r: ConditionsRecord, t: Thresholds, sail: SailAtSegment) => Discomfort>> = {
-  seasickness,
-  slamming,
-  roll,
-  heel: heelDiscomfort,
-  confusedSea,
-};
-
-/** One discomfort rating per kind; heel reads the sail step carried. */
-export function evaluateDiscomfort(r: ConditionsRecord, t: Thresholds, sail: SailAtSegment): DiscomfortSet {
-  return Object.fromEntries(DISCOMFORT_KINDS.map((k) => [k, EVALUATORS[k](r, t, sail)])) as DiscomfortSet;
-}
+/** One discomfort rating per kind of sea motion. */
+export const evaluateDiscomfort = (r: ConditionsRecord, t: Thresholds): Readonly<Record<SeaMotionKind, Discomfort>> => ({
+  seasickness: seasickness(r, t),
+  slamming: slamming(r, t),
+  roll: roll(r, t),
+  confusedSea: confusedSea(r, t),
+});

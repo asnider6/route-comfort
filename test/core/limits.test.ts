@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { summarizeDeparture, type DepartureSummary } from "../../src/core/departure";
-import { DISCOMFORT_KINDS, type DiscomfortKind } from "../../src/core/discomfort";
+import { DISCOMFORT_KINDS, type DiscomfortKind } from "../../src/core/discomfortSet";
 import { DEFAULT_LIMITS, checkLimits, limitRuns, type Limits } from "../../src/core/limits";
 import { GAP_TEXT } from "../../src/core/report";
 import { NOON, combinedOnly, hazard, noForecast, rated, segment, windOnly } from "../helpers/reports";

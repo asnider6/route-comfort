@@ -4,7 +4,8 @@
  */
 import type { DepartureSummary, SegmentHazard } from "./departure";
 import { HAZARD_ORDER, type HazardSeverity, type HazardKind } from "./hazards";
-import { DISCOMFORT_KINDS, LEVEL_RANK, type DiscomfortKind, type Level } from "./discomfort";
+import { LEVEL_RANK, type Level } from "./discomfort";
+import { DISCOMFORT_KINDS, type DiscomfortKind } from "./discomfortSet";
 import { runsBy } from "./runs";
 import { forecastCoverage, GAP_TEXT, segmentHazards, type SegmentReport } from "./report";
 

@@ -10,7 +10,7 @@ import { assessRoute, type AssessConfig, type RouteAssessment } from "../../src/
 import { parsePolar } from "../../src/core/polar";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { segmentMaxLengthM, segmentRoute } from "../../src/core/segment";
-import { DISCOMFORT_KINDS } from "../../src/core/discomfort";
+import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { resolveThresholds } from "../../src/core/thresholds";
 import type { LatLon } from "../../src/core/types";
 import { knToMps } from "../../src/core/units";

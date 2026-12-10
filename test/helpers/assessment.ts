@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { departureStatus, summarizeDeparture } from "../../src/core/departure";
 import { scheduleSegments, type SegmentReport } from "../../src/core/report";
-import { DISCOMFORT_SOURCE } from "../../src/core/discomfort";
+import { DISCOMFORT_SOURCE } from "../../src/core/discomfortSet";
 import { HAZARD_SOURCE } from "../../src/core/hazards";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { sailSchedule } from "../../src/core/sailSchedule";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DISCOMFORT_KINDS } from "../../src/core/discomfort";
+import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { clockTicks, discomfortLanes, sailLane, stripWidthCss } from "../../web/chart";
 import type { Departure } from "../../web/view";
 import { hazard } from "../helpers/reports";

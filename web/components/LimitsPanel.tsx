@@ -1,4 +1,4 @@
-import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "../../src/core/discomfort";
+import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "../../src/core/discomfortSet";
 import type { DiscomfortLimit, HazardLimit, Limits } from "../../src/core/limits";
 import { limitsLine } from "../limitsView";
 import { sentenceCase } from "../text";

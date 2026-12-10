@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assessOption, chooseOption, isForecastGap, recordFor, scheduleSegments, withCarriedSail } from "../../src/core/report";
 import { buildConditions } from "../../src/core/conditions";
-import { DISCOMFORT_KINDS } from "../../src/core/discomfort";
+import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { MODERATE } from "../../src/core/thresholds";
 import { knToMps } from "../../src/core/units";

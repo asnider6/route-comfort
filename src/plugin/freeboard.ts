@@ -5,7 +5,8 @@
  */
 import { randomUUID } from "node:crypto";
 import { destinationPoint, initialBearingRad } from "../core/geo";
-import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, LEVEL_RANK } from "../core/discomfort";
+import { LEVEL_RANK } from "../core/discomfort";
+import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../core/discomfortSet";
 import { HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE } from "../core/hazards";
 import { asSentence, hoursPhrase } from "../core/format";
 import { runsBy } from "../core/runs";
