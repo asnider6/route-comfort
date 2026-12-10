@@ -1,0 +1,1277 @@
+{
+  "departure": "2026-12-03T00:00:00.000Z",
+  "written": [
+    {
+      "type": "regions",
+      "id": "<uuid-1>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 1, ETA 2026-12-03 00:00 UTC. Motoring in 13 kn gusting 16 kn (Beaufort 4), apparent 8 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 13 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.4217884784673,
+                  47.68047779442369
+                ],
+                [
+                  -122.45836183082025,
+                  47.75781904517381
+                ],
+                [
+                  -122.43475224661805,
+                  47.76286974188377
+                ],
+                [
+                  -122.39821038181894,
+                  47.68552099804763
+                ],
+                [
+                  -122.4217884784673,
+                  47.68047779442369
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-2>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 1, ETA 2026-12-03 00:00 UTC. Motoring in 13 kn gusting 16 kn (Beaufort 4), apparent 8 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 13 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 47.72167395065115,
+          "longitude": -122.42826523681484
+        },
+        "href": "/resources/regions/<uuid-1>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-3>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 2, ETA 2026-12-03 00:58 UTC. Motoring in 12 kn gusting 17 kn (Beaufort 4), apparent 7 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.45836183082025,
+                  47.75781904517381
+                ],
+                [
+                  -122.49504409222124,
+                  47.835148637449684
+                ],
+                [
+                  -122.47140290915688,
+                  47.84020685764109
+                ],
+                [
+                  -122.43475224661805,
+                  47.76286974188377
+                ],
+                [
+                  -122.45836183082025,
+                  47.75781904517381
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-4>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 2, ETA 2026-12-03 00:58 UTC. Motoring in 12 kn gusting 17 kn (Beaufort 4), apparent 7 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 47.79901313603985,
+          "longitude": -122.4648771999486
+        },
+        "href": "/resources/regions/<uuid-3>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-5>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 3, ETA 2026-12-03 01:56 UTC. Motoring in 12 kn gusting 17 kn (Beaufort 4), apparent 7 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.49504409222124,
+                  47.835148637449684
+                ],
+                [
+                  -122.53183586740903,
+                  47.912466504745844
+                ],
+                [
+                  -122.5081629737825,
+                  47.91753227896193
+                ],
+                [
+                  -122.47140290915688,
+                  47.84020685764109
+                ],
+                [
+                  -122.49504409222124,
+                  47.835148637449684
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-6>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 3, ETA 2026-12-03 01:56 UTC. Motoring in 12 kn gusting 17 kn (Beaufort 4), apparent 7 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 47.876340644997704,
+          "longitude": -122.50159831825468
+        },
+        "href": "/resources/regions/<uuid-5>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-7>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 4, ETA 2026-12-03 02:55 UTC. Motoring in 12 kn gusting 16 kn (Beaufort 4), apparent 8 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.53040563116495,
+                  47.91044949620063
+                ],
+                [
+                  -122.58771600548458,
+                  47.96923729152736
+                ],
+                [
+                  -122.56688932623652,
+                  47.97834771536942
+                ],
+                [
+                  -122.50959253864713,
+                  47.919549563624884
+                ],
+                [
+                  -122.53040563116495,
+                  47.91044949620063
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-8>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 4, ETA 2026-12-03 02:55 UTC. Motoring in 12 kn gusting 16 kn (Beaufort 4), apparent 8 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 47.944400050083495,
+          "longitude": -122.54863549779236
+        },
+        "href": "/resources/regions/<uuid-7>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-9>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 5, ETA 2026-12-03 03:46 UTC. Motoring in 11 kn gusting 16 kn (Beaufort 4), apparent 7 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 11 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.58771600548458,
+                  47.96923729152736
+                ],
+                [
+                  -122.64515698562136,
+                  48.027996506366144
+                ],
+                [
+                  -122.62431672224034,
+                  48.03711731478374
+                ],
+                [
+                  -122.56688932623652,
+                  47.97834771536942
+                ],
+                [
+                  -122.58771600548458,
+                  47.96923729152736
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-10>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 5, ETA 2026-12-03 03:46 UTC. Motoring in 11 kn gusting 16 kn (Beaufort 4), apparent 7 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 11 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.00317875642342,
+          "longitude": -122.6060043229331
+        },
+        "href": "/resources/regions/<uuid-9>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-11>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 6, ETA 2026-12-03 04:36 UTC. Motoring in 12 kn gusting 19 kn (Beaufort 4), apparent 8 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.64515698562136,
+                  48.027996506366144
+                ],
+                [
+                  -122.70272907572466,
+                  48.0867270164081
+                ],
+                [
+                  -122.6818752311265,
+                  48.095858237623894
+                ],
+                [
+                  -122.62431672224034,
+                  48.03711731478374
+                ],
+                [
+                  -122.64515698562136,
+                  48.027996506366144
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-12>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 6, ETA 2026-12-03 04:36 UTC. Motoring in 12 kn gusting 19 kn (Beaufort 4), apparent 8 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.06192883429239,
+          "longitude": -122.66350400710415
+        },
+        "href": "/resources/regions/<uuid-11>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-13>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 7, ETA 2026-12-03 05:27 UTC. Motoring in 12 kn gusting 20 kn (Beaufort 4), apparent 9 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.70272907572466,
+                  48.0867270164081
+                ],
+                [
+                  -122.76043278197795,
+                  48.14542869671624
+                ],
+                [
+                  -122.73956535940013,
+                  48.15457035901782
+                ],
+                [
+                  -122.6818752311265,
+                  48.095858237623894
+                ],
+                [
+                  -122.70272907572466,
+                  48.0867270164081
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-14>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 7, ETA 2026-12-03 05:27 UTC. Motoring in 12 kn gusting 20 kn (Beaufort 4), apparent 9 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.12065015910038,
+          "longitude": -122.72113505563124
+        },
+        "href": "/resources/regions/<uuid-13>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-15>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 8, ETA 2026-12-03 06:17 UTC. Motoring in 13 kn gusting 20 kn (Beaufort 4), apparent 14 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 13 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.74962870091726,
+                  48.14167597937428
+                ],
+                [
+                  -122.85963691491874,
+                  48.139438769593944
+                ],
+                [
+                  -122.86041529144121,
+                  48.15608608380935
+                ],
+                [
+                  -122.75037141955427,
+                  48.15832401942951
+                ],
+                [
+                  -122.74962870091726,
+                  48.14167597937428
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-16>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 8, ETA 2026-12-03 06:17 UTC. Motoring in 13 kn gusting 20 kn (Beaufort 4), apparent 14 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 13 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.14889433929251,
+          "longitude": -122.80501421931599
+        },
+        "href": "/resources/regions/<uuid-15>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-17>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 9, ETA 2026-12-03 07:10 UTC. Motoring in 12 kn gusting 16 kn (Beaufort 4), apparent 12 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.85963691491874,
+                  48.139438769593944
+                ],
+                [
+                  -122.96963531577563,
+                  48.13709658074355
+                ],
+                [
+                  -122.97044933935577,
+                  48.15374313515477
+                ],
+                [
+                  -122.86041529144121,
+                  48.15608608380935
+                ],
+                [
+                  -122.85963691491874,
+                  48.139438769593944
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-18>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 9, ETA 2026-12-03 07:10 UTC. Motoring in 12 kn gusting 16 kn (Beaufort 4), apparent 12 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 12 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.14660426639954,
+          "longitude": -122.91503540616013
+        },
+        "href": "/resources/regions/<uuid-17>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-19>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 10, ETA 2026-12-03 08:03 UTC. Motoring in 11 kn gusting 15 kn (Beaufort 4), apparent 12 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 11 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -122.96963531577563,
+                  48.13709658074355
+                ],
+                [
+                  -123.07962345539022,
+                  48.134649431034276
+                ],
+                [
+                  -123.08047311470749,
+                  48.15129519169591
+                ],
+                [
+                  -122.97044933935577,
+                  48.15374313515477
+                ],
+                [
+                  -122.96963531577563,
+                  48.13709658074355
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-20>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 10, ETA 2026-12-03 08:03 UTC. Motoring in 11 kn gusting 15 kn (Beaufort 4), apparent 12 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 11 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.14420920646584,
+          "longitude": -123.02504655023671
+        },
+        "href": "/resources/regions/<uuid-19>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-21>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 11, ETA 2026-12-03 08:56 UTC. Motoring in 14 kn (Beaufort 4), apparent 14 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 14 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.07962345539022,
+                  48.134649431034276
+                ],
+                [
+                  -123.18960088598352,
+                  48.13209733948897
+                ],
+                [
+                  -123.19048616922511,
+                  48.14874227247544
+                ],
+                [
+                  -123.08047311470749,
+                  48.15129519169591
+                ],
+                [
+                  -123.07962345539022,
+                  48.134649431034276
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-22>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 11, ETA 2026-12-03 08:56 UTC. Motoring in 14 kn (Beaufort 4), apparent 14 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 14 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.14170917811816,
+          "longitude": -123.13504720335956
+        },
+        "href": "/resources/regions/<uuid-21>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-23>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 12, ETA 2026-12-03 09:49 UTC. Motoring in 17 kn gusting 17 kn (Beaufort 5), apparent 17 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 17 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.18960088598352,
+                  48.13209733948897
+                ],
+                [
+                  -123.29956716010913,
+                  48.12944032594162
+                ],
+                [
+                  -123.30048805497069,
+                  48.14608439734797
+                ],
+                [
+                  -123.19048616922511,
+                  48.14874227247544
+                ],
+                [
+                  -123.18960088598352,
+                  48.13209733948897
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-24>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 12, ETA 2026-12-03 09:49 UTC. Motoring in 17 kn gusting 17 kn (Beaufort 5), apparent 17 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 17 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.13910420079518,
+          "longitude": -123.24503691766833
+        },
+        "href": "/resources/regions/<uuid-23>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-25>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 13, ETA 2026-12-03 10:42 UTC. Motoring in 16 kn gusting 16 kn (Beaufort 5), apparent 15 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 16 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.29956716010913,
+                  48.12944032594162
+                ],
+                [
+                  -123.4095218306667,
+                  48.126678411036615
+                ],
+                [
+                  -123.4104783243529,
+                  48.14332158697936
+                ],
+                [
+                  -123.30048805497069,
+                  48.14608439734797
+                ],
+                [
+                  -123.29956716010913,
+                  48.12944032594162
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-26>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 13, ETA 2026-12-03 10:42 UTC. Motoring in 16 kn gusting 16 kn (Beaufort 5), apparent 15 kn. Seas under 0.3 m. At night. Hazards: caution: Wind 16 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.13639429474666,
+          "longitude": -123.3550152456424
+        },
+        "href": "/resources/regions/<uuid-25>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-27>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 14, ETA 2026-12-03 11:35 UTC. Motoring in 11 kn gusting 11 kn (Beaufort 4), apparent 11 kn. 0.3 m primary swell ahead every 7.2 s. Motion: pitching. At night. Hazards: caution: Wind 11 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.41368237099014,
+                  48.12704322333676
+                ],
+                [
+                  -123.52229035301316,
+                  48.14937261355511
+                ],
+                [
+                  -123.51495495717822,
+                  48.165292975041744
+                ],
+                [
+                  -123.40631648755938,
+                  48.142956659002536
+                ],
+                [
+                  -123.41368237099014,
+                  48.12704322333676
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-28>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 14, ETA 2026-12-03 11:35 UTC. Motoring in 11 kn gusting 11 kn (Beaufort 4), apparent 11 kn. 0.3 m primary swell ahead every 7.2 s. Motion: pitching. At night. Hazards: caution: Wind 11 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.14617921949959,
+          "longitude": -123.46429979593626
+        },
+        "href": "/resources/regions/<uuid-27>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-29>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 15, ETA 2026-12-03 12:29 UTC. Motoring in 9 kn (Beaufort 3), apparent 5 kn. 0.3 m primary swell ahead every 7 s. Motion: pitching. At night. Hazards: caution: Wind 9 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.52229035301316,
+                  48.14937261355511
+                ],
+                [
+                  -123.63099267742655,
+                  48.171599585424694
+                ],
+                [
+                  -123.6236878649234,
+                  48.18752684936071
+                ],
+                [
+                  -123.51495495717822,
+                  48.165292975041744
+                ],
+                [
+                  -123.52229035301316,
+                  48.14937261355511
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-30>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 15, ETA 2026-12-03 12:29 UTC. Motoring in 9 kn (Beaufort 3), apparent 5 kn. 0.3 m primary swell ahead every 7 s. Motion: pitching. At night. Hazards: caution: Wind 9 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.16846087826087,
+          "longitude": -123.57297024996853
+        },
+        "href": "/resources/regions/<uuid-29>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-31>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 16, ETA 2026-12-03 13:24 UTC. Motoring in 4 kn gusting 5 kn (Beaufort 2), apparent 6 kn. 0.3 m primary swell ahead every 6.8 s. Motion: pitching. At night. Hazards: caution: Wind 4 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.63099267742655,
+                  48.171599585424694
+                ],
+                [
+                  -123.73978906496504,
+                  48.19372397011125
+                ],
+                [
+                  -123.73251493138467,
+                  48.209658112969755
+                ],
+                [
+                  -123.6236878649234,
+                  48.18752684936071
+                ],
+                [
+                  -123.63099267742655,
+                  48.171599585424694
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-32>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 16, ETA 2026-12-03 13:24 UTC. Motoring in 4 kn gusting 5 kn (Beaufort 2), apparent 6 kn. 0.3 m primary swell ahead every 6.8 s. Motion: pitching. At night. Hazards: caution: Wind 4 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.19064002247921,
+          "longitude": -123.68173495489229
+        },
+        "href": "/resources/regions/<uuid-31>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-33>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 17, ETA 2026-12-03 14:19 UTC. Motoring in 5 kn gusting 5 kn (Beaufort 2), apparent 5 kn. 0.3 m primary swell ahead every 6.7 s. Motion: pitching. At night. Hazards: caution: Wind 5 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.73978906496504,
+                  48.19372397011125
+                ],
+                [
+                  -123.84867923382636,
+                  48.21574559920742
+                ],
+                [
+                  -123.84143587461078,
+                  48.23168659730617
+                ],
+                [
+                  -123.73251493138467,
+                  48.209658112969755
+                ],
+                [
+                  -123.73978906496504,
+                  48.19372397011125
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-34>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 17, ETA 2026-12-03 14:19 UTC. Motoring in 5 kn gusting 5 kn (Beaufort 2), apparent 5 kn. 0.3 m primary swell ahead every 6.7 s. Motion: pitching. At night. Hazards: caution: Wind 5 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.212716483455445,
+          "longitude": -123.79059363010042
+        },
+        "href": "/resources/regions/<uuid-33>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-35>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 18, ETA 2026-12-03 15:13 UTC. Motoring in 7 kn (Beaufort 3), apparent 8 kn. 0.3 m primary swell ahead every 7 s. Motion: pitching. At night. Hazards: caution: Wind 7 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.84867923382636,
+                  48.21574559920742
+                ],
+                [
+                  -123.95766289966991,
+                  48.237664304737976
+                ],
+                [
+                  -123.95045041010842,
+                  48.25361213423951
+                ],
+                [
+                  -123.84143587461078,
+                  48.23168659730617
+                ],
+                [
+                  -123.84867923382636,
+                  48.21574559920742
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-36>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 18, ETA 2026-12-03 15:13 UTC. Motoring in 7 kn (Beaufort 3), apparent 8 kn. 0.3 m primary swell ahead every 7 s. Motion: pitching. At night. Hazards: caution: Wind 7 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.23469009292005,
+          "longitude": -123.89954599244615
+        },
+        "href": "/resources/regions/<uuid-35>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-37>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 19, ETA 2026-12-03 16:08 UTC. Motoring in 8 kn (Beaufort 3), apparent 9 kn. 0.3 m primary swell ahead every 7.5 s. Motion: pitching. Hazards: caution: Wind 8 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -123.95766289966991,
+                  48.237664304737976
+                ],
+                [
+                  -124.06673977561603,
+                  48.25947991916515
+                ],
+                [
+                  -124.05955825084123,
+                  48.27543455607686
+                ],
+                [
+                  -123.95045041010842,
+                  48.25361213423951
+                ],
+                [
+                  -123.95766289966991,
+                  48.237664304737976
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-38>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 19, ETA 2026-12-03 16:08 UTC. Motoring in 8 kn (Beaufort 3), apparent 9 kn. 0.3 m primary swell ahead every 7.5 s. Motion: pitching. Hazards: caution: Wind 8 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.25656068303824,
+          "longitude": -124.00859175624211
+        },
+        "href": "/resources/regions/<uuid-37>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-39>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 20, ETA 2026-12-03 17:03 UTC. Motoring in 6 kn gusting 6 kn (Beaufort 2), apparent 6 kn. 0.3 m primary swell ahead every 7.8 s. Motion: pitching. Hazards: caution: Wind 6 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -124.066739775616,
+                  48.25947991916515
+                ],
+                [
+                  -124.17590957224509,
+                  48.2811922753938
+                ],
+                [
+                  -124.16875910722933,
+                  48.29715369556802
+                ],
+                [
+                  -124.05955825084123,
+                  48.27543455607686
+                ],
+                [
+                  -124.066739775616,
+                  48.25947991916515
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-40>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 20, ETA 2026-12-03 17:03 UTC. Motoring in 6 kn gusting 6 kn (Beaufort 2), apparent 6 kn. 0.3 m primary swell ahead every 7.8 s. Motion: pitching. Hazards: caution: Wind 6 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.278328086415435,
+          "longitude": -124.11773063325951
+        },
+        "href": "/resources/regions/<uuid-39>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-41>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 21, ETA 2026-12-03 17:57 UTC. Motoring in 3 kn gusting 3 kn (Beaufort 1), apparent 6 kn. 0.3 m primary swell ahead every 7.1 s. Motion: pitching. Hazards: caution: Wind 3 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -124.17590957224509,
+                  48.2811922753938
+                ],
+                [
+                  -124.28517199759713,
+                  48.302801206776756
+                ],
+                [
+                  -124.27805268714829,
+                  48.31876938591093
+                ],
+                [
+                  -124.16875910722933,
+                  48.29715369556802
+                ],
+                [
+                  -124.17590957224509,
+                  48.2811922753938
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-42>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 21, ETA 2026-12-03 17:57 UTC. Motoring in 3 kn gusting 3 kn (Beaufort 1), apparent 6 kn. 0.3 m primary swell ahead every 7.1 s. Motion: pitching. Hazards: caution: Wind 3 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.299992136102325,
+          "longitude": -124.22696233272742
+        },
+        "href": "/resources/regions/<uuid-41>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-43>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 22, ETA 2026-12-03 18:52 UTC. Motoring in 3 kn gusting 3 kn (Beaufort 2), apparent 8 kn. 0.3 m primary swell on the starboard beam every 6.1 s. Hazards: caution: Wind 3 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -124.28517199759713,
+                  48.302801206776756
+                ],
+                [
+                  -124.39452675717118,
+                  48.324306547120116
+                ],
+                [
+                  -124.38743869592902,
+                  48.340281460756884
+                ],
+                [
+                  -124.27805268714829,
+                  48.31876938591093
+                ],
+                [
+                  -124.28517199759713,
+                  48.302801206776756
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-44>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 22, ETA 2026-12-03 18:52 UTC. Motoring in 3 kn gusting 3 kn (Beaufort 2), apparent 8 kn. 0.3 m primary swell on the starboard beam every 6.1 s. Hazards: caution: Wind 3 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.321552665600315,
+          "longitude": -124.3362865613323
+        },
+        "href": "/resources/regions/<uuid-43>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-45>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 23, ETA 2026-12-03 19:47 UTC. Motoring in 6 kn gusting 6 kn (Beaufort 2), apparent 10 kn. 0.4 m primary swell on the starboard quarter every 5.7 s. Hazards: caution: Wind 6 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -124.39452675717118,
+                  48.324306547120116
+                ],
+                [
+                  -124.5039735539248,
+                  48.34570813068844
+                ],
+                [
+                  -124.49691683635703,
+                  48.36168975421575
+                ],
+                [
+                  -124.38743869592902,
+                  48.340281460756884
+                ],
+                [
+                  -124.39452675717118,
+                  48.324306547120116
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-46>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 23, ETA 2026-12-03 19:47 UTC. Motoring in 6 kn gusting 6 kn (Beaufort 2), apparent 10 kn. 0.4 m primary swell on the starboard quarter every 5.7 s. Hazards: caution: Wind 6 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.34300950886671,
+          "longitude": -124.4457030232174
+        },
+        "href": "/resources/regions/<uuid-45>"
+      }
+    },
+    {
+      "type": "regions",
+      "id": "<uuid-47>",
+      "value": {
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 24, ETA 2026-12-03 20:41 UTC. Motoring in 8 kn gusting 9 kn (Beaufort 3), apparent 11 kn. 0.4 m primary swell astern every 6.4 s. Hazards: caution: Wind 8 kn is above the 1 kn limit (judgement).",
+        "feature": {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -124.5039735539248,
+                  48.34570813068844
+                ],
+                [
+                  -124.6135120882743,
+                  48.36700579221008
+                ],
+                [
+                  -124.6064868086727,
+                  48.38299410086135
+                ],
+                [
+                  -124.49691683635703,
+                  48.36168975421575
+                ],
+                [
+                  -124.5039735539248,
+                  48.34570813068844
+                ]
+              ]
+            ]
+          },
+          "properties": {}
+        }
+      }
+    },
+    {
+      "type": "notes",
+      "id": "<uuid-48>",
+      "value": {
+        "title": "Safety caution: strong wind (departure 2026-12-03 00:00 UTC)",
+        "name": "Safety caution: strong wind",
+        "description": "Shilshole to Neah Bay (fixture), departure 2026-12-03 00:00 UTC, segment 24, ETA 2026-12-03 20:41 UTC. Motoring in 8 kn gusting 9 kn (Beaufort 3), apparent 11 kn. 0.4 m primary swell astern every 6.4 s. Hazards: caution: Wind 8 kn is above the 1 kn limit (judgement).",
+        "position": {
+          "latitude": 48.36436250032004,
+          "longitude": -124.55521141998275
+        },
+        "href": "/resources/regions/<uuid-47>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1635 @@
+{
+  "assessmentId": "<uuid-1>",
+  "assessment": {
+    "schemaVersion": 4,
+    "id": "<uuid-1>",
+    "routeId": "<uuid-2>",
+    "routeName": "Shilshole to Neah Bay (fixture)",
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "inputs": {
+      "departures": [
+        "2026-12-03T00:00:00.000Z"
+      ],
+      "preset": "moderate",
+      "overrides": {},
+      "boat": {
+        "fallbackSpeedKn": 5,
+        "minSailSpeedKn": 3,
+        "assumedGmM": 0.5,
+        "sailPlan": {
+          "minHoldHours": 2,
+          "duskLeadHours": 4,
+          "holdReefsUntilDaylight": true
+        },
+        "loaM": 11.25,
+        "lwlM": 8.46,
+        "beamM": 3.3,
+        "draftM": 1.68,
+        "displacementKg": 7257,
+        "ballastKg": 2812,
+        "designYear": 1978,
+        "keelType": "fin",
+        "designCategory": "A"
+      },
+      "from": {
+        "position": {
+          "lat": 48.1425,
+          "lon": -123.08
+        },
+        "routePointIndex": 3,
+        "reverse": false
+      }
+    },
+    "forecast": {
+      "provider": "Open-Meteo",
+      "models": [
+        "meteofrance_wave",
+        "gfs_seamless"
+      ],
+      "runs": [
+        {
+          "model": "meteofrance_wave",
+          "runTime": "2026-12-03T00:00:00.000Z",
+          "approximate": false
+        },
+        {
+          "model": "gfs_seamless",
+          "runTime": "2026-12-03T12:00:00.000Z",
+          "approximate": true
+        }
+      ],
+      "runTime": "2026-12-03T00:00:00.000Z",
+      "fetchedAt": "2026-12-03T00:00:00.000Z"
+    },
+    "advisory": "Advisory only. Based on the Open-Meteo forecast: meteofrance_wave run 2026-12-03 00:00 UTC, gfs_seamless run about 2026-12-03 12:00 UTC. Thresholds are provisional rules of thumb.",
+    "warnings": [],
+    "boat": {
+      "loaM": {
+        "value": 11.25,
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "lwlM": {
+        "value": 8.46,
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "beamM": {
+        "value": 3.3,
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "draftM": {
+        "value": 1.68,
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "displacementKg": {
+        "value": 7257,
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "ballastKg": {
+        "value": 2812,
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "designYear": {
+        "value": 1978,
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "keelType": {
+        "value": "fin",
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "designCategory": {
+        "value": "A",
+        "provenance": {
+          "kind": "entered"
+        }
+      },
+      "rollPeriodS": {
+        "value": 3.869244595331879,
+        "provenance": {
+          "kind": "estimated",
+          "from": "estimated with IMO A.562 from beam, draft and waterline and an assumed GM of 0.5 m; yachts vary; time it at the dock"
+        }
+      },
+      "csf": 1.7186805987634244,
+      "conflicts": []
+    },
+    "sources": {
+      "hazards": {
+        "outsideDesignEnvelope": "ISO 12217-2 design categories",
+        "breakingSeas": "Model tests after the 1979 Fastnet (Wolfson Unit, Southampton; USYRU/SNAME): breaking beam seas 30% of LOA capsized some yachts, 60% all; largest wave by the Rayleigh distribution (secondary sources)",
+        "broaching": "IMO MSC.1/Circ.1228 §4.2.1, with a wave-speed test",
+        "heavyRolling": "IMO MSC.1/Circ.1228 §3.2–3.3, §4.2.3",
+        "strongWind": "Beaufort scale; thresholds are judgement",
+        "bigSeaDirectionUnknown": "Judgement: without wave directions, the angle to the boat cannot be checked"
+      },
+      "discomfort": {
+        "seasickness": "ISO 2631-1:1997 Annex D (motion sickness dose value, from O'Hanlon & McCauley 1974)",
+        "slamming": "Ochi's slamming conditions (bow emergence); NORDFORSK 1987 uses 3% slam probability for ships; estimate, no hull model",
+        "roll": "IMO MSC.1/Circ.1228 (resonance, adapted from ships); judgement for rolly downwind",
+        "heel": "Heel model calibrated from one reef point, for the sail step the plan carries; the tolerance and the moderate angle are judgement",
+        "confusedSea": "v1 cross-sea rule; judgement"
+      }
+    },
+    "departures": [
+      {
+        "summary": {
+          "departure": "2026-12-03T00:00:00.000Z",
+          "arrival": "2026-12-03T12:39:48.771Z",
+          "totalHours": 12.6635475,
+          "complete": true,
+          "slowerThanFastestHours": 0,
+          "hazards": [],
+          "discomfortHours": {
+            "seasickness": {
+              "moderate": 0,
+              "high": 0,
+              "unknown": 0
+            },
+            "slamming": {
+              "moderate": 0,
+              "high": 0,
+              "unknown": 0
+            },
+            "roll": {
+              "moderate": 0,
+              "high": 0,
+              "unknown": 0
+            },
+            "heel": {
+              "moderate": 0,
+              "high": 0,
+              "unknown": 0
+            },
+            "confusedSea": {
+              "moderate": 0,
+              "high": 0,
+              "unknown": 0
+            }
+          },
+          "nightHours": 12.6635475,
+          "unknownHours": 0,
+          "gapHours": {
+            "missing": 0,
+            "noSeaState": 0,
+            "noWaveDirections": 0
+          },
+          "headline": "No hazards found throughout. No moderate or worse discomfort.",
+          "legTacks": []
+        },
+        "status": {
+          "safety": "none",
+          "safetyLabel": "No hazards found",
+          "safetyReason": "No hazards in the forecast",
+          "noData": false,
+          "forecastGaps": false,
+          "gapsLabel": null,
+          "chips": []
+        },
+        "segments": [
+          {
+            "index": 0,
+            "legIndex": 0,
+            "start": {
+              "lat": 48.1425,
+              "lon": -123.08
+            },
+            "end": {
+              "lat": 48.14010496262789,
+              "lon": -123.1900106385641
+            },
+            "mid": {
+              "lat": 48.141315603635405,
+              "lon": -123.13500660244415
+            },
+            "distanceM": 8167.13342361969,
+            "startTime": "2026-12-03T00:00:00.000Z",
+            "endTime": "2026-12-03T00:52:55.127Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 2.193914936420356,
+            "twdRad": 0.9400967173219973,
+            "gustMps": 2.70869294797092,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 4.680489926255141,
+                  "twaRad": 2.542792098246443,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 2.193914936420356,
+                    "gustMps": 2.70869294797092,
+                    "twdRad": 0.9400967173219973,
+                    "twaRad": 2.542792098246443,
+                    "beaufort": 2,
+                    "awsMps": 1.4514903417320448,
+                    "awaRad": 1.019708159745306,
+                    "pointOfSail": "broadReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3168595903550972,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 4 kn gusting 5 kn (Beaufort 2), apparent 3 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 1,
+            "legIndex": 0,
+            "start": {
+              "lat": 48.14010496262789,
+              "lon": -123.1900106385641
+            },
+            "end": {
+              "lat": 48.13760495614889,
+              "lon": -123.30001078782972
+            },
+            "mid": {
+              "lat": 48.13886807933096,
+              "lon": -123.24501205235431
+            },
+            "distanceM": 8167.133423616898,
+            "startTime": "2026-12-03T00:52:55.127Z",
+            "endTime": "2026-12-03T01:45:50.254Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 1.8360278579752602,
+            "twdRad": 0.3106929175245523,
+            "gustMps": 2.9062181337890625,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 4.679059888299851,
+                  "twaRad": 1.914818336404288,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 1.8360278579752602,
+                    "gustMps": 2.9062181337890625,
+                    "twdRad": 0.3106929175245523,
+                    "twaRad": 1.914818336404288,
+                    "beaufort": 2,
+                    "awsMps": 2.6079947085789645,
+                    "awaRad": 0.7244844977974446,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3202349983284314,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 4 kn gusting 6 kn (Beaufort 2), apparent 5 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 2,
+            "legIndex": 0,
+            "start": {
+              "lat": 48.13760495614889,
+              "lon": -123.30001078782972
+            },
+            "end": {
+              "lat": 48.135,
+              "lon": -123.41
+            },
+            "mid": {
+              "lat": 48.136315595536686,
+              "lon": -123.35500678902599
+            },
+            "distanceM": 8167.133423616807,
+            "startTime": "2026-12-03T01:45:50.254Z",
+            "endTime": "2026-12-03T02:38:45.382Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 1.9223355243055555,
+            "twdRad": 0.10342394544420587,
+            "gustMps": 2.6024748141818574,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 4.677630041422852,
+                  "twaRad": 1.7089792112009397,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 1.9223355243055555,
+                    "gustMps": 2.6024748141818574,
+                    "twdRad": 0.10342394544420587,
+                    "twaRad": 1.7089792112009397,
+                    "beaufort": 2,
+                    "awsMps": 2.9915726803578644,
+                    "awaRad": 0.6898979072943471,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3280243893371345,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 4 kn gusting 5 kn (Beaufort 2), apparent 6 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 3,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.135,
+              "lon": -123.41
+            },
+            "end": {
+              "lat": 48.15733285263776,
+              "lon": -123.5186232241522
+            },
+            "mid": {
+              "lat": 48.14617921949959,
+              "lon": -123.46429979593626
+            },
+            "distanceM": 8433.00467440951,
+            "startTime": "2026-12-03T02:38:45.382Z",
+            "endTime": "2026-12-03T03:33:23.872Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 3.0635681620836044,
+            "twdRad": 6.176697788716487,
+            "gustMps": 3.1215424545084636,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.012000322131206,
+                  "twaRad": 1.164697466585281,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 3.0635681620836044,
+                    "gustMps": 3.1215424545084636,
+                    "twdRad": 6.176697788716487,
+                    "twaRad": 1.164697466585281,
+                    "beaufort": 2,
+                    "awsMps": 4.714612043246303,
+                    "awaRad": 0.6396985411102556,
+                    "pointOfSail": "closeReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3280243893371345,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 6 kn gusting 6 kn (Beaufort 2), apparent 9 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 4,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.15733285263776,
+              "lon": -123.5186232241522
+            },
+            "end": {
+              "lat": 48.17956327524162,
+              "lon": -123.6273408385474
+            },
+            "mid": {
+              "lat": 48.16846087826087,
+              "lon": -123.57297024996853
+            },
+            "distanceM": 8433.00467440792,
+            "startTime": "2026-12-03T03:33:23.872Z",
+            "endTime": "2026-12-03T04:28:02.362Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 4.197248557907444,
+            "twdRad": 6.16561110825262,
+            "gustMps": 4.238326490451389,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.010588211886159,
+                  "twaRad": 1.1550228963664617,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 4.197248557907444,
+                    "gustMps": 4.238326490451389,
+                    "twdRad": 6.16561110825262,
+                    "twaRad": 1.1550228963664617,
+                    "beaufort": 3,
+                    "awsMps": 5.740591098033728,
+                    "awaRad": 0.7326762892738379,
+                    "pointOfSail": "closeReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3282142874307111,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 8 kn gusting 8 kn (Beaufort 3), apparent 11 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 5,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.17956327524162,
+              "lon": -123.6273408385474
+            },
+            "end": {
+              "lat": 48.20169109889957,
+              "lon": -123.73615256384795
+            },
+            "mid": {
+              "lat": 48.19064002247921,
+              "lon": -123.68173495489229
+            },
+            "distanceM": 8433.004674409634,
+            "startTime": "2026-12-03T04:28:02.362Z",
+            "endTime": "2026-12-03T05:22:40.852Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 7.029499587880452,
+            "twdRad": 0.23210629166874241,
+            "gustMps": 7.152539768880208,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.009174382311313,
+                  "twaRad": 1.5061172165370156,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 7.029499587880452,
+                    "gustMps": 7.152539768880208,
+                    "twdRad": 0.23210629166874241,
+                    "twaRad": 1.5061172165370156,
+                    "beaufort": 4,
+                    "awsMps": 7.639865405143722,
+                    "awaRad": 1.1634714423663655,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.34283564756956003,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 14 kn gusting 14 kn (Beaufort 4), apparent 15 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 6,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.20169109889957,
+              "lon": -123.73615256384795
+            },
+            "end": {
+              "lat": 48.223716155126624,
+              "lon": -123.84505811817698
+            },
+            "mid": {
+              "lat": 48.212716483455445,
+              "lon": -123.79059363010042
+            },
+            "distanceM": 8433.00467440783,
+            "startTime": "2026-12-03T05:22:40.852Z",
+            "endTime": "2026-12-03T06:17:19.342Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 6.111629145075141,
+            "twdRad": 0.4072482034651952,
+            "gustMps": 6.483303639987522,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.007758838666133,
+                  "twaRad": 1.6826746719786483,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 6.111629145075141,
+                    "gustMps": 6.483303639987522,
+                    "twdRad": 0.4072482034651952,
+                    "twaRad": 1.6826746719786483,
+                    "beaufort": 4,
+                    "awsMps": 6.36066910759743,
+                    "awaRad": 1.2691201898648994,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3440930106817051,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 12 kn gusting 13 kn (Beaufort 4), apparent 12 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 7,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.223716155126624,
+              "lon": -123.84505811817698
+            },
+            "end": {
+              "lat": 48.24563827586998,
+              "lon": -123.95405721711758
+            },
+            "mid": {
+              "lat": 48.23469009292005,
+              "lon": -123.89954599244615
+            },
+            "distanceM": 8433.00467440996,
+            "startTime": "2026-12-03T06:17:19.342Z",
+            "endTime": "2026-12-03T07:11:57.832Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 6.058572474430338,
+            "twdRad": 0.39737384259554726,
+            "gustMps": 6.374405197679308,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.006341586252351,
+                  "twaRad": 1.6742175635227827,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 6.058572474430338,
+                    "gustMps": 6.374405197679308,
+                    "twdRad": 0.39737384259554726,
+                    "twaRad": 1.6742175635227827,
+                    "beaufort": 4,
+                    "awsMps": 6.332846024819576,
+                    "awaRad": 1.2583307136178665,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3440930106817051,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 12 kn gusting 12 kn (Beaufort 4), apparent 12 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 8,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.24563827586998,
+              "lon": -123.95405721711758
+            },
+            "end": {
+              "lat": 48.267457293514305,
+              "lon": -124.06314957371171
+            },
+            "mid": {
+              "lat": 48.25656068303824,
+              "lon": -124.00859175624211
+            },
+            "distanceM": 8433.004674408274,
+            "startTime": "2026-12-03T07:11:57.832Z",
+            "endTime": "2026-12-03T08:06:36.322Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 4.758133257291666,
+            "twdRad": 0.4296821635804273,
+            "gustMps": 5.810730736328125,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.004922630417309,
+                  "twaRad": 1.7079448403427042,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 4.758133257291666,
+                    "gustMps": 5.810730736328125,
+                    "twdRad": 0.4296821635804273,
+                    "twaRad": 1.7079448403427042,
+                    "beaufort": 3,
+                    "awsMps": 5.090143317932007,
+                    "awaRad": 1.18366604366827,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.33352413266792247,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 9 kn gusting 11 kn (Beaufort 3), apparent 10 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 9,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.267457293514305,
+              "lon": -124.06314957371171
+            },
+            "end": {
+              "lat": 48.28917304088696,
+              "lon": -124.17233489845965
+            },
+            "mid": {
+              "lat": 48.278328086415435,
+              "lon": -124.11773063325951
+            },
+            "distanceM": 8433.004674409449,
+            "startTime": "2026-12-03T08:06:36.322Z",
+            "endTime": "2026-12-03T09:01:14.811Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 5.227414079203288,
+            "twdRad": 0.33536111828061643,
+            "gustMps": 5.839261165486653,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.003501976551226,
+                  "twaRad": 1.6150444489089768,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 5.227414079203288,
+                    "gustMps": 5.839261165486653,
+                    "twdRad": 0.33536111828061643,
+                    "twaRad": 1.6150444489089768,
+                    "beaufort": 3,
+                    "awsMps": 5.722992802473492,
+                    "awaRad": 1.1493827799999148,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3280243893371345,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 10 kn gusting 11 kn (Beaufort 3), apparent 11 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 10,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.28917304088696,
+              "lon": -124.17233489845965
+            },
+            "end": {
+              "lat": 48.31078535126335,
+              "lon": -124.28161289931919
+            },
+            "mid": {
+              "lat": 48.299992136102325,
+              "lon": -124.22696233272742
+            },
+            "distanceM": 8433.004674408965,
+            "startTime": "2026-12-03T09:01:14.811Z",
+            "endTime": "2026-12-03T09:55:53.301Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 7.477916660149468,
+            "twdRad": 0.20279618275804207,
+            "gustMps": 7.480768083428277,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.002079630089348,
+                  "twaRad": 1.48390185984828,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 7.477916660149468,
+                    "gustMps": 7.480768083428277,
+                    "twdRad": 0.20279618275804207,
+                    "twaRad": 1.48390185984828,
+                    "beaufort": 4,
+                    "awsMps": 8.116290162630955,
+                    "awaRad": 1.1626810067707276,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.3356224050371711,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 15 kn gusting 15 kn (Beaufort 4), apparent 16 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 11,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.31078535126335,
+              "lon": -124.28161289931919
+            },
+            "end": {
+              "lat": 48.33229405837217,
+              "lon": -124.39098328170522
+            },
+            "mid": {
+              "lat": 48.321552665600315,
+              "lon": -124.3362865613323
+            },
+            "distanceM": 8433.004674408521,
+            "startTime": "2026-12-03T09:55:53.301Z",
+            "endTime": "2026-12-03T10:50:31.791Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 8.729513412347412,
+            "twdRad": 0.21108969458860874,
+            "gustMps": 8.767908855102538,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 5.000655596511116,
+                  "twaRad": 1.4936194052570793,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 8.729513412347412,
+                    "gustMps": 8.767908855102538,
+                    "twdRad": 0.21108969458860874,
+                    "twaRad": 1.4936194052570793,
+                    "beaufort": 5,
+                    "awsMps": 9.28887460839208,
+                    "awaRad": 1.2138957853666403,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.34417996955652885,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 17 kn gusting 17 kn (Beaufort 5), apparent 18 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 12,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.33229405837217,
+              "lon": -124.39098328170522
+            },
+            "end": {
+              "lat": 48.35369899640069,
+              "lon": -124.50044574848943
+            },
+            "mid": {
+              "lat": 48.34300950886671,
+              "lon": -124.4457030232174
+            },
+            "distanceM": 8433.004674409049,
+            "startTime": "2026-12-03T10:50:31.791Z",
+            "endTime": "2026-12-03T11:45:10.281Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 7.594573007747396,
+            "twdRad": 0.3382462366234116,
+            "gustMps": 7.62647341672092,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 4.999229881339475,
+                  "twaRad": 1.6222016624635227,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 7.594573007747396,
+                    "gustMps": 7.62647341672092,
+                    "twdRad": 0.3382462366234116,
+                    "twaRad": 1.6222016624635227,
+                    "beaufort": 4,
+                    "awsMps": 7.892170267853669,
+                    "awaRad": 1.2906715051649984,
+                    "pointOfSail": "beamReach"
+                  },
+                  "waves": [],
+                  "combinedOnly": null,
+                  "totalHsM": 0.34952470505819916,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "No wave system of 0.3 m or more",
+                    "judgement": false
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 15 kn gusting 15 kn (Beaufort 4), apparent 15 kn. Seas under 0.3 m. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          },
+          {
+            "index": 13,
+            "legIndex": 1,
+            "start": {
+              "lat": 48.35369899640069,
+              "lon": -124.50044574848943
+            },
+            "end": {
+              "lat": 48.375,
+              "lon": -124.61
+            },
+            "mid": {
+              "lat": 48.36436250032004,
+              "lon": -124.55521141998275
+            },
+            "distanceM": 8433.004674407905,
+            "startTime": "2026-12-03T11:45:10.281Z",
+            "endTime": "2026-12-03T12:39:48.771Z",
+            "mode": "motoring",
+            "notes": [
+              "No polar: fixed 5.0 kn"
+            ],
+            "twsMps": 5.538044182368299,
+            "twdRad": 0.6470931890309148,
+            "gustMps": 5.570977938768174,
+            "options": [
+              {
+                "option": {
+                  "tack": "direct",
+                  "headingRad": 4.997802490141914,
+                  "twaRad": 1.9324760060685868,
+                  "boatSpeedMps": 2.5722222222222224,
+                  "longerTack": true
+                },
+                "conditions": {
+                  "wind": {
+                    "twsMps": 5.538044182368299,
+                    "gustMps": 5.570977938768174,
+                    "twdRad": 0.6470931890309148,
+                    "twaRad": 1.9324760060685868,
+                    "beaufort": 4,
+                    "awsMps": 5.215854531800989,
+                    "awaRad": 1.4530733053885534,
+                    "pointOfSail": "broadReach"
+                  },
+                  "waves": [
+                    {
+                      "kind": "primarySwell",
+                      "heightM": 0.3,
+                      "periodS": 8.508359625230577,
+                      "fromRad": 4.886921905584122,
+                      "muRad": 0.11088058455779137,
+                      "side": "port",
+                      "angleClass": "head",
+                      "celerityMps": 13.27965050201926,
+                      "wavelengthM": 112.98804216855363,
+                      "steepness": 0.0026551482284511586,
+                      "encounterPeriodS": 7.134850598177803,
+                      "encounterFreqHz": 0.1401571043765645,
+                      "ridingWithWaves": false,
+                      "lambdaOverLwl": 13.355560540018159,
+                      "largestWaveM": 0.558,
+                      "largestOverLoa": 0.049600000000000005,
+                      "surfRidingSpeedMps": null,
+                      "downWaveSpeedMps": -2.5564263175023823,
+                      "teOverRoll": 1.843990583274517
+                    }
+                  ],
+                  "combinedOnly": null,
+                  "totalHsM": 0.36110940170535577,
+                  "envelope": {
+                    "category": "A",
+                    "hsRatio": null,
+                    "beaufortMargin": null
+                  },
+                  "night": true
+                },
+                "hazards": [],
+                "discomfort": {
+                  "seasickness": {
+                    "level": "none",
+                    "reason": "About 2% of an unadapted crew seasick within 2 h: 0.3 m primary swell met every 7.1 s (0.14 Hz), vertical acceleration about 0.06 m/s²; below the 2% that counts as low",
+                    "judgement": false,
+                    "pct": 1.5830162112929547
+                  },
+                  "slamming": {
+                    "level": "none",
+                    "reason": "No head or bow seas of a length that makes the bow slam",
+                    "judgement": false
+                  },
+                  "roll": {
+                    "level": "none",
+                    "reason": "No beam or quarter seas near the roll period (3.9 s) and no big following sea on a run",
+                    "judgement": false
+                  },
+                  "heel": {
+                    "level": "none",
+                    "reason": "Motoring: no sails up",
+                    "judgement": true
+                  },
+                  "confusedSea": {
+                    "level": "none",
+                    "reason": "No two wave systems crossing (two of at least 1 m from directions 60° or more apart)",
+                    "judgement": true
+                  }
+                },
+                "onBoard": "Motoring in 11 kn gusting 11 kn (Beaufort 4), apparent 10 kn. 0.3 m primary swell ahead every 7.1 s. Motion: pitching. At night.",
+                "sail": {
+                  "step": null,
+                  "stepName": null,
+                  "heelRad": null,
+                  "gustHeelRad": null,
+                  "gustAwsMps": null,
+                  "basis": "motoring",
+                  "reason": "Motoring: no sails up"
+                }
+              }
+            ],
+            "recommended": 0
+          }
+        ],
+        "sailPlan": {
+          "steps": [
+            {
+              "name": "Full sail",
+              "areaFraction": 1
+            },
+            {
+              "name": "First reef",
+              "areaFraction": 0.85
+            },
+            {
+              "name": "Second reef",
+              "areaFraction": 0.72
+            },
+            {
+              "name": "Second reef, headsail reduced",
+              "areaFraction": 0.55
+            },
+            {
+              "name": "Third reef or storm jib",
+              "areaFraction": 0.4
+            }
+          ],
+          "carried": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "starts": [],
+          "changes": [],
+          "holds": [],
+          "unknown": [],
+          "calibrationLabel": "default reef point (no owner reef point set)",
+          "caveat": "Timing assumes your polar's speeds; the effect of reefing on speed isn't modelled."
+        }
+      }
+    ]
+  }
+}

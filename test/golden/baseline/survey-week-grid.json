@@ -1,0 +1,2694 @@
+{
+  "days": [
+    {
+      "label": "Thu 3",
+      "span": 8
+    },
+    {
+      "label": "Fri 4",
+      "span": 8
+    },
+    {
+      "label": "Sat 5",
+      "span": 8
+    },
+    {
+      "label": "Sun 6",
+      "span": 8
+    },
+    {
+      "label": "Mon 7",
+      "span": 8
+    },
+    {
+      "label": "Tue 8",
+      "span": 8
+    },
+    {
+      "label": "Wed 9",
+      "span": 8
+    },
+    {
+      "label": "Thu 10",
+      "span": 8
+    }
+  ],
+  "columns": [
+    {
+      "departureIso": "2026-12-03T00:00:00.000Z",
+      "hour": "00",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-03T03:00:00.000Z",
+      "hour": "03",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-03T06:00:00.000Z",
+      "hour": "06",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-03T09:00:00.000Z",
+      "hour": "09",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-03T12:00:00.000Z",
+      "hour": "12",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-03T15:00:00.000Z",
+      "hour": "15",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-03T18:00:00.000Z",
+      "hour": "18",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-03T21:00:00.000Z",
+      "hour": "21",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-04T00:00:00.000Z",
+      "hour": "00",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-04T03:00:00.000Z",
+      "hour": "03",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-04T06:00:00.000Z",
+      "hour": "06",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-04T09:00:00.000Z",
+      "hour": "09",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-04T12:00:00.000Z",
+      "hour": "12",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-04T15:00:00.000Z",
+      "hour": "15",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-04T18:00:00.000Z",
+      "hour": "18",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-04T21:00:00.000Z",
+      "hour": "21",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-05T00:00:00.000Z",
+      "hour": "00",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-05T03:00:00.000Z",
+      "hour": "03",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-05T06:00:00.000Z",
+      "hour": "06",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-05T09:00:00.000Z",
+      "hour": "09",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-05T12:00:00.000Z",
+      "hour": "12",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-05T15:00:00.000Z",
+      "hour": "15",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-05T18:00:00.000Z",
+      "hour": "18",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-05T21:00:00.000Z",
+      "hour": "21",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-06T00:00:00.000Z",
+      "hour": "00",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-06T03:00:00.000Z",
+      "hour": "03",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-06T06:00:00.000Z",
+      "hour": "06",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-06T09:00:00.000Z",
+      "hour": "09",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-06T12:00:00.000Z",
+      "hour": "12",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-06T15:00:00.000Z",
+      "hour": "15",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-06T18:00:00.000Z",
+      "hour": "18",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-06T21:00:00.000Z",
+      "hour": "21",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-07T00:00:00.000Z",
+      "hour": "00",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-07T03:00:00.000Z",
+      "hour": "03",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-07T06:00:00.000Z",
+      "hour": "06",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-07T09:00:00.000Z",
+      "hour": "09",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-07T12:00:00.000Z",
+      "hour": "12",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-07T15:00:00.000Z",
+      "hour": "15",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-07T18:00:00.000Z",
+      "hour": "18",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-07T21:00:00.000Z",
+      "hour": "21",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-08T00:00:00.000Z",
+      "hour": "00",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-08T03:00:00.000Z",
+      "hour": "03",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-08T06:00:00.000Z",
+      "hour": "06",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-08T09:00:00.000Z",
+      "hour": "09",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-08T12:00:00.000Z",
+      "hour": "12",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-08T15:00:00.000Z",
+      "hour": "15",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-08T18:00:00.000Z",
+      "hour": "18",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-08T21:00:00.000Z",
+      "hour": "21",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-09T00:00:00.000Z",
+      "hour": "00",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-09T03:00:00.000Z",
+      "hour": "03",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-09T06:00:00.000Z",
+      "hour": "06",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-09T09:00:00.000Z",
+      "hour": "09",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-09T12:00:00.000Z",
+      "hour": "12",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-09T15:00:00.000Z",
+      "hour": "15",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-09T18:00:00.000Z",
+      "hour": "18",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-09T21:00:00.000Z",
+      "hour": "21",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-10T00:00:00.000Z",
+      "hour": "00",
+      "meetsGlyph": "✓"
+    },
+    {
+      "departureIso": "2026-12-10T03:00:00.000Z",
+      "hour": "03",
+      "meetsGlyph": "?"
+    },
+    {
+      "departureIso": "2026-12-10T06:00:00.000Z",
+      "hour": "06",
+      "meetsGlyph": "?"
+    },
+    {
+      "departureIso": "2026-12-10T09:00:00.000Z",
+      "hour": "09",
+      "meetsGlyph": "?"
+    },
+    {
+      "departureIso": "2026-12-10T12:00:00.000Z",
+      "hour": "12",
+      "meetsGlyph": "?"
+    },
+    {
+      "departureIso": "2026-12-10T15:00:00.000Z",
+      "hour": "15",
+      "meetsGlyph": "?"
+    },
+    {
+      "departureIso": "2026-12-10T18:00:00.000Z",
+      "hour": "18",
+      "meetsGlyph": "?"
+    },
+    {
+      "departureIso": "2026-12-10T21:00:00.000Z",
+      "hour": "21",
+      "meetsGlyph": "?"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Hazards",
+      "cells": [
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "·",
+          "verdict": "within",
+          "level": "none",
+          "label": "none"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "none",
+          "label": "none, unknown 55 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "none",
+          "label": "none, unknown 4 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "none",
+          "label": "none, unknown 7 h 17 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "none",
+          "label": "none, unknown 10 h 01 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "none",
+          "label": "none, unknown 13 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "none",
+          "label": "none, unknown 16 h 09 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "none",
+          "label": "none, unknown 18 h 41 min"
+        }
+      ]
+    },
+    {
+      "label": "Seasickness",
+      "cells": [
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 55 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 4 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 7 h 17 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 10 h 01 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 13 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 16 h 09 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 18 h 41 min"
+        }
+      ]
+    },
+    {
+      "label": "Slamming",
+      "cells": [
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 55 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 4 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 7 h 17 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 10 h 01 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 13 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 16 h 09 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 18 h 41 min"
+        }
+      ]
+    },
+    {
+      "label": "Rolling",
+      "cells": [
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "▒",
+          "verdict": "within",
+          "level": "moderate",
+          "label": "moderate 55 min"
+        },
+        {
+          "glyph": "▒",
+          "verdict": "within",
+          "level": "moderate",
+          "label": "moderate 55 min"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "▒",
+          "verdict": "within",
+          "level": "moderate",
+          "label": "moderate 55 min"
+        },
+        {
+          "glyph": "▒",
+          "verdict": "within",
+          "level": "moderate",
+          "label": "moderate 55 min"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "▒",
+          "verdict": "within",
+          "level": "moderate",
+          "label": "moderate 55 min"
+        },
+        {
+          "glyph": "▒",
+          "verdict": "within",
+          "level": "moderate",
+          "label": "moderate 55 min"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 55 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 4 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 7 h 17 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 10 h 01 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 13 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 16 h 09 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 18 h 41 min"
+        }
+      ]
+    },
+    {
+      "label": "Heel",
+      "cells": [
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 55 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 4 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 7 h 17 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 10 h 01 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 13 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 16 h 09 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 18 h 41 min"
+        }
+      ]
+    },
+    {
+      "label": "Confused sea",
+      "cells": [
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "░",
+          "verdict": "within",
+          "level": "low",
+          "label": "low"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 55 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 4 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 7 h 17 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 10 h 01 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 13 h 33 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 16 h 09 min"
+        },
+        {
+          "glyph": "?",
+          "verdict": "cantTell",
+          "level": "low",
+          "label": "low, unknown 18 h 41 min"
+        }
+      ]
+    }
+  ]
+}

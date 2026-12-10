@@ -8,3 +8,4 @@ test/fixtures/
 package-lock.json
 .*/
 src/core/boatFits.ts
+test/golden/baseline/

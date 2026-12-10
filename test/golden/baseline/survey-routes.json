@@ -1,0 +1,127 @@
+{
+  "forecast": {
+    "provider": "Open-Meteo",
+    "models": [
+      "meteofrance_wave",
+      "gfs_seamless"
+    ],
+    "runs": [
+      {
+        "model": "meteofrance_wave",
+        "runTime": "2026-12-03T00:00:00.000Z",
+        "approximate": false
+      },
+      {
+        "model": "gfs_seamless",
+        "runTime": "2026-12-03T12:00:00.000Z",
+        "approximate": true
+      }
+    ],
+    "runTime": "2026-12-03T00:00:00.000Z",
+    "fetchedAt": "2026-12-03T00:00:00.000Z"
+  },
+  "advisory": "Advisory only. Based on the Open-Meteo forecast: meteofrance_wave run 2026-12-03 00:00 UTC, gfs_seamless run about 2026-12-03 12:00 UTC. Thresholds are provisional rules of thumb.",
+  "warnings": [],
+  "cells": [
+    {
+      "routeId": "<uuid-1>",
+      "routeName": "Shilshole to Neah Bay (fixture)",
+      "departure": "2026-12-03T00:00:00.000Z",
+      "start": null,
+      "summary": {
+        "departure": "2026-12-03T00:00:00.000Z",
+        "arrival": "2026-12-03T21:36:19.463Z",
+        "totalHours": 21.605406388888888,
+        "complete": true,
+        "slowerThanFastestHours": 0,
+        "hazards": [],
+        "discomfortHours": {
+          "seasickness": {
+            "moderate": 0,
+            "high": 0,
+            "unknown": 0
+          },
+          "slamming": {
+            "moderate": 0,
+            "high": 0,
+            "unknown": 0
+          },
+          "roll": {
+            "moderate": 0,
+            "high": 0,
+            "unknown": 0
+          },
+          "heel": {
+            "moderate": 0,
+            "high": 0,
+            "unknown": 0
+          },
+          "confusedSea": {
+            "moderate": 0,
+            "high": 0,
+            "unknown": 0
+          }
+        },
+        "nightHours": 16.14125638888889,
+        "unknownHours": 0,
+        "gapHours": {
+          "missing": 0,
+          "noSeaState": 0,
+          "noWaveDirections": 0
+        },
+        "headline": "No hazards found throughout. No moderate or worse discomfort.",
+        "legTacks": []
+      }
+    },
+    {
+      "routeId": "<uuid-2>",
+      "routeName": "Neah Bay to Newport via 100 nm offshore (fixture)",
+      "departure": "2026-12-03T00:00:00.000Z",
+      "start": null,
+      "summary": {
+        "departure": "2026-12-03T00:00:00.000Z",
+        "arrival": "2026-12-06T00:17:56.692Z",
+        "totalHours": 72.29908111111111,
+        "complete": true,
+        "slowerThanFastestHours": 50.69367472222222,
+        "hazards": [],
+        "discomfortHours": {
+          "seasickness": {
+            "moderate": 21.307736388888895,
+            "high": 0,
+            "unknown": 0
+          },
+          "slamming": {
+            "moderate": 0,
+            "high": 0,
+            "unknown": 0
+          },
+          "roll": {
+            "moderate": 17.674867499999998,
+            "high": 15.502843333333333,
+            "unknown": 0
+          },
+          "heel": {
+            "moderate": 0,
+            "high": 0,
+            "unknown": 0
+          },
+          "confusedSea": {
+            "moderate": 14.503560277777778,
+            "high": 0.9645913888888888,
+            "unknown": 0
+          }
+        },
+        "nightHours": 46.838100277777755,
+        "unknownHours": 0,
+        "gapHours": {
+          "missing": 0,
+          "noSeaState": 0,
+          "noWaveDirections": 0
+        },
+        "headline": "No hazards found throughout. Moderate seasickness for 19 h from segment 5; moderate to high confused sea for 14 h from segment 5, 1 h of it high; moderate rolling for 14 h from segment 29.",
+        "legTacks": []
+      }
+    }
+  ]
+}
