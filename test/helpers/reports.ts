@@ -5,7 +5,7 @@ import type { Hazard } from "../../src/core/hazards";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { MODERATE } from "../../src/core/thresholds";
 import type { SailedOption } from "../../src/core/timeline";
-import { PS37_PROFILE } from "./records";
+import { PS37_PROFILE } from "./boatProfiles";
 
 export const quietInput = (option: Partial<SailedOption> = {}): RecordInput => ({
   conditions: {

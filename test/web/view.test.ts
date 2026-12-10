@@ -19,7 +19,7 @@ import {
 import type { SailSchedule } from "../../src/core/sailSchedule";
 import { assessment } from "../helpers/assessment";
 import { hazard, windOnly } from "../helpers/reports";
-import { PS37_PROFILE } from "../helpers/records";
+import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { assessmentOf, calm, H, rated, T0, TZ } from "../helpers/web";
 
 const ALL_UNKNOWN = { seasickness: "unknown", slamming: "unknown", roll: "unknown", heel: "unknown", confusedSea: "unknown" } as const;

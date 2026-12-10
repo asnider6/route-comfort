@@ -5,7 +5,7 @@
 import { interpolateAngleRad, wrap2Pi } from "../core/angles";
 import type { ConditionsLookup, LatLon, PointConditions, WaveKind, WaveSystem } from "../core/types";
 import { degToRad } from "../core/units";
-import { isValidWaveSystem } from "../core/waves";
+import { isValidWaveSystem } from "../core/types";
 import { inSequence } from "../sequence";
 import { createTtlCache } from "./cache";
 import type { ForecastGrid, ModelRun, SeaStateSource } from "./SeaStateSource";

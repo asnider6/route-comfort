@@ -5,14 +5,14 @@ import {
   imoRollPeriodS,
   mapSignalKKeel,
   resolveBoat,
-  surfRidingSpeedMps,
   type BoatFields,
   type BoatSources,
 } from "../../src/core/boat";
-import { DEFAULT_SETTINGS } from "../../src/plugin/settings";
+
+/** The plugin's default assumed GM, m. */
+const DEFAULT_ASSUMED_GM_M = 0.5;
 import { DIMENSION_FITS, KEEL_DUMMIES, type DimensionFit, type Predictor } from "../../src/core/boatFits";
 import type { Valued } from "../../src/core/provenance";
-import { degToRad } from "../../src/core/units";
 
 const PS37: BoatFields = {
   loaM: 11.25,
@@ -43,19 +43,11 @@ describe("boat formulas", () => {
 
   it("matches a measured yacht's roll period with the default GM of 0.5 m", () => {
     // Van de Stadt 34, free roll decay with the rig up: 3.82 s (Klaka, CMST Curtin Report 2000-21).
-    expect(imoRollPeriodS(3.3, 1.85, 8.0, DEFAULT_SETTINGS.boat.assumedGmM)).toBeCloseTo(3.82, 1);
+    expect(imoRollPeriodS(3.3, 1.85, 8.0, DEFAULT_ASSUMED_GM_M)).toBeCloseTo(3.82, 1);
   });
 
   it("computes the capsize screening formula", () => {
     expect(capsizeScreening(3.3, 7257)).toBeCloseTo(1.719, 3);
-  });
-
-  it("computes surf-riding speed, only for following seas", () => {
-    const astern = surfRidingSpeedMps(8.46, Math.PI);
-    expect(astern).toBeCloseTo(2.6934, 4);
-    expect(surfRidingSpeedMps(8.46, degToRad(120))).toBeNull();
-    expect(surfRidingSpeedMps(8.46, degToRad(135.5))).not.toBeNull();
-    expect(surfRidingSpeedMps(8.46, degToRad(150))).toBeCloseTo((astern ?? Number.NaN) / Math.cos(degToRad(30)), 6);
   });
 });
 

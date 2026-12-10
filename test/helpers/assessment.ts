@@ -8,7 +8,7 @@ import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { sailSchedule } from "../../src/core/sailSchedule";
 import { MODERATE } from "../../src/core/thresholds";
 import { SCHEMA_VERSION, type Assessment } from "../../src/plugin/store";
-import { PS37_PROFILE } from "./records";
+import { PS37_PROFILE } from "./boatProfiles";
 import { NOON } from "./reports";
 
 const T0 = Date.parse("2026-12-03T00:00:00Z");

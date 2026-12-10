@@ -3,6 +3,7 @@
  * description, per sailed option, plus the choice between tacks.
  */
 import type { BoatProfile } from "./boat";
+import type { SeakeepingBoat } from "./seakeepingBoat";
 import { buildConditions, type ConditionsRecord, type RecordInput } from "./conditions";
 import { describeOnBoard } from "./describe";
 import {
@@ -29,7 +30,7 @@ import type { LatLon } from "./types";
 export type StoredConditions = Omit<ConditionsRecord, "boat" | "mode" | "tack" | "headingRad" | "boatSpeedMps">;
 
 /** The full record for one option of a segment, put back together from what is stored. */
-export const recordFor = (s: Pick<SegmentReport, "mode">, o: AssessedOption, boat: BoatProfile): ConditionsRecord => ({
+export const recordFor = (s: Pick<SegmentReport, "mode">, o: AssessedOption, boat: SeakeepingBoat): ConditionsRecord => ({
   ...o.conditions,
   mode: s.mode,
   tack: o.option.tack,

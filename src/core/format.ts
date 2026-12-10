@@ -1,7 +1,6 @@
 /** Number and label formatting for reason strings. SI in, display units out. */
 import { mpsToKn, radToDeg } from "./units";
-import type { WaveKind } from "./types";
-import type { AngleClass, WaveSide } from "./waves";
+import type { AngleClass, WaveKind, WaveSide } from "./types";
 
 /** One decimal, with a trailing ".0" dropped. */
 const oneDp = (x: number): string => {

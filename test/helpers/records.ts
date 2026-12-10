@@ -1,33 +1,25 @@
-import { entered } from "../../src/core/provenance";
-import { resolveBoat, type BoatProfile } from "../../src/core/boat";
+import { entered, estimated } from "../../src/core/provenance";
+import type { SeakeepingBoat } from "../../src/core/seakeepingBoat";
 import { buildConditions, type ConditionsRecord } from "../../src/core/conditions";
-import { defaultSailPlanConfig, requiredSail, type SailAtSegment } from "../../src/core/sailPlan";
-import { MODERATE, type Thresholds } from "../../src/core/thresholds";
-import type { SailedOption } from "../../src/core/timeline";
-import type { PointConditions, WaveSystem } from "../../src/core/types";
+import { MODERATE } from "../../src/core/thresholds";
+import type { PointConditions, SailedOption, WaveSystem } from "../../src/core/types";
 
 /** The wind fields of a forecast point. */
 export type WindInput = Pick<PointConditions, "twsMps" | "twdRad" | "gustMps">;
 
 /** The PS37 from settings alone: an estimated roll period, an assumed category A. */
-export const PS37_PROFILE: BoatProfile = resolveBoat({
-  settings: {
-    loaM: 11.25,
-    lwlM: 8.46,
-    beamM: 3.3,
-    draftM: 1.68,
-    displacementKg: 7257,
-    ballastKg: 2812,
-    designYear: 1978,
-    keelType: "fin",
-    designCategory: "A",
-  },
-  signalK: {},
-  model: null,
-  assumedGmM: 1,
-});
+export const PS37_PROFILE: SeakeepingBoat = {
+  loaM: entered(11.25),
+  lwlM: entered(8.46),
+  draftM: entered(1.68),
+  rollPeriodS: estimated(
+    2.735969091428571,
+    "estimated with IMO A.562 from beam, draft and waterline and an assumed GM of 1 m; yachts vary; time it at the dock",
+  ),
+  designCategory: entered("A"),
+};
 
-export const PS37_CAT_B: BoatProfile = {
+export const PS37_CAT_B: SeakeepingBoat = {
   ...PS37_PROFILE,
   designCategory: entered("B"),
 };
@@ -38,7 +30,7 @@ export interface RecordOverrides {
   readonly option?: Partial<SailedOption>;
   readonly combinedHsM?: number | null;
   readonly combinedHsSource?: string;
-  readonly boat?: BoatProfile;
+  readonly boat?: SeakeepingBoat;
   readonly night?: boolean;
 }
 
@@ -72,6 +64,3 @@ export const record = (over: RecordOverrides = {}): ConditionsRecord =>
     },
     MODERATE,
   );
-
-/** The sail the default plan requires for a record (no hazards), as assessOption works it out. */
-export const sailFor = (r: ConditionsRecord, t: Thresholds = MODERATE): SailAtSegment => requiredSail(r, [], defaultSailPlanConfig(), t);

@@ -5,7 +5,7 @@ import { DISCOMFORT_KINDS } from "../../src/core/discomfort";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { MODERATE } from "../../src/core/thresholds";
 import { knToMps } from "../../src/core/units";
-import { PS37_PROFILE } from "../helpers/records";
+import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { hazard, noForecast, quietInput, rated, segment } from "../helpers/reports";
 import type { AssessedOption } from "../../src/core/report";
 

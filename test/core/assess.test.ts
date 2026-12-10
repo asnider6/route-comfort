@@ -11,7 +11,7 @@ import { defaultSailPlanConfig, requiredSail, type SailAtSegment } from "../../s
 import { resolveThresholds } from "../../src/core/thresholds";
 import type { ConditionsLookup, LatLon, PointConditions } from "../../src/core/types";
 import { degToRad, knToMps, nmToM } from "../../src/core/units";
-import { PS37_PROFILE } from "../helpers/records";
+import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { quiet, segment } from "../helpers/reports";
 import { loadFixtureRoute } from "../helpers/routes";
 

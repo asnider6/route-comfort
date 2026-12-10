@@ -18,7 +18,7 @@ import { knToMps } from "../../src/core/units";
 import { apparentWind } from "../../src/core/wind";
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { assessment } from "../helpers/assessment";
-import { PS37_CAT_B, PS37_PROFILE } from "../helpers/records";
+import { PS37_CAT_B, PS37_PROFILE } from "../helpers/boatProfiles";
 import { loadRunFixture } from "../helpers/runFixture";
 
 const RECORDED_RUN = 3;

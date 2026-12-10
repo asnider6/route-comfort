@@ -15,7 +15,7 @@ import { resolveThresholds } from "../../src/core/thresholds";
 import type { LatLon } from "../../src/core/types";
 import { knToMps } from "../../src/core/units";
 import { cellKey, createOpenMeteoSource } from "../../src/sources/openMeteo";
-import { PS37_PROFILE } from "../helpers/records";
+import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { fakeFetch, fixture, HOUR, nearestFixture, T0, type Fake } from "../helpers/openMeteoFake";
 import { loadFixtureRoute } from "../helpers/routes";
 

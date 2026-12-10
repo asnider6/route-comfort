@@ -4,6 +4,9 @@
  * Pure: reads the conditions record and the plan; thresholds come in as an argument.
  */
 import type { ConditionsRecord } from "./conditions";
+import type { SailAtSegment, SailBasis } from "./discomfort";
+
+export type { SailAtSegment, SailBasis };
 import { fmtKn, fmtKnVs } from "./format";
 import { calibrate, fmtHeel, HEEL_DISPLAY_MAX_RAD, heelPhrase, heelRad, type HeelCalibration } from "./heel";
 import type { HazardKind } from "./hazards";
@@ -48,18 +51,6 @@ export const defaultSailPlanConfig = (): SailPlanConfig => ({
   duskLeadHours: 4,
   holdReefsUntilDaylight: true,
 });
-
-export type SailBasis = "heel" | "downwind" | "motoring" | "unknown";
-
-export interface SailAtSegment {
-  readonly step: number | null;
-  readonly stepName: string | null;
-  readonly heelRad: number | null;
-  readonly gustHeelRad: number | null;
-  readonly gustAwsMps: number | null;
-  readonly basis: SailBasis;
-  readonly reason: string;
-}
 
 /** Heel, not a run, decides the sail: up to a beam reach. */
 export const isHeelSailing = (pos: PointOfSail): boolean => pos === "closeHauled" || pos === "closeReach" || pos === "beamReach";

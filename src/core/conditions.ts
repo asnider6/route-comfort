@@ -4,9 +4,9 @@
  */
 import { wrapPi } from "./angles";
 import { beaufortForce } from "./beaufort";
-import { CATEGORY_LIMITS, surfRidingSpeedMps, type BoatProfile, type DesignCategory } from "./boat";
+import { CATEGORY_LIMITS, surfRidingSpeedMps, type DesignCategory, type SeakeepingBoat } from "./seakeepingBoat";
 import type { Thresholds } from "./thresholds";
-import type { SailedOption, SegmentMode } from "./timeline";
+import type { SailedOption, SegmentMode } from "./types";
 import type { PointConditions } from "./types";
 import { analyzeWave, isValidWaveSystem, type WaveAnalysis } from "./waves";
 import { apparentWind, pointOfSail, type PointOfSail } from "./wind";
@@ -60,14 +60,14 @@ export interface ConditionsRecord {
     readonly beaufortMargin: number | null;
   };
   readonly night: boolean;
-  readonly boat: BoatProfile;
+  readonly boat: SeakeepingBoat;
 }
 
 export interface RecordInput {
   readonly conditions: PointConditions;
   readonly option: SailedOption;
   readonly mode: SegmentMode;
-  readonly boat: BoatProfile;
+  readonly boat: SeakeepingBoat;
   readonly night: boolean;
 }
 
@@ -89,7 +89,7 @@ const windConditions = (c: PointConditions, option: SailedOption): WindCondition
   };
 };
 
-const waveConditions = (analysis: WaveAnalysis, option: SailedOption, boat: BoatProfile): WaveConditions => {
+const waveConditions = (analysis: WaveAnalysis, option: SailedOption, boat: SeakeepingBoat): WaveConditions => {
   const largestWaveM = LARGEST_WAVE_FACTOR * analysis.heightM;
   return {
     ...analysis,

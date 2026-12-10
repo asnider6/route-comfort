@@ -17,7 +17,8 @@ import { MODERATE, resolveThresholds, type Thresholds } from "../../src/core/thr
 import type { WaveKind, WaveSystem } from "../../src/core/types";
 import { degToRad, knToMps, radToDeg } from "../../src/core/units";
 import { entered } from "../../src/core/provenance";
-import { PS37_PROFILE, record, sailFor, type RecordOverrides } from "../helpers/records";
+import { PS37_PROFILE, record, type RecordOverrides } from "../helpers/records";
+import { sailFor } from "../helpers/sailRecords";
 
 /** Rated with the sail the default plan requires, as the pipeline does before smoothing. */
 const rate = (r: ConditionsRecord, t: Thresholds): ReturnType<typeof evaluateDiscomfort> => evaluateDiscomfort(r, t, sailFor(r, t));

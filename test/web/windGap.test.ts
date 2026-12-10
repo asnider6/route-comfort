@@ -12,7 +12,7 @@ import { degToRad, knToMps } from "../../src/core/units";
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { departureCards, segmentRows } from "../../web/view";
 import { assessment } from "../helpers/assessment";
-import { PS37_PROFILE } from "../helpers/records";
+import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { loadFixtureRoute } from "../helpers/routes";
 import { TZ } from "../helpers/web";
 

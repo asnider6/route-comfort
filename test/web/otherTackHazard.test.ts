@@ -4,7 +4,7 @@ import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { discomfortLanes } from "../../web/chart";
 import { departureCards, segmentRows } from "../../web/view";
 import { hazard } from "../helpers/reports";
-import { PS37_PROFILE } from "../helpers/records";
+import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { assessmentOf, calm, rated, T0, TZ } from "../helpers/web";
 
 /**

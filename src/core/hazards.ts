@@ -3,7 +3,7 @@
  * hazards, at most one per kind (the worst across wave systems). Every hazard carries a reason with
  * the actual numbers; its source is the one for its kind (`HAZARD_SOURCE`). Thresholds come from `Thresholds`; none are hard-coded here.
  */
-import { CATEGORY_LIMITS } from "./boat";
+import { CATEGORY_LIMITS } from "./seakeepingBoat";
 import type { ConditionsRecord, WaveConditions } from "./conditions";
 import { fmtKn, fmtKnVs, fmtM, fmtS, fmtSteep, sideLabel, waveLabel } from "./format";
 import { rollWindows, type Thresholds } from "./thresholds";

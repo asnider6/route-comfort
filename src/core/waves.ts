@@ -3,7 +3,9 @@
  * Conventions: wave direction is where the waves come FROM; μ = 0 is head seas, μ = π following seas.
  */
 import { ANGLE_TOL_RAD, wrapPi } from "./angles";
-import type { WaveKind, WaveSystem } from "./types";
+import { isValidWaveSystem, type AngleClass, type WaveKind, type WaveSide, type WaveSystem } from "./types";
+
+export { isValidWaveSystem, type AngleClass, type WaveSide };
 import { degToRad } from "./units";
 
 /** Standard gravity, m/s². */
@@ -12,9 +14,6 @@ export const G = 9.80665;
 export const celerityMps = (periodS: number): number => (G * periodS) / (2 * Math.PI);
 export const wavelengthM = (periodS: number): number => (G * periodS * periodS) / (2 * Math.PI);
 export const steepness = (heightM: number, periodS: number): number => heightM / wavelengthM(periodS);
-
-export type WaveSide = "port" | "starboard" | "ahead" | "astern";
-export type AngleClass = "head" | "bow" | "beam" | "quarter" | "following";
 
 /** Where a wave system meets the boat: μ in [0, π] and the side it comes from. */
 export function relativeWaveAngle(fromRad: number, headingRad: number): { muRad: number; side: WaveSide } {
@@ -55,14 +54,6 @@ export function encounterPeriod(
     return { periodS: null, ridingWithWaves: true };
   }
   return { periodS: periodS / Math.abs(denominator), ridingWithWaves: false };
-}
-
-/**
- * The contract every WaveSystem must meet before analysis: finite height ≥ 0, finite period > 0,
- * finite direction. Sources drop systems that fail it; the rules skip them too.
- */
-export function isValidWaveSystem(s: WaveSystem): boolean {
-  return Number.isFinite(s.heightM) && s.heightM >= 0 && Number.isFinite(s.periodS) && s.periodS > 0 && Number.isFinite(s.fromRad);
 }
 
 export interface WaveAnalysis {

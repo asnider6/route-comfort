@@ -7,9 +7,21 @@ import { ANGLE_TOL_RAD, angleDiffRad } from "./angles";
 import type { ConditionsRecord, WaveConditions } from "./conditions";
 import { fmtDeg, fmtHz, fmtM, fmtS, sideLabel, waveLabel } from "./format";
 import { SEASICK_SOURCE, seasickPct, verticalAccelRmsMps2, wfWeight } from "./seasickness";
-import type { SailAtSegment } from "./sailPlan";
 import { rollWindows, type RollWindows, type Thresholds } from "./thresholds";
 import { POINT_OF_SAIL_LABEL } from "./wind";
+
+/** The sail carried on a segment, as the sail plan works it out: the heel discomfort reads it. */
+export type SailBasis = "heel" | "downwind" | "motoring" | "unknown";
+
+export interface SailAtSegment {
+  readonly step: number | null;
+  readonly stepName: string | null;
+  readonly heelRad: number | null;
+  readonly gustHeelRad: number | null;
+  readonly gustAwsMps: number | null;
+  readonly basis: SailBasis;
+  readonly reason: string;
+}
 
 export type DiscomfortKind = "seasickness" | "slamming" | "roll" | "heel" | "confusedSea";
 

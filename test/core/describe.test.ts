@@ -9,7 +9,8 @@ import { MODERATE } from "../../src/core/thresholds";
 import type { WaveKind, WaveSystem } from "../../src/core/types";
 import { degToRad, knToMps } from "../../src/core/units";
 import { analyzeWave } from "../../src/core/waves";
-import { record, sailFor, type RecordOverrides } from "../helpers/records";
+import { record, type RecordOverrides } from "../helpers/records";
+import { sailFor } from "../helpers/sailRecords";
 
 const wave = (heightM: number, periodS: number, fromDeg: number, kind: WaveKind = "primarySwell"): WaveSystem => ({
   kind,

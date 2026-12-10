@@ -5,25 +5,15 @@
 import { angleDiffRad, wrap2Pi, wrapPi } from "./angles";
 import { bestVmg, speedAt, type Polar } from "./polar";
 import type { Segment } from "./segment";
-import type { ConditionsLookup, PointConditions } from "./types";
+import type { ConditionsLookup, PointConditions, SailedOption, SegmentMode } from "./types";
+
+export type { SailedOption, SegmentMode };
 import { mpsToKn, radToDeg } from "./units";
 
 export interface SailingParams {
   polar: Polar | null;
   fallbackSpeedMps: number;
   minSailSpeedMps: number;
-}
-
-export type SegmentMode = "direct" | "tacking" | "gybing" | "motoring" | "noForecast";
-
-export interface SailedOption {
-  tack: "port" | "starboard" | "direct";
-  headingRad: number;
-  /** Signed TWA: positive = wind on the starboard side. */
-  twaRad: number;
-  boatSpeedMps: number;
-  /** The tack whose heading is closer to the leg, i.e. the one sailed longer (starboard on a tie). */
-  longerTack: boolean;
 }
 
 export interface TimedSegment {
