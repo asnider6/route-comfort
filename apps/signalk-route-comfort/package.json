@@ -25,7 +25,7 @@
   },
   "scripts": {
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -b && pnpm build:web",
-    "build:web": "esbuild web/main.tsx --bundle --minify --sourcemap --jsx=automatic --jsx-import-source=preact --target=es2020 --outfile=public/app.js",
+    "build:web": "esbuild web/main.tsx --bundle --conditions=source --minify --sourcemap --jsx=automatic --jsx-import-source=preact --target=es2020 --outfile=public/app.js",
     "fit:boats": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sailboats/fit.ts > src/core/boatFits.ts.new && mv src/core/boatFits.ts.new src/core/boatFits.ts || (rm -f src/core/boatFits.ts.new; exit 1)",
     "prepack": "pnpm build"
   },

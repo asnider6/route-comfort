@@ -4,6 +4,7 @@
     "rootDir": "src",
     "lib": ["ES2022"],
     "jsx": null,
+    "types": [],
     "jsxImportSource": null,
     "outDir": "dist",
     "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
