@@ -8,7 +8,7 @@ import { parsePolar, type Polar } from "../core/polar";
 import { calibrate } from "../core/heel";
 import { DEFAULT_DOWNWIND_REEF_TWS_KN, DEFAULT_SAIL_STEPS, defaultSailPlanConfig, type SailPlanConfig } from "../core/sailPlan";
 import { segmentMaxLengthM } from "../core/segment";
-import { MODERATE, resolveThresholds, RETIRED_THRESHOLDS, type Preset, type Thresholds } from "../core/thresholds";
+import { resolveThresholds, RETIRED_THRESHOLDS, type Preset, type Thresholds } from "../core/thresholds";
 import { degToRad, knToMps } from "../core/units";
 import { DEFAULT_WIND_MODEL } from "../sources/openMeteo";
 import { thresholdDescription } from "./thresholdNotes";
@@ -93,7 +93,7 @@ const converterFor = (key: string): typeof kn => {
 
 /** Every threshold, by its user-unit key. */
 const THRESHOLD_FIELDS: Record<string, ThresholdField> = Object.fromEntries(
-  (Object.keys(MODERATE) as (keyof Thresholds)[]).map((key) => {
+  (Object.keys(TITLES) as (keyof Thresholds)[]).map((key) => {
     const conv = converterFor(key);
     const unit = conv.unit === null ? "" : ` (${conv.unit})`;
     const userKey = key.replace(/Mps$/, "Kn").replace(/Rad$/, "Deg");

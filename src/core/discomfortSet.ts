@@ -5,8 +5,9 @@
 import type { ConditionsRecord } from "./conditions";
 import { SEA_MOTION_LABEL, SEA_MOTION_SOURCE, evaluateDiscomfort, type Discomfort, type SeaMotionKind } from "./discomfort";
 import { HEEL_LABEL, HEEL_SOURCE, heelDiscomfort } from "./heelDiscomfort";
+import type { HeelThresholds } from "./heelThresholds";
 import type { SailAtSegment } from "./sailPlan";
-import type { Thresholds } from "./thresholds";
+import type { SeaStateThresholds } from "./seaStateThresholds";
 
 export type DiscomfortKind = SeaMotionKind | "heel";
 
@@ -32,7 +33,7 @@ export const DISCOMFORT_SOURCE: Readonly<Record<DiscomfortKind, string>> = {
 };
 
 /** One discomfort rating per kind; heel reads the sail step carried. */
-export const discomfortSet = (r: ConditionsRecord, t: Thresholds, sail: SailAtSegment): DiscomfortSet => {
+export const discomfortSet = (r: ConditionsRecord, t: SeaStateThresholds & HeelThresholds, sail: SailAtSegment): DiscomfortSet => {
   const sea = evaluateDiscomfort(r, t);
   return {
     seasickness: sea.seasickness,

@@ -7,7 +7,7 @@ import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "./disco
 import { hoursPhrase } from "./format";
 import { HAZARD_LABEL, SEVERITY_TITLE } from "./hazards";
 import { runsBy } from "./runs";
-import type { Thresholds } from "./thresholds";
+import type { AppThresholds } from "./thresholds";
 import {
   FORECAST_GAPS,
   forecastCoverage,
@@ -316,14 +316,19 @@ const safetyReason = (safety: SafetyStatus, hazards: readonly SegmentHazard[], g
   return `${plural(worst.length, safety)} on ${plural(segments, "segment")}: ${labels.join(", ")}`;
 };
 
-const extentOf = (share: number, t: Thresholds): DiscomfortExtent => {
+const extentOf = (share: number, t: Pick<AppThresholds, "discomfortBrieflyShare" | "discomfortMostShare">): DiscomfortExtent => {
   if (share < t.discomfortBrieflyShare) return "briefly";
   return share >= t.discomfortMostShare ? "most" : "part";
 };
 
 const finiteHours = (x: number): boolean => Number.isFinite(x) && x > 0;
 
-const chipFor = (kind: DiscomfortKind, h: DiscomfortHours, totalHours: number, t: Thresholds): readonly DiscomfortChip[] => {
+const chipFor = (
+  kind: DiscomfortKind,
+  h: DiscomfortHours,
+  totalHours: number,
+  t: Pick<AppThresholds, "discomfortBrieflyShare" | "discomfortMostShare">,
+): readonly DiscomfortChip[] => {
   const hours = h.moderate + h.high;
   if (!finiteHours(hours) || !finiteHours(totalHours) || !Number.isFinite(h.high)) return [];
   // The hours are a part of the passage; clamp in case the two were summed from different segments.
@@ -344,7 +349,10 @@ const chipFor = (kind: DiscomfortKind, h: DiscomfortHours, totalHours: number, t
   ];
 };
 
-export function departureStatus(s: DepartureSummary, t: Thresholds): DepartureStatus {
+export function departureStatus(
+  s: DepartureSummary,
+  t: Pick<AppThresholds, "discomfortBrieflyShare" | "discomfortMostShare">,
+): DepartureStatus {
   const data = dataStateOf(s);
   const safety = safetyOf(s.hazards);
   const noData = data !== "ok" && safety === "none" ? NO_DATA_TEXT[data] : null;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MODERATE, RETIRED_THRESHOLDS, resolveThresholds, rollWindows, SCALED_KEYS, type Thresholds } from "../../src/core/thresholds";
+import { rollWindows } from "../../src/core/seaStateThresholds";
+import { MODERATE, RETIRED_THRESHOLDS, resolveThresholds, SCALED_KEYS, type Thresholds } from "../../src/core/thresholds";
 import { degToRad, knToMps } from "../../src/core/units";
 
 describe("rollWindows", () => {

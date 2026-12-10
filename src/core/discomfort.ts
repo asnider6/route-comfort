@@ -1,13 +1,13 @@
 /**
  * Discomfort from the sea's motion: seasickness, slamming, roll and confused sea, each with a
  * level and a reason with the actual numbers. Kept apart from safety (`hazards.ts`). A pure function
- * of the conditions record; thresholds come from `Thresholds`. Missing data is `unknown`, never `none`.
+ * of the conditions record; thresholds come from `SeaStateThresholds`. Missing data is `unknown`, never `none`.
  */
 import { ANGLE_TOL_RAD, angleDiffRad } from "./angles";
 import type { ConditionsRecord, WaveConditions } from "./conditions";
 import { fmtDeg, fmtHz, fmtM, fmtS, sideLabel, waveLabel } from "./format";
 import { SEASICK_SOURCE, seasickPct, verticalAccelRmsMps2, wfWeight } from "./seasickness";
-import { rollWindows, type RollWindows, type Thresholds } from "./thresholds";
+import { rollWindows, type RollWindows, type SeaStateThresholds } from "./seaStateThresholds";
 
 export type SeaMotionKind = "seasickness" | "slamming" | "roll" | "confusedSea";
 
@@ -89,8 +89,8 @@ const isQuarterOrFollowing = (w: WaveConditions): boolean => w.angleClass === "q
 
 /** Run a kind's rule over the wave systems, or report `unknown` when there is no breakdown. */
 const withWaves =
-  (kind: SeaMotionKind, rule: (waves: readonly WaveConditions[], r: ConditionsRecord, t: Thresholds) => Discomfort) =>
-  (r: ConditionsRecord, t: Thresholds): Discomfort =>
+  (kind: SeaMotionKind, rule: (waves: readonly WaveConditions[], r: ConditionsRecord, t: SeaStateThresholds) => Discomfort) =>
+  (r: ConditionsRecord, t: SeaStateThresholds): Discomfort =>
     r.waves === null
       ? make(
           kind,
@@ -99,12 +99,12 @@ const withWaves =
         )
       : rule(r.waves, r, t);
 
-const isLongEnough = (w: WaveConditions, t: Thresholds): boolean => w.lambdaOverLwl >= t.seasickMinWavelengthLwlRatio;
+const isLongEnough = (w: WaveConditions, t: SeaStateThresholds): boolean => w.lambdaOverLwl >= t.seasickMinWavelengthLwlRatio;
 
 const systemText = (w: WaveConditions): string => `${fmtM(w.heightM)} ${waveLabel(w.kind)} at ${fmtS(w.periodS)}`;
 
 /** Why no system feeds the seasickness model, each case in its own words with its numbers. */
-const noSeasicknessReason = (waves: readonly WaveConditions[], r: ConditionsRecord, t: Thresholds): string => {
+const noSeasicknessReason = (waves: readonly WaveConditions[], r: ConditionsRecord, t: SeaStateThresholds): string => {
   const riding = waves.filter((w) => isLongEnough(w, t) && w.encounterFreqHz === null);
   const shortText = `No waves long enough to move the whole boat (at least ${t.seasickMinWavelengthLwlRatio}× the ${fmtM(r.boat.lwlM.value)} waterline length)`;
   if (waves.length === 0) return `No wave system of ${fmtM(t.minSystemHsM)} or more`;
@@ -271,7 +271,7 @@ const confusedSea = withWaves("confusedSea", (waves, _r, t) => {
 });
 
 /** One discomfort rating per kind of sea motion. */
-export const evaluateDiscomfort = (r: ConditionsRecord, t: Thresholds): Readonly<Record<SeaMotionKind, Discomfort>> => ({
+export const evaluateDiscomfort = (r: ConditionsRecord, t: SeaStateThresholds): Readonly<Record<SeaMotionKind, Discomfort>> => ({
   seasickness: seasickness(r, t),
   slamming: slamming(r, t),
   roll: roll(r, t),

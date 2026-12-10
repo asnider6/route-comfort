@@ -7,7 +7,7 @@ import type { ConditionsRecord } from "./conditions";
 import { fmtKn, fmtKnVs } from "./format";
 import { calibrate, fmtHeel, HEEL_DISPLAY_MAX_RAD, heelPhrase, heelRad, type HeelCalibration } from "./heel";
 import type { HazardKind } from "./hazards";
-import type { Thresholds } from "./thresholds";
+import type { HeelThresholds } from "./heelThresholds";
 import { degToRad, knToMps, radToDeg } from "./units";
 import { apparentWind, type PointOfSail } from "./wind";
 
@@ -150,7 +150,7 @@ const heelResult = (step: number, f: HeelFigures, p: SailPlanConfig, note: HeelN
 const requiredHeelStep = (
   f: HeelFigures,
   p: SailPlanConfig,
-  t: Thresholds,
+  t: HeelThresholds,
 ): {
   readonly step: number;
   readonly fits: boolean;
@@ -231,7 +231,12 @@ const downwindSail = (r: ConditionsRecord, hazardKinds: readonly HazardKind[], p
 };
 
 /** The least sail reduction that keeps heel within tolerance (or the downwind reef point), per option. */
-export const requiredSail = (r: ConditionsRecord, hazardKinds: readonly HazardKind[], p: SailPlanConfig, t: Thresholds): SailAtSegment => {
+export const requiredSail = (
+  r: ConditionsRecord,
+  hazardKinds: readonly HazardKind[],
+  p: SailPlanConfig,
+  t: HeelThresholds,
+): SailAtSegment => {
   if (r.mode === "motoring") return noSail("motoring", "Motoring: no sails up");
   const wind = r.wind;
   if (wind === null) return noSail("unknown", "No wind forecast here");

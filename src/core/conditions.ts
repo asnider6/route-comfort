@@ -5,7 +5,7 @@
 import { wrapPi } from "./angles";
 import { beaufortForce } from "./beaufort";
 import { CATEGORY_LIMITS, surfRidingSpeedMps, type DesignCategory, type SeakeepingBoat } from "./seakeepingBoat";
-import type { Thresholds } from "./thresholds";
+import type { SeaStateThresholds } from "./seaStateThresholds";
 import type { SailedOption, SegmentMode } from "./types";
 import type { PointConditions } from "./types";
 import { analyzeWave, isValidWaveSystem, type WaveAnalysis } from "./waves";
@@ -102,7 +102,7 @@ const waveConditions = (analysis: WaveAnalysis, option: SailedOption, boat: Seak
   };
 };
 
-export function buildConditions(input: RecordInput, t: Thresholds): ConditionsRecord {
+export function buildConditions(input: RecordInput, t: SeaStateThresholds): ConditionsRecord {
   const { conditions, option, boat } = input;
   const valid = (conditions.waves ?? []).filter(isValidWaveSystem);
   const hasBreakdown = valid.length > 0;
