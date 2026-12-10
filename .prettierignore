@@ -4,8 +4,10 @@ coverage/
 public/app.js*
 dev/
 data/
-test/fixtures/
-package-lock.json
+**/test/fixtures/
+pnpm-lock.yaml
 .*/
-src/core/boatFits.ts
-test/golden/baseline/
+apps/signalk-route-comfort/src/core/boatFits.ts
+apps/signalk-route-comfort/test/golden/baseline/
+CLAUDE.md
+docs/superpowers/

@@ -1,5 +1,5 @@
 # Local Signal K server for developing this plugin. See README → Development.
-#   npm run build && docker compose up -d
+#   pnpm build && docker compose up -d
 # Then link the plugin once (see README) and open http://localhost:3000.
 services:
   signalk:
@@ -11,6 +11,6 @@ services:
     volumes:
       # Server settings, users, routes and plugin data. Git-ignored.
       - ./dev/signalk-data:/home/node/.signalk
-      # This repository, read-only: the server loads the built plugin (dist/) and web app (public/) from here.
-      - ./:/plugin:ro
+      # The plugin package, read-only: the server loads the built plugin (dist/) and web app (public/) from here.
+      - ./apps/signalk-route-comfort:/plugin:ro
     restart: unless-stopped

@@ -1,60 +1,30 @@
 {
-  "name": "signalk-route-comfort",
-  "version": "0.1.0",
-  "description": "Signal K plugin that checks each wave system along a route against seakeeping hazards for your boat, and compares routes and departure times against your limits. Advisory only.",
+  "name": "route-comfort",
+  "private": true,
+  "version": "0.0.0",
   "license": "Apache-2.0",
-  "author": "asnider6",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/asnider6/signalk-route-comfort.git"
-  },
-  "main": "dist/index.js",
-  "files": [
-    "dist",
-    "public",
-    "data"
-  ],
-  "keywords": [
-    "signalk-node-server-plugin",
-    "signalk-webapp",
-    "signalk-category-weather"
-  ],
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && npm run build:web",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "pnpm -r build",
+    "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
-    "fit:boats": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sailboats/fit.ts > src/core/boatFits.ts.new && mv src/core/boatFits.ts.new src/core/boatFits.ts || (rm -f src/core/boatFits.ts.new; exit 1)",
-    "format": "prettier --write src test web scripts public README.md docs/architecture.md compose.yaml package.json tsconfig.json tsconfig.build.json eslint.config.mjs vitest.config.mts .prettierrc.json",
-    "format:check": "prettier --check src test web scripts public README.md docs/architecture.md compose.yaml package.json tsconfig.json tsconfig.build.json eslint.config.mjs vitest.config.mts .prettierrc.json",
-    "check": "npm run verify",
-    "verify": "npm run typecheck && npm run lint && npm run format:check && npm test",
-    "prepack": "npm run build",
-    "build:web": "esbuild web/main.tsx --bundle --minify --sourcemap --jsx=automatic --jsx-import-source=preact --target=es2020 --outfile=public/app.js"
-  },
-  "dependencies": {
-    "suncalc": "~1.9.0"
+    "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "changeset": "changeset"
   },
   "devDependencies": {
-    "@signalk/server-api": "^2.38.0",
-    "@testing-library/preact": "^3.2.6",
-    "@types/express": "^4.17.25",
+    "@changesets/cli": "^2.31.0",
     "@types/node": "^22.20.7",
-    "@types/suncalc": "^1.9.2",
-    "@types/supertest": "^7.2.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-functional": "^10.0.1",
-    "express": "^4.22.3",
-    "happy-dom": "^21.0.4",
-    "preact": "^11.2.0",
     "prettier": "^3.10.2",
-    "supertest": "^7.3.2",
-    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"

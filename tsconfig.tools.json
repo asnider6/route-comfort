@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "sourceMap": false,
+    "allowJs": true,
+    "noEmit": true
+  },
+  "include": ["eslint.config.mjs", "vitest.config.mts"]
+}

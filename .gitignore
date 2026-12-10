@@ -5,6 +5,7 @@ coverage/
 .env
 .env.*
 .DS_Store
-public/app.js
-public/app.js.map
+**/public/app.js
+**/public/app.js.map
 dev/signalk-data/
+*.tsbuildinfo

@@ -1,24 +1,4 @@
 {
-  "compilerOptions": {
-    "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "jsx": "react-jsx",
-    "jsxImportSource": "preact",
-    "module": "node16",
-    "moduleResolution": "node16",
-    "types": ["node"],
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true,
-    "noFallthroughCasesInSwitch": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    "declaration": true,
-    "sourceMap": true,
-    "rewriteRelativeImportExtensions": true,
-    "rootDir": "."
-  },
-  "include": ["src", "test", "scripts", "web", "vitest.config.mts"]
+  "files": [],
+  "references": [{ "path": "apps/signalk-route-comfort" }, { "path": "apps/signalk-route-comfort/tsconfig.test.json" }]
 }

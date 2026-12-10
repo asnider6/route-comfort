@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
  */
 const eslint = new ESLint();
 // An existing core file, so the type-aware parser accepts the path; its text is replaced.
-const CORE_FILE = "src/core/units.ts";
+const CORE_FILE = "apps/signalk-route-comfort/src/core/units.ts";
 
 async function errorsFor(code: string): Promise<string[]> {
   const [result] = await eslint.lintText(code, { filePath: CORE_FILE });

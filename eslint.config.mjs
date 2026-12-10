@@ -12,12 +12,12 @@ const FOR_IN = { selector: "ForInStatement", message: "Prefer Object.entries/key
 const tsconfigRootDir = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig(
-  { ignores: ["dist/", "coverage/", "public/app.js", "node_modules/", ".*/"] },
+  { ignores: ["**/dist/", "coverage/", "**/public/app.js", "**/node_modules/", ".*/"] },
   tseslint.configs.strictTypeChecked,
   {
     languageOptions: {
       parserOptions: {
-        projectService: { allowDefaultProject: ["eslint.config.mjs"] },
+        projectService: { allowDefaultProject: ["eslint.config.mjs", "vitest.config.mts"], defaultProject: "tsconfig.tools.json" },
         tsconfigRootDir,
       },
     },
@@ -30,7 +30,7 @@ export default defineConfig(
   { linterOptions: { reportUnusedDisableDirectives: "error" } },
   {
     // House style: declarative, functional, immutable. All errors: edges may disable a rule on one line with a reason, src/core never.
-    files: ["src/**/*.ts", "web/**/*.{ts,tsx}"],
+    files: ["apps/*/src/**/*.ts", "apps/*/web/**/*.{ts,tsx}", "packages/*/src/**/*.ts"],
     plugins: { functional },
     rules: {
       eqeqeq: ["error", "always"],
@@ -51,13 +51,13 @@ export default defineConfig(
   },
   {
     // JSX event handlers: `onClick={() => onSelect(id)}` is the idiomatic React/Preact form.
-    files: ["web/**/*.tsx", "test/web/**/*.tsx"],
+    files: ["apps/*/web/**/*.tsx", "apps/*/test/web/**/*.tsx", "packages/*/test/**/*.tsx"],
     rules: { "@typescript-eslint/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }] },
   },
   {
     // The core stays pure: no Signal K, no I/O, no clock, no timers. Time is passed in.
     // test/lint/corePurity.test.ts checks this rule against known escape routes.
-    files: ["src/core/**/*.ts"],
+    files: ["apps/*/src/core/**/*.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -94,7 +94,7 @@ export default defineConfig(
   },
   {
     // Tests may mutate fixtures and repeat themselves.
-    files: ["test/**/*.{ts,tsx}"],
+    files: ["apps/*/test/**/*.{ts,tsx}", "packages/*/test/**/*.{ts,tsx}"],
     rules: {
       "functional/no-let": "off",
       "functional/immutable-data": "off",
