@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { rollWindows } from "@route-comfort/sea-state";
-import { MODERATE, RETIRED_THRESHOLDS, resolveThresholds, SCALED_KEYS, type Thresholds } from "../../src/core/thresholds";
+import { rollWindows, SEA_STATE_MODERATE } from "@route-comfort/sea-state";
+import { HEEL_MODERATE } from "@route-comfort/sail-plan";
+import { APP_MODERATE, MODERATE, RETIRED_THRESHOLDS, resolveThresholds, SCALED_KEYS, type Thresholds } from "../../src/core/thresholds";
 import { degToRad, knToMps } from "@route-comfort/kernel";
 
 describe("rollWindows", () => {
@@ -38,6 +39,14 @@ describe("MODERATE", () => {
       rollEstimateUncertainty: 0.25,
     });
     expect(MODERATE.crossSeaMinAngleRad).toBeCloseTo(degToRad(60), 12);
+  });
+
+  it("composes parts with pairwise disjoint keys, so the spread cannot overwrite one", () => {
+    const parts = { seaState: SEA_STATE_MODERATE, heel: HEEL_MODERATE, app: APP_MODERATE };
+    const keys = Object.values(parts).map((part) => Object.keys(part));
+    const all = keys.flat();
+    expect(new Set(all).size).toBe(all.length);
+    expect(Object.keys(MODERATE).sort()).toEqual([...all].sort());
   });
 });
 
