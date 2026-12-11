@@ -8,7 +8,7 @@ import { DISCOMFORT_SOURCE } from "../core/discomfortSet";
 import { type JoinRule } from "@route-comfort/route-timing";
 import { HAZARD_SOURCE } from "../core/hazards";
 import type { LatLon } from "@route-comfort/kernel";
-import type { SeaStateSource } from "../sources/SeaStateSource";
+import type { SeaStateSource } from "@route-comfort/open-meteo";
 import type { FreeboardWriter } from "./freeboard";
 import type { Here } from "./here";
 import {

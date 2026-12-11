@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createTtlCache } from "../../src/sources/cache";
+import { createTtlCache } from "../src/cache";
 
 describe("createTtlCache", () => {
   it("returns a value until it expires", () => {

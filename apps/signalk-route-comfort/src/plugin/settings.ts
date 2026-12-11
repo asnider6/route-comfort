@@ -9,7 +9,7 @@ import { calibrate } from "../core/heel";
 import { DEFAULT_DOWNWIND_REEF_TWS_KN, DEFAULT_SAIL_STEPS, defaultSailPlanConfig, type SailPlanConfig } from "../core/sailPlan";
 import { resolveThresholds, RETIRED_THRESHOLDS, type Preset, type Thresholds } from "../core/thresholds";
 import { degToRad, knToMps } from "@route-comfort/kernel";
-import { DEFAULT_WIND_MODEL } from "../sources/openMeteo";
+import { DEFAULT_WIND_MODEL } from "@route-comfort/open-meteo";
 import { thresholdDescription } from "./thresholdNotes";
 
 const PRESETS: readonly Preset[] = ["conservative", "moderate", "bold"];

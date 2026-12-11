@@ -7,8 +7,8 @@ import { createFreeboardWriter, type FreeboardWriter } from "../../src/plugin/fr
 import { createService, isServiceError, serviceError, type ServiceError, type ServiceDeps } from "../../src/plugin/service";
 import { DEFAULT_SETTINGS, withDefaults, type PluginSettings } from "../../src/plugin/settings";
 import { createStore, SCHEMA_VERSION } from "../../src/plugin/store";
-import { createOpenMeteoSource } from "../../src/sources/openMeteo";
-import { fakeFetch, HOUR, T0, type FakeOptions } from "../helpers/openMeteoFake";
+import { createOpenMeteoSource } from "@route-comfort/open-meteo";
+import { fakeFetch, HOUR, T0, type FakeOptions } from "@route-comfort/open-meteo/test-support";
 import { assessment, departureOf, NOON_MS } from "../helpers/assessment";
 import { HOUR_MS, hazard, rated, segment } from "../helpers/reports";
 import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";

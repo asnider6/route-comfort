@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@route-comfort/kernel": "workspace:*",
+    "@route-comfort/open-meteo": "workspace:*",
     "@route-comfort/route-timing": "workspace:*",
     "@signalk/server-api": "^2.38.0",
     "@testing-library/preact": "^3.2.6",

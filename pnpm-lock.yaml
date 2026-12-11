@@ -221,6 +221,9 @@ importers:
       '@route-comfort/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
+      '@route-comfort/open-meteo':
+        specifier: workspace:*
+        version: link:../../packages/open-meteo
       '@route-comfort/route-timing':
         specifier: workspace:*
         version: link:../../packages/route-timing
@@ -253,6 +256,16 @@ importers:
         version: 4.23.15
 
   packages/kernel: {}
+
+  packages/open-meteo:
+    dependencies:
+      '@route-comfort/kernel':
+        specifier: workspace:*
+        version: link:../kernel
+    devDependencies:
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
 
   packages/route-timing:
     dependencies:

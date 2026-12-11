@@ -258,7 +258,7 @@ The web app uses these. Plugin routes are under `/plugins/signalk-route-comfort`
 
 ## Development
 
-The plugin is strict TypeScript. `src/core` is a pure core with no I/O and no clock. Forecast access sits behind the `SeaStateSource` interface in `src/sources`. The Signal K layer is in `src/plugin`, and the Preact web app is in `web/`.
+The plugin is strict TypeScript. `src/core` is a pure core with no I/O and no clock. Forecast access sits behind the `SeaStateSource` interface in `packages/open-meteo`. The Signal K layer is in `src/plugin`, and the Preact web app is in `web/`.
 
 ### Design
 
@@ -270,7 +270,7 @@ flowchart TB
   sk["Signal K server<br/>routes, position, polar, design.* · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
   core["Pure core (src/core)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
-  source["SeaStateSource (src/sources)<br/>Open-Meteo, cached"]
+  source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
   web -- "HTTP" --> plugin
   sk <-- "reads data, writes notes" --> plugin
   plugin -- "assessRoute(points, times, config, lookup)" --> core

@@ -6,7 +6,7 @@ import type { AssessConfig } from "../core/assess";
 import { type JoinRule, distanceM, isRouteError, routeFromHere, segmentRoute } from "@route-comfort/route-timing";
 import { resolveThresholds, type Preset } from "../core/thresholds";
 import type { LatLon } from "@route-comfort/kernel";
-import type { ForecastMeta } from "../sources/SeaStateSource";
+import type { ForecastMeta } from "@route-comfort/open-meteo";
 import type { Here } from "./here";
 import type { ServiceDeps } from "./service";
 import { overridesToSi, retiredOverrideWarnings, toAssessConfig, type UserThresholds } from "./settings";

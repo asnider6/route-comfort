@@ -16,7 +16,7 @@ import { readSignalKBoat } from "./plugin/signalKBoat";
 import { createService, serviceError, type AssessmentService } from "./plugin/service";
 import { settingsSchema, toAssessConfig, withDefaults, type PluginSettings } from "./plugin/settings";
 import { createStore, type AssessmentStore } from "./plugin/store";
-import { createOpenMeteoSource } from "./sources/openMeteo";
+import { createOpenMeteoSource } from "@route-comfort/open-meteo";
 
 const LENGTH_NOTE = "Boat length is not in the settings or the model; Signal K design.length is read when you assess.";
 

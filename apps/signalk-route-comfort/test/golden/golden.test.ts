@@ -14,10 +14,10 @@ import { DEFAULT_LIMITS } from "../../src/core/limits";
 import createPlugin from "../../src/index";
 import type { Assessment } from "../../src/plugin/store";
 import type { Survey } from "../../src/plugin/survey";
-import { marineForecastEndMs } from "../../src/sources/openMeteo";
+import { marineForecastEndMs } from "@route-comfort/open-meteo";
 import { weekGrid } from "../../web/week";
 import { fakeApp } from "../helpers/fakeApp";
-import { fakeFetch, HOUR, T0 } from "../helpers/openMeteoFake";
+import { fakeFetch, HOUR, T0 } from "@route-comfort/open-meteo/test-support";
 import { pluginRouter } from "../helpers/pluginRouter";
 import { BASELINE_DIR, matchBaseline, UPDATE_GOLDEN, useFakeWallClock } from "./support";
 

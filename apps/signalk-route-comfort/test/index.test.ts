@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import createPlugin, { type PluginDeps } from "../src/index";
 import type { Assessment } from "../src/plugin/store";
 import { fakeApp } from "./helpers/fakeApp";
-import { fakeFetch, T0 } from "./helpers/openMeteoFake";
+import { fakeFetch, T0 } from "@route-comfort/open-meteo/test-support";
 import { pluginRouter } from "./helpers/pluginRouter";
 import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 

@@ -3,7 +3,7 @@ import { summarizeDeparture, withTimeDifferences, type DepartureSummary } from "
 import { DEFAULT_LIMITS, type Limits } from "../../src/core/limits";
 import { MAX_DEPARTURES } from "../../src/plugin/settings";
 import { MAX_SURVEY_CELLS, type Survey, type SurveyCell } from "../../src/plugin/survey";
-import { marineForecastEndMs } from "../../src/sources/openMeteo";
+import { marineForecastEndMs } from "@route-comfort/open-meteo";
 import { formatTime, localInputToIso } from "../../web/view";
 import { MAX_OPENED, MAX_WEEK_DEPARTURES, toggleOpened, weekGrid, weekOpenBody, weekPlan, WEEK_STEP_HOURS } from "../../web/week";
 import { hazard } from "../helpers/reports";

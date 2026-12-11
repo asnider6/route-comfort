@@ -13,7 +13,7 @@ import {
   degToRad,
   isValidWaveSystem,
 } from "@route-comfort/kernel";
-import { inSequence } from "../sequence";
+import { inSequence } from "./sequence";
 import { createTtlCache } from "./cache";
 import type { ForecastGrid, ModelRun, SeaStateSource } from "./SeaStateSource";
 

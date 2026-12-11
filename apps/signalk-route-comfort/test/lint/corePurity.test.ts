@@ -56,3 +56,9 @@ describe.each(PURE_FILES)("purity lint rule in %s", (_name, filePath) => {
     expect(await errorsFor(code, filePath)).toEqual([]);
   });
 });
+
+describe("purity lint rule at an edge", () => {
+  it("does not restrict the open-meteo package, which does network and filesystem I/O", async () => {
+    expect(await errorsFor("import fs from 'fs';\nexport const x = [fs, fetch('x')];", "packages/open-meteo/src/openMeteo.ts")).toEqual([]);
+  });
+});

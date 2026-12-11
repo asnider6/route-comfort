@@ -10,9 +10,9 @@ import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { type LatLon, knToMps } from "@route-comfort/kernel";
-import { cellKey, createOpenMeteoSource } from "../../src/sources/openMeteo";
+import { cellKey, createOpenMeteoSource } from "@route-comfort/open-meteo";
 import { PS37_PROFILE } from "../helpers/boatProfiles";
-import { fakeFetch, fixture, HOUR, nearestFixture, T0, type Fake } from "../helpers/openMeteoFake";
+import { fakeFetch, fixture, HOUR, nearestFixture, T0, type Fake } from "@route-comfort/open-meteo/test-support";
 import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 
 const config: AssessConfig = {

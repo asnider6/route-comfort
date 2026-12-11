@@ -10,21 +10,21 @@ flowchart TB
   sk["Signal K server<br/>routes, position, polar, design.* · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
   core["Pure core (src/core)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
-  source["SeaStateSource (src/sources)<br/>Open-Meteo, cached"]
+  source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
   web -- "HTTP" --> plugin
   sk <-- "reads data, writes notes" --> plugin
   plugin -- "assessRoute(points, times, config, lookup)" --> core
   plugin -- "prepare(points, window)" --> source
 ```
 
-| Folder        | Holds                                                                                                                                                        | May touch                                            |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| `src/core`    | Segmenting, passage timing, wave physics and geometry, hazards, discomfort, the sail plan, departure summaries                                               | Nothing: no Signal K, no network, no files, no clock |
-| `src/sources` | `SeaStateSource` and its Open-Meteo implementation, with a cache                                                                                             | The network                                          |
-| `src/plugin`  | Settings schema, REST routes, the assessment service, the `routeAssessments` resource, Freeboard notes and regions, reading the boat's figures from Signal K | Signal K, the filesystem, the clock                  |
-| `web`         | The Preact web app: a view model in plain TypeScript (`view.ts`, `compare.ts`, `week.ts`) and components that only render it                                 | The browser and the plugin's REST API                |
-| `data`        | The built-in list of boat models (`sailboats.json`)                                                                                                          | Read at start-up                                     |
-| `test`        | Unit tests per folder, end-to-end runs over the fixture routes, lint-rule tests, recorded forecasts                                                          | Never the network                                    |
+| Folder                | Holds                                                                                                                                                        | May touch                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| `src/core`            | Segmenting, passage timing, wave physics and geometry, hazards, discomfort, the sail plan, departure summaries                                               | Nothing: no Signal K, no network, no files, no clock |
+| `packages/open-meteo` | `SeaStateSource` and its Open-Meteo implementation, with a cache                                                                                             | The network                                          |
+| `src/plugin`          | Settings schema, REST routes, the assessment service, the `routeAssessments` resource, Freeboard notes and regions, reading the boat's figures from Signal K | Signal K, the filesystem, the clock                  |
+| `web`                 | The Preact web app: a view model in plain TypeScript (`view.ts`, `compare.ts`, `week.ts`) and components that only render it                                 | The browser and the plugin's REST API                |
+| `data`                | The built-in list of boat models (`sailboats.json`)                                                                                                          | Read at start-up                                     |
+| `test`                | Unit tests per folder, end-to-end runs over the fixture routes, lint-rule tests, recorded forecasts                                                          | Never the network                                    |
 
 ## A request end to end
 
@@ -70,8 +70,8 @@ One `POST /assess` goes through six steps. Steps 1, 3 and 6 have side effects; e
 
 ## Tests
 
-- **Unit tests** sit in `test/core`, `test/sources`, `test/plugin` and `test/web`, mirroring the source folders.
-- **Recorded forecasts.** `test/fixtures/open-meteo` holds real Open-Meteo responses; `test/helpers/openMeteoFake.ts` serves them. To re-record, run `npx tsx scripts/record-open-meteo.ts [name ...]` and review the diff before committing.
+- **Unit tests** sit in `test/core`, `test/plugin` and `test/web`, mirroring the source folders.
+- **Recorded forecasts.** `packages/open-meteo/test/fixtures/open-meteo` holds real Open-Meteo responses; `packages/open-meteo/test/support` serves them. To re-record, run `pnpm --filter @route-comfort/open-meteo record [name ...]` and review the diff before committing.
 - **End to end.** `test/e2e` runs the two fixture routes (`packages/route-timing/test/fixtures/routes`) against recorded forecasts, and `newportRegression.test.ts` replays a recorded offshore run and pins its results.
 - **Lint rules.** `test/lint` checks that the purity and functional rules catch what they should.
 
@@ -79,7 +79,7 @@ One `POST /assess` goes through six steps. Steps 1, 3 and 6 have side effects; e
 
 ## Making a change
 
-**A new forecast source.** Implement `SeaStateSource` (`src/sources/SeaStateSource.ts`): `prepare` fetches what it needs, then returns a `ConditionsLookup` and a `ForecastMeta` naming the models and their run times (never guessed: `null` when unknown). Record its responses as fixtures; tests never call the network.
+**A new forecast source.** Implement `SeaStateSource` (`packages/open-meteo/src/SeaStateSource.ts`): `prepare` fetches what it needs, then returns a `ConditionsLookup` and a `ForecastMeta` naming the models and their run times (never guessed: `null` when unknown). Record its responses as fixtures; tests never call the network.
 
 **A new hazard.** Add the kind to `HAZARD_ORDER`, `HAZARD_LABEL` and `HAZARD_SOURCE` in `src/core/hazards.ts`, and its rule to `evaluateHazards`. Its limits go in `Thresholds` and `MODERATE`; add them to `SCALED_KEYS` only if a bolder crew would accept more of it. Give it a reason with the numbers, and a row in [sources.md](sources.md).
 

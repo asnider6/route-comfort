@@ -4,7 +4,7 @@ import type { DepartureSummary } from "../src/core/departure";
 import type { Limits } from "../src/core/limits";
 import { mpsToKn } from "@route-comfort/kernel";
 import type { Survey, SurveyCell } from "../src/plugin/survey";
-import { marineForecastEndMs } from "../src/sources/openMeteo";
+import { marineForecastEndMs } from "@route-comfort/open-meteo";
 import type { AssessBody } from "./api";
 import {
   compareColumns,

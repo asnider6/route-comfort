@@ -2,7 +2,6 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { SeaStateSource } from "../../src/sources/SeaStateSource";
 import type { LatLon } from "@route-comfort/kernel";
 import type { Here } from "../../src/plugin/here";
 import { createService, isServiceError, type ServiceDeps, type ServiceError } from "../../src/plugin/service";
@@ -10,8 +9,8 @@ import { withDefaults } from "../../src/plugin/settings";
 import { createStore } from "../../src/plugin/store";
 import { MAX_SURVEY_SEGMENT_DEPARTURES, type SurveyCell } from "../../src/plugin/survey";
 import { segmentMaxLengthM } from "@route-comfort/route-timing";
-import { createOpenMeteoSource } from "../../src/sources/openMeteo";
-import { fakeFetch, HOUR, T0 } from "../helpers/openMeteoFake";
+import { createOpenMeteoSource, type SeaStateSource } from "@route-comfort/open-meteo";
+import { fakeFetch, HOUR, T0 } from "@route-comfort/open-meteo/test-support";
 import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 
 const PUGET = loadFixtureRoute("puget-sound");

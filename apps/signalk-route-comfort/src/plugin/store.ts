@@ -14,7 +14,7 @@ import type { DiscomfortKind } from "../core/discomfortSet";
 import type { HazardKind } from "../core/hazards";
 import type { LatLon } from "@route-comfort/kernel";
 import type { Preset, Thresholds } from "../core/thresholds";
-import type { ForecastMeta } from "../sources/SeaStateSource";
+import type { ForecastMeta } from "@route-comfort/open-meteo";
 import { createSerializer } from "./serialize";
 import { SCHEMA_VERSION } from "./schemaVersion";
 import type { PluginSettings } from "./settings";

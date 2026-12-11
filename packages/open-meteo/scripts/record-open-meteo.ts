@@ -1,6 +1,6 @@
 /**
  * Records raw Open-Meteo responses as test fixtures. Not part of the test suite:
- * run by hand with `npx tsx scripts/record-open-meteo.ts [name ...]`, then review the diff before committing.
+ * run by hand with `pnpm --filter @route-comfort/open-meteo record [name ...]`, then review the diff before committing.
  * With names, only those fixtures are re-recorded (re-record marine and wind on the same UTC day so their
  * hours line up). Requests mirror what the source sends: pinned models, sea cells,
  * m/s, UTC unix time.
