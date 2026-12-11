@@ -1,4 +1,5 @@
 import { mkdtempSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -335,7 +336,7 @@ describe("chart drawing", () => {
 });
 
 describe("createService.assess boat sources", () => {
-  const MODELS: unknown = JSON.parse(readFileSync(join(__dirname, "../../data/sailboats.json"), "utf8"));
+  const MODELS: unknown = JSON.parse(readFileSync(createRequire(__filename).resolve("@route-comfort/boat/data/sailboats.json"), "utf8"));
   const crealock = loadBoatModels(MODELS).fields("Crealock 37");
   const withModel =
     (over: Partial<ReturnType<ServiceDeps["boatSources"]>> = {}): ServiceDeps["boatSources"] =>

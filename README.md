@@ -66,9 +66,9 @@ The plugin isn't published to the Signal K App Store. Install it from source on 
 ```sh
 git clone https://github.com/asnider6/signalk-route-comfort.git
 cd signalk-route-comfort
-npm install
-npm run build
-cd ~/.signalk && npm install /path/to/signalk-route-comfort
+pnpm install
+pnpm build
+cd ~/.signalk && npm install /path/to/signalk-route-comfort/apps/signalk-route-comfort
 ```
 
 Then restart the Signal K server.
@@ -285,10 +285,11 @@ flowchart TB
 - **Light enough for a Raspberry Pi.** No background polling; work happens only on request, forecasts are cached, and large comparisons are capped before any forecast is fetched.
 
 ```sh
-npm install
-npm run verify  # typecheck, lint, format check and all tests (no network: the tests use recorded fixtures)
-npm run format  # rewrite the code in the project's Prettier style
-npm run build   # dist/ (the plugin) and public/app.js (the web app)
+pnpm install
+pnpm verify      # typecheck, lint, format check and all tests (no network: the tests use recorded fixtures)
+pnpm format      # rewrite the code in the project's Prettier style
+pnpm build       # apps/signalk-route-comfort: dist/ (the plugin, bundled with its packages), public/app.js (the web app) and data/ (the boat models)
+pnpm check:pack  # packs the plugin and checks the tarball holds everything it needs to run from a plain install
 ```
 
 ### Local Signal K server in Docker
@@ -298,7 +299,7 @@ npm run build   # dist/ (the plugin) and public/app.js (the web app)
 1. Build, then start the server:
 
    ```sh
-   npm run build
+   pnpm build
    docker compose up -d
    ```
 
@@ -315,7 +316,7 @@ npm run build   # dist/ (the plugin) and public/app.js (the web app)
 
 4. Under **Server → Plugin Config**, enable **Route Comfort**. **Webapps → Route Comfort** then appears.
 
-After changing code, run `npm run build` and `docker compose restart signalk`. For web-app-only changes, `npm run build:web` and a browser reload are enough.
+After changing code, run `pnpm build` and `docker compose restart signalk`. For web-app-only changes, `pnpm --filter signalk-route-comfort build:web` and a browser reload are enough.
 
 ### Loading the fixture routes
 
@@ -344,8 +345,8 @@ Then pick a route in the web app and run it.
 With a Signal K server installed natively:
 
 ```sh
-npm run build
-npm link                                   # in this repository
+pnpm build
+cd apps/signalk-route-comfort && npm link  # in this repository
 cd ~/.signalk && npm link signalk-route-comfort
 ```
 

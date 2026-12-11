@@ -5,9 +5,9 @@
     "lib": ["ES2022"],
     "jsx": null,
     "jsxImportSource": null,
-    "outDir": "dist",
-    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
-    "inlineSources": true
+    "outDir": ".tsc",
+    "tsBuildInfoFile": ".tsc/tsconfig.tsbuildinfo",
+    "emitDeclarationOnly": true
   },
   "include": ["src"],
   "references": [

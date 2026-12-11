@@ -77,7 +77,7 @@ One `POST /assess` goes through six steps. Steps 1, 3 and 6 have side effects; e
 - **End to end.** `test/e2e` runs the two fixture routes (`packages/route-timing/test/fixtures/routes`) against recorded forecasts, and `newportRegression.test.ts` replays a recorded offshore run and pins its results.
 - **Lint rules.** `test/lint` checks that the purity and functional rules catch what they should.
 
-`npm run verify` runs the typecheck, lint, format check and tests, as CI does.
+`pnpm verify` runs the typecheck, lint, format check and tests, as CI does; CI then runs `pnpm build` and `pnpm check:pack`.
 
 ## Making a change
 

@@ -13,9 +13,10 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm --filter signalk-route-comfort copy-data && vitest run",
+    "test": "vitest run",
     "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "check:pack": "pnpm --filter signalk-route-comfort check-pack"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",

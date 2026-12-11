@@ -1,5 +1,5 @@
-// Temporary: copies the boat package's model list and its licence into data/, where src/index.ts still reads them.
-// The copy is git-ignored. Remove this script, the copy-data calls and the ignore line when the app bundles the list itself.
+// Copies the boat package's model list and its licence into data/, which the bundled plugin reads at runtime
+// (dist/index.js looks in ../data) and the package publishes. The copy is a build product and git ignores it.
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

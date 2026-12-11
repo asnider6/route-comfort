@@ -25,8 +25,11 @@
   },
   "scripts": {
     "copy-data": "node scripts/copy-data.mjs",
-    "build": "pnpm copy-data && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -b && pnpm build:web",
+    "build": "pnpm clean && pnpm copy-data && tsc -b && pnpm build:server && pnpm build:web",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build:server": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=cjs --conditions=source --external:@signalk/* --sourcemap --outfile=dist/index.js",
     "build:web": "esbuild web/main.tsx --bundle --conditions=source --minify --sourcemap --jsx=automatic --jsx-import-source=preact --target=es2020 --outfile=public/app.js",
+    "check-pack": "node scripts/check-pack.mjs",
     "prepack": "pnpm build"
   },
   "devDependencies": {

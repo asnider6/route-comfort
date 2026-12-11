@@ -1,0 +1,113 @@
+// Packs the app the way npm would, unpacks it where nothing else is installed, and fails unless it holds everything it runs with.
+// Run it after `pnpm build`; the pack step itself rebuilds first (prepack).
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildSync } from "esbuild";
+
+const appDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const boatSource = join(appDir, "..", "..", "packages", "boat", "src", "index.ts");
+
+const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+
+/** The checks as data: a label and the problem it found, or null when it passes. */
+const checkManifest = (manifest) => [
+  [
+    "package.json has no workspace: specifier",
+    JSON.stringify(manifest).includes("workspace:") ? "a workspace: specifier is in the packed package.json" : null,
+  ],
+  [
+    "package.json dependencies name no @route-comfort/ package",
+    Object.keys(manifest.dependencies ?? {}).some((name) => name.startsWith("@route-comfort/"))
+      ? "@route-comfort/* is in dependencies"
+      : null,
+  ],
+];
+
+const checkFiles = (root) =>
+  ["dist/index.js", "public/index.html", "public/app.js", "data/sailboats.json"].map((file) => [
+    `${file} is packed`,
+    existsSync(join(root, file)) ? null : `${file} is missing`,
+  ]);
+
+/** Loads the packed plugin in a directory with no node_modules, and reads the boat models from the packed data. */
+const checkRuntime = (root, scratch) => {
+  try {
+    return runtimeChecks(root, scratch);
+  } catch (e) {
+    const detail = e instanceof Error ? `${e.message}\n${String(e.stderr ?? "")}` : String(e);
+    return [
+      [
+        "the packed plugin loads with no node_modules and finds its models",
+        detail.split("\n").find((l) => /^Error/.test(l)) ?? detail.slice(0, 300),
+      ],
+    ];
+  }
+};
+
+const runtimeChecks = (root, scratch) => {
+  const bundle = join(scratch, "boat.cjs");
+  const built = buildSync({
+    entryPoints: [boatSource],
+    bundle: true,
+    platform: "node",
+    format: "cjs",
+    conditions: ["source"],
+    write: false,
+  });
+  writeFileSync(bundle, built.outputFiles[0].text);
+  const { loadBoatModels } = createRequire(import.meta.url)(bundle);
+  const models = loadBoatModels(JSON.parse(readFileSync(join(root, "data", "sailboats.json"), "utf8")));
+
+  const probe = `
+    const mod = require("./package/dist/index.js");
+    const factory = typeof mod === "function" ? mod : mod.default;
+    const plugin = typeof factory === "function" ? factory({}) : undefined;
+    const names = plugin?.schema?.properties?.boat?.properties?.model?.enum ?? [];
+    process.stdout.write(JSON.stringify({ exports: typeof mod, factory: typeof factory, id: plugin?.id, models: names.length }));
+  `;
+  const loaded = ((out) => JSON.parse(out))(run(process.execPath, ["-e", probe], scratch));
+  return [
+    [
+      "the packed plugin loads with no node_modules and exposes a plugin factory",
+      loaded.factory === "function" ? null : `export is ${loaded.exports}, no factory`,
+    ],
+    [
+      "the plugin built from the packed bundle has the plugin id",
+      loaded.id === "signalk-route-comfort" ? null : `id is ${String(loaded.id)}`,
+    ],
+    ["loadBoatModels returns a non-empty list from the packed data", models.names.length > 0 ? null : "the packed model list is empty"],
+    [
+      "the bundle finds the same models from its own data path",
+      loaded.models === models.names.length ? null : `the plugin offers ${loaded.models} models, the data holds ${models.names.length}`,
+    ],
+  ];
+};
+
+const scratch = mkdtempSync(join(tmpdir(), "route-comfort-pack-"));
+const results = (() => {
+  try {
+    const packed = run("pnpm", ["pack", "--pack-destination", scratch], appDir);
+    const tarball = readdirSync(scratch).find((f) => f.endsWith(".tgz"));
+    if (tarball === undefined) throw new Error(`pnpm pack made no tarball:\n${packed}`);
+    run("tar", ["-xzf", join(scratch, tarball), "-C", scratch], scratch);
+    const root = join(scratch, "package");
+    return [
+      ...checkManifest(JSON.parse(readFileSync(join(root, "package.json"), "utf8"))),
+      ...checkFiles(root),
+      ...checkRuntime(root, scratch),
+    ];
+  } catch (e) {
+    return [["the pack could be checked", e instanceof Error ? `${e.message}\n${String(e.stderr ?? "")}` : String(e)]];
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+})();
+
+results.forEach(([label, problem]) => {
+  console.log(`${problem === null ? "ok  " : "FAIL"} ${label}${problem === null ? "" : `: ${problem}`}`);
+});
+process.exitCode = results.some(([, problem]) => problem !== null) ? 1 : 0;

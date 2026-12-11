@@ -23,7 +23,7 @@ const FOR_IN = { selector: "ForInStatement", message: "Prefer Object.entries/key
 const tsconfigRootDir = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig(
-  { ignores: ["**/dist/", "coverage/", "**/public/app.js", "**/node_modules/", ".*/"] },
+  { ignores: ["**/dist/", "**/.tsc/", "coverage/", "**/public/app.js", "**/node_modules/", ".*/"] },
   tseslint.configs.strictTypeChecked,
   {
     languageOptions: {
@@ -119,6 +119,17 @@ export default defineConfig(
       "no-nested-ternary": "off",
       "max-params": "off",
       "max-depth": "off",
+    },
+  },
+  {
+    // Build scripts are plain untyped JavaScript run by Node: there are no types for these rules to check against.
+    files: ["apps/*/scripts/*.mjs"],
+    rules: {
+      "@typescript-eslint/no-unsafe-argument": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-call": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unsafe-return": "off",
     },
   },
   prettier,

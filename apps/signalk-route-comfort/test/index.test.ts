@@ -1,4 +1,5 @@
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -15,6 +16,8 @@ import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 
 const ROUTE_ID = "a1b2c3d4-0000-4000-8000-000000000001";
 const points = loadFixtureRoute("puget-sound");
+/** The boat package's model list: the app's own data/ copy is a build product, and the packed bundle's path to it is checked by check-pack. */
+const BOAT_MODELS_PATH = createRequire(__filename).resolve("@route-comfort/boat/data/sailboats.json");
 /** The one thing a boat must give. */
 const BOAT = { boat: { loaM: 11.25 } };
 
@@ -50,7 +53,12 @@ function setup(
     } as never,
     ...appOver,
   });
-  const plugin = createPlugin(app, { fetch: fakeFetch({ now: () => T0 }).fetch, now: () => T0, ...depsOver });
+  const plugin = createPlugin(app, {
+    fetch: fakeFetch({ now: () => T0 }).fetch,
+    now: () => T0,
+    boatModelsPath: BOAT_MODELS_PATH,
+    ...depsOver,
+  });
   const router = pluginRouter();
   plugin.registerWithRouter?.(router);
   const http = express();
@@ -70,7 +78,9 @@ it("exposes a Signal K plugin with the settings schema", () => {
 });
 
 it("offers the 1,243 boat models in the settings schema", () => {
-  const schema = createPlugin(fakeApp()).schema as { properties: { boat: { properties: { model: { enum: string[] } } } } };
+  const schema = createPlugin(fakeApp(), { boatModelsPath: BOAT_MODELS_PATH }).schema as {
+    properties: { boat: { properties: { model: { enum: string[] } } } };
+  };
   expect(schema.properties.boat.properties.model.enum).toHaveLength(1243);
 });
 

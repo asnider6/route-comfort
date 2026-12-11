@@ -10,3 +10,4 @@ coverage/
 dev/signalk-data/
 *.tsbuildinfo
 apps/signalk-route-comfort/data/
+.tsc/
