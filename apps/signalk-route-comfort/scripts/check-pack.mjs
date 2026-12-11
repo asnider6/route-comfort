@@ -28,11 +28,22 @@ const checkManifest = (manifest) => [
   ],
 ];
 
-const checkFiles = (root) =>
-  ["dist/index.js", "public/index.html", "public/app.js", "data/sailboats.json"].map((file) => [
+const LICENCE_FILE = "dist/THIRD_PARTY_LICENSES";
+
+const checkFiles = (root) => [
+  ...["dist/index.js", LICENCE_FILE, "public/index.html", "public/app.js", "data/sailboats.json"].map((file) => [
     `${file} is packed`,
     existsSync(join(root, file)) ? null : `${file} is missing`,
-  ]);
+  ]),
+  [
+    `${LICENCE_FILE} names suncalc and carries its notice`,
+    (existsSync(join(root, LICENCE_FILE)) ? readFileSync(join(root, LICENCE_FILE), "utf8") : "").match(
+      /suncalc[\s\S]*Copyright \(c\) 2014, Vladimir Agafonkin/,
+    ) === null
+      ? `${LICENCE_FILE} is missing or does not name suncalc with its copyright notice`
+      : null,
+  ],
+];
 
 /** Loads the packed plugin in a directory with no node_modules, and reads the boat models from the packed data. */
 const checkRuntime = (root, scratch) => {
