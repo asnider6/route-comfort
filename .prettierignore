@@ -9,5 +9,3 @@ pnpm-lock.yaml
 .*/
 packages/boat/src/boatFits.ts
 apps/signalk-route-comfort/test/golden/baseline/
-CLAUDE.md
-docs/superpowers/
