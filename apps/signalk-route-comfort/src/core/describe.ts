@@ -6,8 +6,7 @@
 import { type ConditionsRecord, type WaveConditions, LEVEL_RANK, POINT_OF_SAIL_LABEL } from "@route-comfort/sea-state";
 import type { DiscomfortSet } from "./discomfortSet";
 import { fmtKn, fmtM, fmtS, sideLabel, waveLabel } from "@route-comfort/kernel";
-import { heelPhrase } from "./heel";
-import type { SailAtSegment } from "./sailPlan";
+import { heelPhrase, type SailAtSegment } from "@route-comfort/sail-plan";
 import type { Thresholds } from "./thresholds";
 
 type Sentence = (r: ConditionsRecord, d: DiscomfortSet, t: Thresholds, sail: SailAtSegment) => string | null;

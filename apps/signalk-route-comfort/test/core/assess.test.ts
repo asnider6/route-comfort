@@ -3,8 +3,7 @@ import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/a
 import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { recordFor, scheduleSegments, withCarriedSail } from "../../src/core/report";
-import { sailSchedule } from "../../src/core/sailSchedule";
-import { defaultSailPlanConfig, requiredSail, type SailAtSegment } from "../../src/core/sailPlan";
+import { sailSchedule, defaultSailPlanConfig, requiredSail, type SailAtSegment } from "@route-comfort/sail-plan";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { type ConditionsLookup, type LatLon, type PointConditions, degToRad, knToMps, nmToM } from "@route-comfort/kernel";
 import { PS37_PROFILE } from "../helpers/boatProfiles";

@@ -12,8 +12,13 @@ import {
   type SourceConflict,
 } from "@route-comfort/boat";
 import { type Polar, parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
-import { calibrate } from "../core/heel";
-import { DEFAULT_DOWNWIND_REEF_TWS_KN, DEFAULT_SAIL_STEPS, defaultSailPlanConfig, type SailPlanConfig } from "../core/sailPlan";
+import {
+  calibrate,
+  DEFAULT_DOWNWIND_REEF_TWS_KN,
+  DEFAULT_SAIL_STEPS,
+  defaultSailPlanConfig,
+  type SailPlanConfig,
+} from "@route-comfort/sail-plan";
 import { resolveThresholds, RETIRED_THRESHOLDS, type Preset, type Thresholds } from "../core/thresholds";
 import { degToRad, knToMps } from "@route-comfort/kernel";
 import { DEFAULT_WIND_MODEL } from "@route-comfort/open-meteo";

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { assessOption, chooseOption, isForecastGap, recordFor, scheduleSegments, withCarriedSail } from "../../src/core/report";
 import { buildConditions } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
-import { defaultSailPlanConfig } from "../../src/core/sailPlan";
+import { defaultSailPlanConfig } from "@route-comfort/sail-plan";
 import { MODERATE } from "../../src/core/thresholds";
 import { knToMps } from "@route-comfort/kernel";
 import { PS37_PROFILE } from "../helpers/boatProfiles";

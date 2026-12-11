@@ -7,8 +7,7 @@ import type { BoatProfile } from "@route-comfort/boat";
 import { departureStatus, summarizeDeparture, withTimeDifferences, type DepartureStatus, type DepartureSummary } from "./departure";
 import { type SailingParams, type TimedSegment, buildTimeline, isNight, segmentRoute } from "@route-comfort/route-timing";
 import { assessOption, chooseOption, scheduleSegments, withCarriedSail, type SegmentReport } from "./report";
-import type { SailPlanConfig } from "./sailPlan";
-import { sailSchedule, type SailSchedule } from "./sailSchedule";
+import { type SailPlanConfig, sailSchedule, type SailSchedule } from "@route-comfort/sail-plan";
 import type { Thresholds } from "./thresholds";
 import type { ConditionsLookup, LatLon } from "@route-comfort/kernel";
 

@@ -19,9 +19,15 @@ import {
 import { describeOnBoard } from "./describe";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, discomfortSet, type DiscomfortKind, type DiscomfortSet } from "./discomfortSet";
 import { fmtKn, fmtM, type LatLon } from "@route-comfort/kernel";
-import { heelDiscomfort } from "./heelDiscomfort";
-import { carriedSail, requiredSail, type SailAtSegment, type SailPlanConfig } from "./sailPlan";
-import type { SailFlag, ScheduleSegment } from "./sailSchedule";
+import {
+  heelDiscomfort,
+  carriedSail,
+  requiredSail,
+  type SailAtSegment,
+  type SailPlanConfig,
+  type SailFlag,
+  type ScheduleSegment,
+} from "@route-comfort/sail-plan";
 import type { Thresholds } from "./thresholds";
 import type { SailedOption, SegmentMode } from "@route-comfort/route-timing";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calibrate, fmtHeel, heelingFraction, heelPhrase, heelRad } from "../../src/core/heel";
+import { calibrate, fmtHeel, heelingFraction, heelPhrase, heelRad } from "../src/heel";
 import { degToRad, knToMps } from "@route-comfort/kernel";
 
 const c = calibrate(knToMps(18), degToRad(20), "default");

@@ -11,9 +11,7 @@ import {
   type SeaMotionKind,
   type SeaStateThresholds,
 } from "@route-comfort/sea-state";
-import { HEEL_LABEL, HEEL_SOURCE, heelDiscomfort } from "./heelDiscomfort";
-import type { HeelThresholds } from "./heelThresholds";
-import type { SailAtSegment } from "./sailPlan";
+import { HEEL_LABEL, HEEL_SOURCE, heelDiscomfort, type HeelThresholds, type SailAtSegment } from "@route-comfort/sail-plan";
 
 export type DiscomfortKind = SeaMotionKind | "heel";
 

@@ -25,6 +25,9 @@
     },
     {
       "path": "../../packages/route-timing"
+    },
+    {
+      "path": "../../packages/sail-plan"
     }
   ]
 }

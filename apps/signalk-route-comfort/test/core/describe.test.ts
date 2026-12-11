@@ -3,11 +3,10 @@ import { type ConditionsRecord, analyzeWave } from "@route-comfort/sea-state";
 import { describeOnBoard } from "../../src/core/describe";
 import { discomfortSet, type DiscomfortSet } from "../../src/core/discomfortSet";
 import { fmtKn, fmtS, type WaveKind, type WaveSystem, degToRad, knToMps } from "@route-comfort/kernel";
-import { fmtHeel } from "../../src/core/heel";
-import type { SailAtSegment } from "../../src/core/sailPlan";
+import { fmtHeel, type SailAtSegment } from "@route-comfort/sail-plan";
 import { MODERATE } from "../../src/core/thresholds";
 import { record, type RecordOverrides } from "@route-comfort/sea-state/test-support";
-import { sailFor } from "../helpers/sailRecords";
+import { sailFor } from "@route-comfort/sail-plan/test-support";
 
 const wave = (heightM: number, periodS: number, fromDeg: number, kind: WaveKind = "primarySwell"): WaveSystem => ({
   kind,

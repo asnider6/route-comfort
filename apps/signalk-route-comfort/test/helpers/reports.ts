@@ -1,7 +1,7 @@
 import { type RecordInput, type Level, type Hazard } from "@route-comfort/sea-state";
 import { assessOption, type AssessedOption, type SegmentReport } from "../../src/core/report";
 import type { DiscomfortKind } from "../../src/core/discomfortSet";
-import { defaultSailPlanConfig } from "../../src/core/sailPlan";
+import { defaultSailPlanConfig } from "@route-comfort/sail-plan";
 import { MODERATE } from "../../src/core/thresholds";
 import type { SailedOption } from "@route-comfort/route-timing";
 import { PS37_PROFILE } from "./boatProfiles";

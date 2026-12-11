@@ -10,7 +10,7 @@ import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../core/discomfortSet";
 import { asSentence, hoursPhrase, type LatLon, M_PER_NM } from "@route-comfort/kernel";
 import { runsBy } from "../core/runs";
 import { forecastCoverage, segmentHazards, type ForecastGap, type SegmentReport } from "../core/report";
-import type { SailChange, SailSchedule } from "../core/sailSchedule";
+import type { SailChange, SailSchedule } from "@route-comfort/sail-plan";
 import { inSequence, reduceInSequence } from "@route-comfort/open-meteo";
 import { createSerializer } from "./serialize";
 import type { Assessment } from "./store";

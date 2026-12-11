@@ -2,7 +2,7 @@
  * The thresholds the app composes from the sea-state, heel and app-only limits, and the presets that scale them. All
  * SI. These are untested starting points, meant to be tuned.
  */
-import { HEEL_MODERATE, HEEL_SCALED_KEYS, type HeelThresholds } from "./heelThresholds";
+import { HEEL_MODERATE, HEEL_SCALED_KEYS, type HeelThresholds } from "@route-comfort/sail-plan";
 import { SEA_STATE_MODERATE, SEA_STATE_SCALED_KEYS, type SeaStateThresholds } from "@route-comfort/sea-state";
 import { knToMps } from "@route-comfort/kernel";
 

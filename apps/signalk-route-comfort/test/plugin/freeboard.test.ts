@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { distanceM, initialBearingRad } from "@route-comfort/route-timing";
 import type { SegmentReport } from "../../src/core/report";
-import type { SailChange } from "../../src/core/sailSchedule";
+import type { SailChange } from "@route-comfort/sail-plan";
 import { type LatLon, radToDeg } from "@route-comfort/kernel";
 import { createFreeboardWriter, CORRIDOR_HALF_WIDTH_M } from "../../src/plugin/freeboard";
 import type { Assessment } from "../../src/plugin/store";

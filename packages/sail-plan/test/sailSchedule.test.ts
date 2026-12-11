@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { defaultSailPlanConfig } from "../../src/core/sailPlan";
-import { sailSchedule, type SailFlag, type ScheduleSegment } from "../../src/core/sailSchedule";
+import { defaultSailPlanConfig } from "../src/sailPlan";
+import { sailSchedule, type SailFlag, type ScheduleSegment } from "../src/sailSchedule";
 
 const HOUR = 3_600_000;
 const T0 = Date.UTC(2026, 11, 7, 12, 0);

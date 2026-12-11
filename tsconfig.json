@@ -26,6 +26,12 @@
       "path": "packages/route-timing/tsconfig.test.json"
     },
     {
+      "path": "packages/sail-plan"
+    },
+    {
+      "path": "packages/sail-plan/tsconfig.test.json"
+    },
+    {
       "path": "packages/sea-state"
     },
     {

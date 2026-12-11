@@ -14,6 +14,7 @@ const PURE_FILES = [
   ["the route-timing package", "packages/route-timing/src/geo.ts"],
   ["the boat package main entry", "packages/boat/src/boat.ts"],
   ["the sea-state package", "packages/sea-state/src/waves.ts"],
+  ["the sail-plan package", "packages/sail-plan/src/heel.ts"],
 ] as const;
 
 async function errorsFor(code: string, filePath: string): Promise<string[]> {

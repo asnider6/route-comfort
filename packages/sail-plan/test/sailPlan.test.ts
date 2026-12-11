@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { calibrate } from "../../src/core/heel";
-import { carriedSail, defaultSailPlanConfig, isHeelSailing, requiredSail } from "../../src/core/sailPlan";
-import { MODERATE } from "../../src/core/thresholds";
+import { calibrate } from "../src/heel";
+import { carriedSail, defaultSailPlanConfig, isHeelSailing, requiredSail } from "../src/sailPlan";
+import { HEEL_MODERATE as MODERATE } from "../src/heelThresholds";
 import { degToRad, knToMps } from "@route-comfort/kernel";
 import { record } from "@route-comfort/sea-state/test-support";
 

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { HEEL_LABEL, HEEL_SOURCE, heelDiscomfort } from "../../src/core/heelDiscomfort";
+import { HEEL_LABEL, HEEL_SOURCE, heelDiscomfort } from "../src/heelDiscomfort";
 import { type Discomfort } from "@route-comfort/sea-state";
-import type { SailAtSegment } from "../../src/core/sailPlan";
-import { MODERATE, type Thresholds } from "../../src/core/thresholds";
+import type { SailAtSegment } from "../src/sailPlan";
+import { HEEL_MODERATE as MODERATE, type HeelThresholds as Thresholds } from "../src/heelThresholds";
 import { degToRad, knToMps, radToDeg } from "@route-comfort/kernel";
 import { record, type RecordOverrides } from "@route-comfort/sea-state/test-support";
-import { sailFor } from "../helpers/sailRecords";
+import { sailFor } from "./support";
 
 describe("heelDiscomfort", () => {
   /** Rated with the sail the default plan requires, as the pipeline does before smoothing. */

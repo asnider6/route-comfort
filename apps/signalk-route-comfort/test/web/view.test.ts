@@ -16,7 +16,7 @@ import {
   segmentRows,
   type Departure,
 } from "../../web/view";
-import type { SailSchedule } from "../../src/core/sailSchedule";
+import type { SailSchedule } from "@route-comfort/sail-plan";
 import { assessment } from "../helpers/assessment";
 import { hazard, windOnly } from "../helpers/reports";
 import { PS37_PROFILE } from "../helpers/boatProfiles";

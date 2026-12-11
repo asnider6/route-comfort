@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "rewriteRelativeImportExtensions": false,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["test", "vitest.config.mts"],
+  "references": [
+    {
+      "path": "."
+    },
+    {
+      "path": "../kernel"
+    },
+    {
+      "path": "../sea-state"
+    }
+  ]
+}

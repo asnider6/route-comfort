@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MODERATE, resolveThresholds } from "../../src/core/thresholds";
 import { degToRad, knToMps, nmToM } from "@route-comfort/kernel";
-import { DEFAULT_SAIL_STEPS } from "../../src/core/sailPlan";
+import { DEFAULT_SAIL_STEPS } from "@route-comfort/sail-plan";
 import { DEFAULT_SETTINGS, overridesToSi, settingsSchema, toAssessConfig, withDefaults } from "../../src/plugin/settings";
 
 const POLAR = "twa/tws;6;10\n45;4.5;5.8\n90;5.6;6.9\n150;4.9;6.5\n";

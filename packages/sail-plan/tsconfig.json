@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "lib": ["ES2022"],
+    "jsx": null,
+    "types": [],
+    "jsxImportSource": null,
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
+    "inlineSources": true
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../kernel"
+    },
+    {
+      "path": "../sea-state"
+    }
+  ]
+}

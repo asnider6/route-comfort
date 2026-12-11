@@ -1,8 +1,7 @@
 /** Builders for web view-model and component tests: stored v2 assessments made from the report helpers. */
 import { departureStatus, summarizeDeparture, withTimeDifferences } from "../../src/core/departure";
 import { scheduleSegments, type AssessedOption, type SegmentReport } from "../../src/core/report";
-import { defaultSailPlanConfig } from "../../src/core/sailPlan";
-import { sailSchedule } from "../../src/core/sailSchedule";
+import { defaultSailPlanConfig, sailSchedule } from "@route-comfort/sail-plan";
 import { MODERATE } from "../../src/core/thresholds";
 import type { Assessment } from "../../src/plugin/store";
 import { assessment } from "./assessment";

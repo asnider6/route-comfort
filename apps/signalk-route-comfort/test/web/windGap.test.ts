@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assessRoute, type AssessConfig } from "../../src/core/assess";
 import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
-import { defaultSailPlanConfig } from "../../src/core/sailPlan";
+import { defaultSailPlanConfig } from "@route-comfort/sail-plan";
 import { isForecastGap } from "../../src/core/report";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { type ConditionsLookup, type PointConditions, degToRad, knToMps } from "@route-comfort/kernel";

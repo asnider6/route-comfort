@@ -1,0 +1,23 @@
+{
+  "name": "@route-comfort/sail-plan",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./test-support": {
+      "source": "./test/support/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@route-comfort/kernel": "workspace:*",
+    "@route-comfort/sea-state": "workspace:*"
+  }
+}

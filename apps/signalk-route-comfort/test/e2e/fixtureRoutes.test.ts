@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { assessRoute, type AssessConfig, type RouteAssessment } from "../../src/core/assess";
 import { parsePolar, segmentMaxLengthM, segmentRoute } from "@route-comfort/route-timing";
-import { defaultSailPlanConfig } from "../../src/core/sailPlan";
+import { defaultSailPlanConfig } from "@route-comfort/sail-plan";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { type LatLon, knToMps } from "@route-comfort/kernel";

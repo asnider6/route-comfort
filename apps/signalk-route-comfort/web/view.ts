@@ -32,7 +32,7 @@ import {
   type StoredConditions,
 } from "../src/core/report";
 import type { SegmentMode } from "@route-comfort/route-timing";
-import { heelPhrase } from "../src/core/heel";
+import { heelPhrase } from "@route-comfort/sail-plan";
 import type { Assessment } from "../src/plugin/store";
 import { sentenceCase } from "./text";
 

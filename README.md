@@ -269,7 +269,7 @@ flowchart TB
   web["Web app (web/)<br/>Preact components render a plain-TypeScript view model"]
   sk["Signal K server<br/>routes, position, polar, design.* · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
-  core["Pure core (src/core, packages/sea-state)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
+  core["Pure core (src/core, packages/sea-state, packages/sail-plan)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
   source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
   web -- "HTTP" --> plugin
   sk <-- "reads data, writes notes" --> plugin
@@ -277,7 +277,7 @@ flowchart TB
   plugin -- "prepare(points, window)" --> source
 ```
 
-- **A pure core.** Segmenting the route, timing the passage, the wave and geometry analysis, the hazard and discomfort rules and the sail plan are pure functions in `src/core` and `packages/sea-state`. They never import Signal K, touch the network or filesystem, or read the clock: the time is passed in. That makes every rule testable with plain data.
+- **A pure core.** Segmenting the route, timing the passage, the wave and geometry analysis, the hazard and discomfort rules and the sail plan are pure functions in `src/core`, `packages/sea-state` and `packages/sail-plan`. They never import Signal K, touch the network or filesystem, or read the clock: the time is passed in. That makes every rule testable with plain data.
 - **Effects at the edges.** Forecasts come through one `SeaStateSource` interface. The Open-Meteo implementation is the only code that makes network calls, and the tests replace it with recorded responses, so the suite runs offline and gives the same result every time.
 - **Functional and immutable throughout.** Readonly types, no classes, no mutation, enforced by `eslint-plugin-functional` as errors with zero warnings allowed. The few side-effecting lines at the edges are disabled one by one, each with a reason.
 - **A view model apart from the view.** The web app's view model is plain TypeScript with no Preact imports, and is tested on its own; the components only render it.

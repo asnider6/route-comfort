@@ -230,6 +230,9 @@ importers:
       '@route-comfort/route-timing':
         specifier: workspace:*
         version: link:../../packages/route-timing
+      '@route-comfort/sail-plan':
+        specifier: workspace:*
+        version: link:../../packages/sail-plan
       '@route-comfort/sea-state':
         specifier: workspace:*
         version: link:../../packages/sea-state
@@ -291,6 +294,15 @@ importers:
       '@types/suncalc':
         specifier: ^1.9.2
         version: 1.9.2
+
+  packages/sail-plan:
+    dependencies:
+      '@route-comfort/kernel':
+        specifier: workspace:*
+        version: link:../kernel
+      '@route-comfort/sea-state':
+        specifier: workspace:*
+        version: link:../sea-state
 
   packages/sea-state:
     dependencies:
