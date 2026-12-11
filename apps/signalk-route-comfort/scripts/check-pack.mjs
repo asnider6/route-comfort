@@ -11,7 +11,8 @@ import { buildSync } from "esbuild";
 const appDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const boatSource = join(appDir, "..", "..", "packages", "boat", "src", "index.ts");
 
-const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+const run = (cmd, args, cwd, env = process.env) =>
+  execFileSync(cmd, args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
 /** The checks as data: a label and the problem it found, or null when it passes. */
 const checkManifest = (manifest) => [
@@ -64,17 +65,27 @@ const runtimeChecks = (root, scratch) => {
 
   const probe = `
     const mod = require("./package/dist/index.js");
-    const factory = typeof mod === "function" ? mod : mod.default;
-    const plugin = typeof factory === "function" ? factory({}) : undefined;
+    const plugin = typeof mod.default === "function" ? mod.default({}) : undefined;
     const names = plugin?.schema?.properties?.boat?.properties?.model?.enum ?? [];
-    process.stdout.write(JSON.stringify({ exports: typeof mod, factory: typeof factory, id: plugin?.id, models: names.length }));
+    process.stdout.write(
+      JSON.stringify({
+        factory: typeof mod.default,
+        routePoints: typeof mod.routePoints,
+        pluginId: mod.PLUGIN_ID,
+        id: plugin?.id,
+        models: names.length,
+      }),
+    );
   `;
-  const loaded = ((out) => JSON.parse(out))(run(process.execPath, ["-e", probe], scratch));
+  // NODE_PATH is cleared so a developer's own module path cannot hide a dependency the bundle failed to include.
+  const loaded = ((out) => JSON.parse(out))(run(process.execPath, ["-e", probe], scratch, { ...process.env, NODE_PATH: "" }));
   return [
     [
-      "the packed plugin loads with no node_modules and exposes a plugin factory",
-      loaded.factory === "function" ? null : `export is ${loaded.exports}, no factory`,
+      "the packed plugin loads with no node_modules and exports a plugin factory as default",
+      loaded.factory === "function" ? null : `default export is ${loaded.factory}, no factory`,
     ],
+    ["the packed plugin exports routePoints", loaded.routePoints === "function" ? null : `routePoints export is ${loaded.routePoints}`],
+    ["the packed plugin exports PLUGIN_ID", loaded.pluginId === "signalk-route-comfort" ? null : `PLUGIN_ID is ${String(loaded.pluginId)}`],
     [
       "the plugin built from the packed bundle has the plugin id",
       loaded.id === "signalk-route-comfort" ? null : `id is ${String(loaded.id)}`,
