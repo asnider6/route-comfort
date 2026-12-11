@@ -303,7 +303,7 @@ pnpm install
 pnpm verify      # typecheck, lint, format check and all tests (no network: the tests use recorded fixtures)
 pnpm format      # rewrite the code in the project's Prettier style
 pnpm build       # apps/signalk-route-comfort: dist/ (the plugin, bundled with its packages), public/app.js (the web app) and data/ (the boat models)
-pnpm check:pack  # packs the plugin and checks the tarball holds everything it needs to run from a plain install
+pnpm check:pack  # packs the plugin and each library, and checks every tarball holds what it needs (the plugin also runs from a plain install)
 ```
 
 ### Local Signal K server in Docker

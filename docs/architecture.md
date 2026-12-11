@@ -84,7 +84,7 @@ One `POST /assess` goes through six steps. Steps 1, 3 and 6 have side effects; e
 - **End to end.** The app's `test/e2e` runs the two fixture routes (`packages/route-timing/test/fixtures/routes`) against recorded forecasts, and `newportRegression.test.ts` replays a recorded offshore run and pins its results. `test/golden` records the plugin's outputs for both routes and fails if they change.
 - **Lint rules.** The app's `test/lint` checks that the purity and functional rules catch what they should.
 
-`pnpm verify` runs the typecheck, lint, format check and tests, as CI does; CI then runs `pnpm build` and `pnpm check:pack`, which packs the plugin and loads it in a folder with no `node_modules`.
+`pnpm verify` runs the typecheck, lint, format check and tests, as CI does; CI then runs `pnpm build` and `pnpm check:pack`, which packs the plugin and loads it in a folder with no `node_modules`, and packs each library to check it ships its built code and no sources.
 
 ## Making a change
 
