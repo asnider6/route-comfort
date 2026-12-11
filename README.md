@@ -258,7 +258,19 @@ The web app uses these. Plugin routes are under `/plugins/signalk-route-comfort`
 
 ## Development
 
-The plugin is strict TypeScript. `src/core` is a pure core with no I/O and no clock. Forecast access sits behind the `SeaStateSource` interface in `packages/open-meteo`. The Signal K layer is in `src/plugin`, and the Preact web app is in `web/`.
+The repository is a pnpm workspace in strict TypeScript. The plugin is the app in `apps/signalk-route-comfort`; the rest of the code is in packages under `packages/`. The assessment core (`apps/signalk-route-comfort/src/core`) and the pure packages have no I/O and no clock. Forecast access sits behind the `SeaStateSource` interface in `packages/open-meteo`. The Signal K layer is in the app's `src/plugin`, and the Preact web app is in its `web/`.
+
+### Repository layout
+
+- `apps/signalk-route-comfort`: the plugin. Its `src/core` assembles the assessment, reports and departure summaries; `src/plugin` is the Signal K layer; `web/` is the Preact web app. It bundles the packages below into one installable folder.
+- `packages/kernel`: shared types, angle helpers, units, number formatting and the provenance record. Pure.
+- `packages/route-timing`: segments a route and times each segment from the polar and the wind; sunrise and sunset. Pure.
+- `packages/sea-state`: wave and geometry analysis, seakeeping hazards and discomfort from the sea's motion. Pure.
+- `packages/sail-plan`: the heel model, the sail plan and the reef schedule, and heel discomfort. Pure.
+- `packages/boat`: the boat estimator, the list of boat models (CC BY-SA, licensed separately) and, in `/signalk`, the reader for Signal K's `design.*` paths. Pure apart from `/signalk`.
+- `packages/open-meteo`: the `SeaStateSource` interface and its Open-Meteo implementation, with a cache. The only code that uses the network.
+
+Each package has its own README. The packages are private and not published yet.
 
 ### Design
 
@@ -269,7 +281,7 @@ flowchart TB
   web["Web app (web/)<br/>Preact components render a plain-TypeScript view model"]
   sk["Signal K server<br/>routes, position, polar, design.* · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
-  core["Pure core (src/core, packages/sea-state, packages/sail-plan)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
+  core["Pure core (src/core, packages/route-timing, packages/sea-state, packages/sail-plan)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
   source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
   web -- "HTTP" --> plugin
   sk <-- "reads data, writes notes" --> plugin
@@ -277,12 +289,14 @@ flowchart TB
   plugin -- "prepare(points, window)" --> source
 ```
 
-- **A pure core.** Segmenting the route, timing the passage, the wave and geometry analysis, the hazard and discomfort rules and the sail plan are pure functions in `src/core`, `packages/sea-state` and `packages/sail-plan`. They never import Signal K, touch the network or filesystem, or read the clock: the time is passed in. That makes every rule testable with plain data.
+- **A pure core.** Segmenting the route, timing the passage, the wave and geometry analysis, the hazard and discomfort rules and the sail plan are pure functions in the app's `src/core` and in `packages/route-timing`, `packages/sea-state` and `packages/sail-plan`. They never import Signal K, touch the network or filesystem, or read the clock: the time is passed in. That makes every rule testable with plain data.
 - **Effects at the edges.** Forecasts come through one `SeaStateSource` interface. The Open-Meteo implementation is the only code that makes network calls, and the tests replace it with recorded responses, so the suite runs offline and gives the same result every time.
 - **Functional and immutable throughout.** Readonly types, no classes, no mutation, enforced by `eslint-plugin-functional` as errors with zero warnings allowed. The few side-effecting lines at the edges are disabled one by one, each with a reason.
 - **A view model apart from the view.** The web app's view model is plain TypeScript with no Preact imports, and is tested on its own; the components only render it.
 - **Every figure has a provenance.** Each value in an assessment records where it came from (forecast, computed, your settings, Signal K, the boat model or an estimate), and every flag carries a reason with its numbers.
 - **Light enough for a Raspberry Pi.** No background polling; work happens only on request, forecasts are cached, and large comparisons are capped before any forecast is fetched.
+
+Development needs Node 22 or later and pnpm; the pnpm version is pinned in `package.json`, and `corepack enable` picks it up.
 
 ```sh
 pnpm install
@@ -294,7 +308,7 @@ pnpm check:pack  # packs the plugin and checks the tarball holds everything it n
 
 ### Local Signal K server in Docker
 
-`compose.yaml` runs `signalk/signalk-server` on <http://localhost:3000>, bound to this machine only. It plays sample NMEA 0183 data, so there is a boat moving. The repository is mounted read-only at `/plugin`, and server data is kept in `dev/signalk-data/`, which git ignores. Freeboard-SK is included in the image.
+`compose.yaml` runs `signalk/signalk-server` on <http://localhost:3000>, bound to this machine only. It plays sample NMEA 0183 data, so there is a boat moving. The plugin package (`apps/signalk-route-comfort`) is mounted read-only at `/plugin`, and server data is kept in `dev/signalk-data/`, which git ignores. Freeboard-SK is included in the image.
 
 1. Build, then start the server:
 

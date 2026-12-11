@@ -1,6 +1,6 @@
 /**
  * The plugin's outputs for both fixture routes, recorded as golden files in test/golden/baseline.
- * `UPDATE_GOLDEN=1 npm test -- test/golden` records them; without it the outputs are compared to the recording.
+ * `UPDATE_GOLDEN=1 pnpm test -- test/golden` records them; without it the outputs are compared to the recording.
  */
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
