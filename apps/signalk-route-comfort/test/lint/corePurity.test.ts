@@ -33,7 +33,14 @@ describe.each(PURE_FILES)("purity lint rule in %s", (_name, filePath) => {
     ["import { x } from 'node:path';\nexport const y = x;", "node: prefix"],
     ["import type { ServerAPI } from '@signalk/server-api';\nexport type X = ServerAPI;", "@signalk"],
     ["export * from '../plugin';", "bare ../plugin"],
-    ["export * from '../sources/openMeteo';", "../sources/…"],
+    [
+      "import { createOpenMeteoSource } from '@route-comfort/open-meteo';\nexport const x = createOpenMeteoSource;",
+      "the open-meteo edge package",
+    ],
+    [
+      "import { readSignalKBoat } from '@route-comfort/boat/signalk';\nexport const x = readSignalKBoat;",
+      "the boat package's Signal K entry",
+    ],
     ["export * from '../../src/plugin/x';", "src/plugin via a longer path"],
     ["export * from '../index';", "the plugin entry point"],
     ["export const t = Date.now();", "Date.now()"],
