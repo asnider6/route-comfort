@@ -16,7 +16,6 @@ export {
 export {
   evaluateDiscomfort,
   LEVEL_RANK,
-  SEA_MOTION_KINDS,
   SEA_MOTION_LABEL,
   SEA_MOTION_SOURCE,
   type Discomfort,

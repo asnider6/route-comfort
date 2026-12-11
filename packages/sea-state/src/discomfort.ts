@@ -10,8 +10,6 @@ import { rollWindows, type RollWindows, type SeaStateThresholds } from "./seaSta
 
 export type SeaMotionKind = "seasickness" | "slamming" | "roll" | "confusedSea";
 
-export const SEA_MOTION_KINDS: readonly SeaMotionKind[] = ["seasickness", "slamming", "roll", "confusedSea"] as const;
-
 export type Level = "none" | "low" | "moderate" | "high" | "unknown";
 
 export const LEVEL_RANK: Readonly<Record<Level, number>> = {

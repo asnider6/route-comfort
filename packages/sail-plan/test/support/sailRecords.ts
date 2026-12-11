@@ -1,4 +1,4 @@
-import { type ConditionsRecord } from "@route-comfort/sea-state";
+import type { ConditionsRecord } from "@route-comfort/sea-state";
 import { defaultSailPlanConfig, requiredSail, type SailAtSegment } from "../../src/sailPlan";
 import { HEEL_MODERATE as MODERATE, type HeelThresholds as Thresholds } from "../../src/heelThresholds";
 
