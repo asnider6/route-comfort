@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 import type { Preset, Thresholds } from "../../src/core/thresholds";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { overridesToSi, retiredOverrideWarnings } from "../../src/plugin/settings";
-import { matchBaseline, useFakeWallClock } from "./support";
+import { matchBaseline, sortKeys, useFakeWallClock } from "./support";
 
 const PRESETS: readonly Preset[] = ["conservative", "moderate", "bold"];
 /** A scaled field, a field no preset scales, and both. */
@@ -19,7 +19,8 @@ describe("thresholds", () => {
   useFakeWallClock();
 
   it("thresholds", () => {
-    matchBaseline("thresholds", {
+    // Sorted, so a re-record does not depend on the order the threshold parts are composed in.
+    const recorded = {
       resolved: Object.fromEntries(
         PRESETS.map((preset) => [
           preset,
@@ -28,6 +29,7 @@ describe("thresholds", () => {
       ),
       overridesToSi: overridesToSi(MIXED),
       retiredOverrideWarnings: retiredOverrideWarnings(MIXED),
-    });
+    };
+    matchBaseline("thresholds", sortKeys(recorded));
   });
 });

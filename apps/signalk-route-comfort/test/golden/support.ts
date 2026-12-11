@@ -39,6 +39,18 @@ export function normalise(value: unknown, nowMs: number = WALL_CLOCK_MS): unknow
   return JSON.parse(timed) as unknown;
 }
 
+/** The value with every object's keys in alphabetical order, for a baseline whose key order would otherwise follow how it was built. */
+export const sortKeys = (value: unknown): unknown =>
+  Array.isArray(value)
+    ? value.map(sortKeys)
+    : typeof value === "object" && value !== null
+      ? Object.fromEntries(
+          Object.entries(value)
+            .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+            .map(([key, inner]) => [key, sortKeys(inner)]),
+        )
+      : value;
+
 /** With UPDATE_GOLDEN=1, record the normalised value as baseline/<name>.json; otherwise compare it to the recorded file. */
 export function matchBaseline(name: string, actual: unknown): void {
   const normalised = normalise(actual);

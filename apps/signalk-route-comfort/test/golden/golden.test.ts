@@ -2,9 +2,10 @@
  * The plugin's outputs for both fixture routes, recorded as golden files in test/golden/baseline.
  * `UPDATE_GOLDEN=1 pnpm test test/golden` (from the repository root) records them; without it the outputs are compared to the recording.
  */
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 import type { CourseInfo, ResourceProvider, ServerAPI } from "@signalk/server-api";
 import express from "express";
 import { fixtureRouteResource } from "@route-comfort/route-timing/test-support";
@@ -101,6 +102,27 @@ const get = async (http: Http, path: string): Promise<unknown> => {
   return res.body;
 };
 
+/** The id the stored baseline is recorded under, so a re-record writes the same file. */
+const STORED_ID = "a1b2c3d4-0000-4000-8000-0000000000aa";
+
+/** Copies the assessment a run stored into the baseline, under STORED_ID instead of the id that run generated. */
+const recordStore = (from: string, to: string): void => {
+  const [file, ...others] = readdirSync(from).filter((f) => f.endsWith(".json.gz"));
+  expect(file).toBeDefined();
+  expect(others).toEqual([]);
+  const id = (file ?? "").replace(/\.json\.gz$/, "");
+  rmSync(to, { recursive: true, force: true });
+  mkdirSync(to, { recursive: true });
+  writeFileSync(
+    join(to, `${STORED_ID}.json.gz`),
+    gzipSync(
+      gunzipSync(readFileSync(join(from, file ?? "")))
+        .toString("utf8")
+        .replaceAll(id, STORED_ID),
+    ),
+  );
+};
+
 const isoAt = (ms: number): string => new Date(ms).toISOString();
 
 describe("golden outputs", () => {
@@ -165,8 +187,7 @@ describe("golden outputs", () => {
     if (UPDATE_GOLDEN) {
       const recorded = setup();
       await post(recorded.http, "/assess", { routeId: PUGET });
-      rmSync(storeDir, { recursive: true, force: true });
-      cpSync(join(recorded.dataDir, "assessments"), storeDir, { recursive: true });
+      recordStore(join(recorded.dataDir, "assessments"), storeDir);
     }
     const dataDir = mkdtempSync(join(tmpdir(), "route-comfort-golden-"));
     cpSync(storeDir, join(dataDir, "assessments"), { recursive: true });
