@@ -1,7 +1,8 @@
 // Packs the app the way npm would, unpacks it where nothing else is installed, and fails unless it holds everything it runs with.
+// Also packs each library under packages/ and fails unless its tarball holds the built code and none of its sources.
 // Run it after `pnpm build`; the pack step itself rebuilds first (prepack).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -110,6 +111,45 @@ const runtimeChecks = (root, scratch) => {
   ];
 };
 
+const packagesDir = join(appDir, "..", "..", "packages");
+/** What a library tarball must also hold, beyond its built entry point, its manifest and its licence. */
+const LIBRARY_EXTRA_FILES = { boat: ["dist/signalk/index.js", "data/sailboats.json", "data/LICENSE"] };
+const SOURCE_FOLDERS = ["src/", "test/", "scripts/"];
+
+/** Packs one library and checks the tarball holds its built code and none of its sources, tests or build cache. */
+const checkLibrary = (name, scratch) => {
+  const out = join(scratch, `lib-${name}`);
+  mkdirSync(out);
+  run("pnpm", ["pack", "--pack-destination", out], join(packagesDir, name));
+  const tarball = readdirSync(out).find((f) => f.endsWith(".tgz"));
+  const entries = run("tar", ["-tzf", join(out, tarball)], out)
+    .split("\n")
+    .map((entry) => entry.replace(/^package\//, ""))
+    .filter((entry) => entry !== "");
+  const unpacked = join(out, "unpacked");
+  mkdirSync(unpacked);
+  run("tar", ["-xzf", join(out, tarball), "-C", unpacked], out);
+  const manifest = readFileSync(join(unpacked, "package", "package.json"), "utf8");
+  return [
+    ...["dist/index.js", "dist/index.d.ts", "package.json", "LICENSE", ...(LIBRARY_EXTRA_FILES[name] ?? [])].map((file) => [
+      `@route-comfort/${name}: ${file} is packed`,
+      entries.includes(file) ? null : `${file} is missing from the tarball`,
+    ]),
+    [
+      `@route-comfort/${name}: no sources, tests, scripts or build cache are packed`,
+      ((extra) => (extra.length === 0 ? null : `packed: ${extra.join(", ")}`))(
+        entries.filter((entry) => SOURCE_FOLDERS.some((folder) => entry.startsWith(folder)) || entry.endsWith(".tsbuildinfo")),
+      ),
+    ],
+    [
+      `@route-comfort/${name}: package.json has no workspace: specifier`,
+      manifest.includes("workspace:") ? "a workspace: specifier is packed" : null,
+    ],
+  ];
+};
+
+const checkLibraries = (scratch) => readdirSync(packagesDir).flatMap((name) => checkLibrary(name, scratch));
+
 const scratch = mkdtempSync(join(tmpdir(), "route-comfort-pack-"));
 const results = (() => {
   try {
@@ -122,6 +162,7 @@ const results = (() => {
       ...checkManifest(JSON.parse(readFileSync(join(root, "package.json"), "utf8"))),
       ...checkFiles(root),
       ...checkRuntime(root, scratch),
+      ...checkLibraries(scratch),
     ];
   } catch (e) {
     return [["the pack could be checked", e instanceof Error ? `${e.message}\n${String(e.stderr ?? "")}` : String(e)]];

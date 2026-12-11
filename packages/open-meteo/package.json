@@ -14,9 +14,14 @@
       "source": "./test/support/index.ts"
     }
   },
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo"
+  ],
   "scripts": {
     "build": "tsc -b",
-    "record": "tsx scripts/record-open-meteo.ts"
+    "record": "tsx scripts/record-open-meteo.ts",
+    "prepack": "pnpm build"
   },
   "dependencies": {
     "@route-comfort/kernel": "workspace:*"

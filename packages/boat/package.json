@@ -17,9 +17,15 @@
     },
     "./data/sailboats.json": "./data/sailboats.json"
   },
+  "files": [
+    "dist",
+    "data",
+    "!dist/*.tsbuildinfo"
+  ],
   "scripts": {
     "build": "tsc -b",
-    "fit:boats": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fit.ts > src/boatFits.ts.new && mv src/boatFits.ts.new src/boatFits.ts || (rm -f src/boatFits.ts.new; exit 1)"
+    "fit:boats": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fit.ts > src/boatFits.ts.new && mv src/boatFits.ts.new src/boatFits.ts || (rm -f src/boatFits.ts.new; exit 1)",
+    "prepack": "pnpm build"
   },
   "dependencies": {
     "@route-comfort/kernel": "workspace:*"

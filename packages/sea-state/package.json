@@ -14,8 +14,13 @@
       "source": "./test/support/index.ts"
     }
   },
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo"
+  ],
   "scripts": {
-    "build": "tsc -b"
+    "build": "tsc -b",
+    "prepack": "pnpm build"
   },
   "dependencies": {
     "@route-comfort/kernel": "workspace:*"
