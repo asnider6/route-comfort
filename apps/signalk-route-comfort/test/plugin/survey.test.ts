@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -9,10 +9,10 @@ import { createService, isServiceError, type ServiceDeps, type ServiceError } fr
 import { withDefaults } from "../../src/plugin/settings";
 import { createStore } from "../../src/plugin/store";
 import { MAX_SURVEY_SEGMENT_DEPARTURES, type SurveyCell } from "../../src/plugin/survey";
-import { segmentMaxLengthM } from "../../src/core/segment";
+import { segmentMaxLengthM } from "@route-comfort/route-timing";
 import { createOpenMeteoSource } from "../../src/sources/openMeteo";
 import { fakeFetch, HOUR, T0 } from "../helpers/openMeteoFake";
-import { loadFixtureRoute } from "../helpers/routes";
+import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 
 const PUGET = loadFixtureRoute("puget-sound");
 const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {
@@ -21,7 +21,7 @@ const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {
   sound: { name: "The sound", points: PUGET.slice(0, 3) },
 };
 const SETTINGS = withDefaults({ boat: { loaM: 11.25 } });
-const POLAR = readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8");
+const POLAR = fixturePolarText();
 const T0_ISO = new Date(T0).toISOString();
 
 /** A little off the track between the second and third waypoints. */

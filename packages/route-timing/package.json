@@ -1,0 +1,26 @@
+{
+  "name": "@route-comfort/route-timing",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./test-support": {
+      "source": "./test/support/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@route-comfort/kernel": "workspace:*",
+    "suncalc": "~1.9.0"
+  },
+  "devDependencies": {
+    "@types/suncalc": "^1.9.2"
+  }
+}

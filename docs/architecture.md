@@ -72,7 +72,7 @@ One `POST /assess` goes through six steps. Steps 1, 3 and 6 have side effects; e
 
 - **Unit tests** sit in `test/core`, `test/sources`, `test/plugin` and `test/web`, mirroring the source folders.
 - **Recorded forecasts.** `test/fixtures/open-meteo` holds real Open-Meteo responses; `test/helpers/openMeteoFake.ts` serves them. To re-record, run `npx tsx scripts/record-open-meteo.ts [name ...]` and review the diff before committing.
-- **End to end.** `test/e2e` runs the two fixture routes (`test/fixtures/routes`) against recorded forecasts, and `newportRegression.test.ts` replays a recorded offshore run and pins its results.
+- **End to end.** `test/e2e` runs the two fixture routes (`packages/route-timing/test/fixtures/routes`) against recorded forecasts, and `newportRegression.test.ts` replays a recorded offshore run and pins its results.
 - **Lint rules.** `test/lint` checks that the purity and functional rules catch what they should.
 
 `npm run verify` runs the typecheck, lint, format check and tests, as CI does.

@@ -2,24 +2,22 @@
  * The run of 2026-12-03 (Neah Bay to Newport via 100 nm offshore), replayed from recorded
  * forecast values. Departure index 3 is the recorded run.
  */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/assess";
 import type { BoatProfile } from "../../src/core/boat";
 import { LEVEL_RANK } from "../../src/core/discomfort";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
-import { parsePolar } from "../../src/core/polar";
+import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { heelRad } from "../../src/core/heel";
 import { defaultSailPlanConfig, isHeelSailing } from "../../src/core/sailPlan";
 import { recordFor, segmentHazards } from "../../src/core/report";
-import { segmentMaxLengthM } from "../../src/core/segment";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { knToMps } from "@route-comfort/kernel";
 import { apparentWind } from "../../src/core/wind";
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { assessment } from "../helpers/assessment";
 import { PS37_CAT_B, PS37_PROFILE } from "../helpers/boatProfiles";
+import { fixturePolarText } from "@route-comfort/route-timing/test-support";
 import { loadRunFixture } from "../helpers/runFixture";
 
 const RECORDED_RUN = 3;
@@ -28,7 +26,7 @@ const fixture = loadRunFixture();
 const configFor = (boat: BoatProfile): AssessConfig => ({
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    polar: parsePolar(readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8")),
+    polar: parsePolar(fixturePolarText()),
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

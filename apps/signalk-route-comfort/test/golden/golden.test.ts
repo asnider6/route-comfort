@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { CourseInfo, ResourceProvider, ServerAPI } from "@signalk/server-api";
 import express from "express";
+import { fixtureRouteResource } from "@route-comfort/route-timing/test-support";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_LIMITS } from "../../src/core/limits";
@@ -25,8 +26,8 @@ const NEWPORT = "a1b2c3d4-0000-4000-8000-000000000002";
 const fixtureJson = (path: string): Record<string, unknown> =>
   JSON.parse(readFileSync(join(__dirname, "../fixtures", path), "utf8")) as Record<string, unknown>;
 const ROUTES: Record<string, Record<string, unknown>> = {
-  [PUGET]: fixtureJson("routes/puget-sound.json"),
-  [NEWPORT]: fixtureJson("routes/offshore-newport.json"),
+  [PUGET]: fixtureRouteResource("puget-sound"),
+  [NEWPORT]: fixtureRouteResource("offshore-newport"),
 };
 
 /** The PS37 the end-to-end tests assess. */

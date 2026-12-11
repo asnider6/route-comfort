@@ -5,7 +5,7 @@
 import { randomUUID } from "node:crypto";
 import { assessRoute } from "../core/assess";
 import { DISCOMFORT_SOURCE } from "../core/discomfortSet";
-import { type JoinRule } from "../core/fromHere";
+import { type JoinRule } from "@route-comfort/route-timing";
 import { HAZARD_SOURCE } from "../core/hazards";
 import type { LatLon } from "@route-comfort/kernel";
 import type { SeaStateSource } from "../sources/SeaStateSource";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { routeFromHere } from "../../src/core/fromHere";
+import { routeFromHere } from "../src/fromHere";
 import type { LatLon } from "@route-comfort/kernel";
 
 const at = (i: number): LatLon => ({ lat: 47.6, lon: -122.4 + 0.1 * i });

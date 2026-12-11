@@ -11,7 +11,7 @@ import { createOpenMeteoSource } from "../../src/sources/openMeteo";
 import { fakeFetch, HOUR, T0, type FakeOptions } from "../helpers/openMeteoFake";
 import { assessment, departureOf, NOON_MS } from "../helpers/assessment";
 import { HOUR_MS, hazard, rated, segment } from "../helpers/reports";
-import { loadFixtureRoute } from "../helpers/routes";
+import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 import { loadBoatModels } from "../../src/plugin/boatModels";
 import type { Here } from "../../src/plugin/here";
 
@@ -21,7 +21,7 @@ const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {
 };
 /** Defaults, plus the one thing a boat must give: its length. */
 const SETTINGS = withDefaults({ boat: { loaM: 11.25 } });
-const POLAR = readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8");
+const POLAR = fixturePolarText();
 
 const PUGET = ROUTES.puget?.points ?? [];
 /** A little off the track between the second and third waypoints. */

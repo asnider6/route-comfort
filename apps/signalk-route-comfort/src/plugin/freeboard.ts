@@ -4,7 +4,7 @@
  * Only `notes` and `regions` are ever written: never routes, waypoints or anything on the course.
  */
 import { randomUUID } from "node:crypto";
-import { destinationPoint, initialBearingRad } from "../core/geo";
+import { destinationPoint, initialBearingRad } from "@route-comfort/route-timing";
 import { LEVEL_RANK } from "../core/discomfort";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../core/discomfortSet";
 import { HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE } from "../core/hazards";

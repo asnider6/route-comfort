@@ -3,9 +3,7 @@
  * settings, how the boat joins a route, and the points to assess.
  */
 import type { AssessConfig } from "../core/assess";
-import { routeFromHere, type JoinRule } from "../core/fromHere";
-import { distanceM } from "../core/geo";
-import { isRouteError, segmentRoute } from "../core/segment";
+import { type JoinRule, distanceM, isRouteError, routeFromHere, segmentRoute } from "@route-comfort/route-timing";
 import { resolveThresholds, type Preset } from "../core/thresholds";
 import type { LatLon } from "@route-comfort/kernel";
 import type { ForecastMeta } from "../sources/SeaStateSource";

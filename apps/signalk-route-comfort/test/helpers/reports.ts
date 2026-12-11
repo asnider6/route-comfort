@@ -5,7 +5,7 @@ import type { DiscomfortKind } from "../../src/core/discomfortSet";
 import type { Hazard } from "../../src/core/hazards";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { MODERATE } from "../../src/core/thresholds";
-import type { SailedOption } from "../../src/core/timeline";
+import type { SailedOption } from "@route-comfort/route-timing";
 import { PS37_PROFILE } from "./boatProfiles";
 
 export const quietInput = (option: Partial<SailedOption> = {}): RecordInput => ({

@@ -1,9 +1,6 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/assess";
-import { parsePolar } from "../../src/core/polar";
-import { segmentMaxLengthM } from "../../src/core/segment";
+import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { recordFor, scheduleSegments, withCarriedSail } from "../../src/core/report";
 import { sailSchedule } from "../../src/core/sailSchedule";
@@ -12,7 +9,7 @@ import { resolveThresholds } from "../../src/core/thresholds";
 import { type ConditionsLookup, type LatLon, type PointConditions, degToRad, knToMps, nmToM } from "@route-comfort/kernel";
 import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { quiet, segment } from "../helpers/reports";
-import { loadFixtureRoute } from "../helpers/routes";
+import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 
 const HOUR = 3600_000;
 const T0 = Date.UTC(2026, 11, 3, 16);
@@ -21,7 +18,7 @@ const departures = [0, 3, 6, 9].map((h) => T0 + h * HOUR);
 const config: AssessConfig = {
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    polar: parsePolar(readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8")),
+    polar: parsePolar(fixturePolarText()),
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

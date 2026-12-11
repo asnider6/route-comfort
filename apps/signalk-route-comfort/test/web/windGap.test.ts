@@ -1,25 +1,22 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assessRoute, type AssessConfig } from "../../src/core/assess";
-import { parsePolar } from "../../src/core/polar";
+import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
 import { isForecastGap } from "../../src/core/report";
-import { segmentMaxLengthM } from "../../src/core/segment";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { type ConditionsLookup, type PointConditions, degToRad, knToMps } from "@route-comfort/kernel";
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { departureCards, segmentRows } from "../../web/view";
 import { assessment } from "../helpers/assessment";
 import { PS37_PROFILE } from "../helpers/boatProfiles";
-import { loadFixtureRoute } from "../helpers/routes";
+import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 import { TZ } from "../helpers/web";
 
 const T0 = Date.UTC(2026, 11, 3, 16);
 const config: AssessConfig = {
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    polar: parsePolar(readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8")),
+    polar: parsePolar(fixturePolarText()),
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

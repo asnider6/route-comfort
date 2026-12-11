@@ -29,15 +29,12 @@
     "fit:boats": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sailboats/fit.ts > src/core/boatFits.ts.new && mv src/core/boatFits.ts.new src/core/boatFits.ts || (rm -f src/core/boatFits.ts.new; exit 1)",
     "prepack": "pnpm build"
   },
-  "dependencies": {
-    "suncalc": "~1.9.0"
-  },
   "devDependencies": {
     "@route-comfort/kernel": "workspace:*",
+    "@route-comfort/route-timing": "workspace:*",
     "@signalk/server-api": "^2.38.0",
     "@testing-library/preact": "^3.2.6",
     "@types/express": "^4.17.25",
-    "@types/suncalc": "^1.9.2",
     "@types/supertest": "^7.2.1",
     "express": "^4.22.3",
     "happy-dom": "^21.0.4",

@@ -11,7 +11,7 @@ import type { Assessment } from "../src/plugin/store";
 import { fakeApp } from "./helpers/fakeApp";
 import { fakeFetch, T0 } from "./helpers/openMeteoFake";
 import { pluginRouter } from "./helpers/pluginRouter";
-import { loadFixtureRoute } from "./helpers/routes";
+import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 
 const ROUTE_ID = "a1b2c3d4-0000-4000-8000-000000000001";
 const points = loadFixtureRoute("puget-sound");

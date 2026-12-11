@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { distanceM } from "../../src/core/geo";
-import { isRouteError, routeError, segmentMaxLengthM, segmentRoute } from "../../src/core/segment";
+import { distanceM } from "../src/geo";
+import { isRouteError, routeError, segmentMaxLengthM, segmentRoute } from "../src/segment";
 import { type LatLon, nmToM } from "@route-comfort/kernel";
-import { loadFixtureRoute } from "../helpers/routes";
+import { loadFixtureRoute } from "./support";
 
 const M_PER_DEG_LAT = 111195.08;
 const north = (from: LatLon, nm: number): LatLon => ({ lat: from.lat + nmToM(nm) / M_PER_DEG_LAT, lon: from.lon });

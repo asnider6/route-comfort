@@ -13,6 +13,9 @@
     },
     {
       "path": "../../packages/kernel"
+    },
+    {
+      "path": "../../packages/route-timing"
     }
   ]
 }

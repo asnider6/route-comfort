@@ -32,7 +32,7 @@ import {
   type SegmentReport,
   type StoredConditions,
 } from "../src/core/report";
-import type { SegmentMode } from "../src/core/timeline";
+import type { SegmentMode } from "@route-comfort/route-timing";
 import { heelPhrase } from "../src/core/heel";
 import { POINT_OF_SAIL_LABEL } from "../src/core/wind";
 import type { Assessment } from "../src/plugin/store";

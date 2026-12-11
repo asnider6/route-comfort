@@ -3,25 +3,22 @@
  * conditions, hazards and discomfort → on-board descriptions → summaries and status. The fake fetch answers every cell with the nearest recorded point
  * (Puget Sound, the Strait, offshore), so the conditions are real Open-Meteo data, just coarsely placed.
  */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assessRoute, type AssessConfig, type RouteAssessment } from "../../src/core/assess";
-import { parsePolar } from "../../src/core/polar";
+import { parsePolar, segmentMaxLengthM, segmentRoute } from "@route-comfort/route-timing";
 import { defaultSailPlanConfig } from "../../src/core/sailPlan";
-import { segmentMaxLengthM, segmentRoute } from "../../src/core/segment";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { type LatLon, knToMps } from "@route-comfort/kernel";
 import { cellKey, createOpenMeteoSource } from "../../src/sources/openMeteo";
 import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { fakeFetch, fixture, HOUR, nearestFixture, T0, type Fake } from "../helpers/openMeteoFake";
-import { loadFixtureRoute } from "../helpers/routes";
+import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 
 const config: AssessConfig = {
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    polar: parsePolar(readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8")),
+    polar: parsePolar(fixturePolarText()),
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

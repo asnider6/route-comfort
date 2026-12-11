@@ -8,7 +8,7 @@ import tseslint from "typescript-eslint";
 
 const CLOCK = "Pure code must not read the clock: pass time in as an argument.";
 // Source that stays pure: no Signal K, no I/O, no clock, no timers. Each pure package adds its src here; edges (the plugin layer, sources) do not.
-const PURE_SOURCE = ["apps/*/src/core/**/*.ts", "packages/kernel/src/**/*.ts"];
+const PURE_SOURCE = ["apps/*/src/core/**/*.ts", "packages/kernel/src/**/*.ts", "packages/route-timing/src/**/*.ts"];
 const SWITCH = { selector: "SwitchStatement", message: "Prefer a lookup table or a chain of expressions." };
 const FOR_IN = { selector: "ForInStatement", message: "Prefer Object.entries/keys with map, filter and reduce." };
 const tsconfigRootDir = fileURLToPath(new URL(".", import.meta.url));

@@ -14,7 +14,7 @@ import { heelDiscomfort } from "./heelDiscomfort";
 import { carriedSail, requiredSail, type SailAtSegment, type SailPlanConfig } from "./sailPlan";
 import type { SailFlag, ScheduleSegment } from "./sailSchedule";
 import type { Thresholds } from "./thresholds";
-import type { SailedOption, SegmentMode } from "./timeline";
+import type { SailedOption, SegmentMode } from "@route-comfort/route-timing";
 
 /**
  * The record as stored and returned: what is not held elsewhere. The boat is held once (`assessment.boat`), and the

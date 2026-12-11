@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { distanceM, initialBearingRad } from "../../src/core/geo";
+import { distanceM, initialBearingRad } from "@route-comfort/route-timing";
 import type { SegmentReport } from "../../src/core/report";
 import type { SailChange } from "../../src/core/sailSchedule";
 import { type LatLon, radToDeg } from "@route-comfort/kernel";

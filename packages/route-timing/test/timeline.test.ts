@@ -12,11 +12,11 @@ import {
   nmToM,
   radToDeg,
 } from "@route-comfort/kernel";
-import { parsePolar } from "../../src/core/polar";
-import { segmentRoute, type Segment } from "../../src/core/segment";
-import { buildTimeline, type SailingParams } from "../../src/core/timeline";
+import { parsePolar } from "../src/polar";
+import { segmentRoute, type Segment } from "../src/segment";
+import { buildTimeline, type SailingParams } from "../src/timeline";
 
-const polar = parsePolar(readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8"));
+const polar = parsePolar(readFileSync(join(__dirname, "./fixtures/polars/test.csv"), "utf8"));
 const params: SailingParams = { polar, fallbackSpeedMps: knToMps(5), minSailSpeedMps: knToMps(3) };
 const T0 = Date.UTC(2026, 11, 3, 8, 0, 0);
 const HOUR = 3600_000;

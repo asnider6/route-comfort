@@ -5,13 +5,11 @@
  */
 import type { BoatProfile } from "./boat";
 import { departureStatus, summarizeDeparture, withTimeDifferences, type DepartureStatus, type DepartureSummary } from "./departure";
-import { isNight } from "./night";
+import { type SailingParams, type TimedSegment, buildTimeline, isNight, segmentRoute } from "@route-comfort/route-timing";
 import { assessOption, chooseOption, scheduleSegments, withCarriedSail, type SegmentReport } from "./report";
 import type { SailPlanConfig } from "./sailPlan";
 import { sailSchedule, type SailSchedule } from "./sailSchedule";
-import { segmentRoute } from "./segment";
 import type { Thresholds } from "./thresholds";
-import { buildTimeline, type SailingParams, type TimedSegment } from "./timeline";
 import type { ConditionsLookup, LatLon } from "@route-comfort/kernel";
 
 export interface AssessConfig {

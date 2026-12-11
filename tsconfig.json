@@ -1,9 +1,23 @@
 {
   "files": [],
   "references": [
-    { "path": "packages/kernel" },
-    { "path": "packages/kernel/tsconfig.test.json" },
-    { "path": "apps/signalk-route-comfort" },
-    { "path": "apps/signalk-route-comfort/tsconfig.test.json" }
+    {
+      "path": "packages/kernel"
+    },
+    {
+      "path": "packages/kernel/tsconfig.test.json"
+    },
+    {
+      "path": "packages/route-timing"
+    },
+    {
+      "path": "packages/route-timing/tsconfig.test.json"
+    },
+    {
+      "path": "apps/signalk-route-comfort"
+    },
+    {
+      "path": "apps/signalk-route-comfort/tsconfig.test.json"
+    }
   ]
 }

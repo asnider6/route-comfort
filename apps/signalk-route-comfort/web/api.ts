@@ -2,7 +2,7 @@
  * The web app's only side effects: HTTP calls to the Signal K server and this plugin.
  * fetch is passed in, so the page and the tests share one implementation.
  */
-import { distanceM } from "../src/core/geo";
+import { distanceM } from "@route-comfort/route-timing";
 import type { Here } from "../src/plugin/here";
 import type { FixedStart } from "../src/plugin/service";
 import { SCHEMA_VERSION } from "../src/plugin/schemaVersion";

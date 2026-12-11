@@ -11,6 +11,7 @@ const eslint = new ESLint();
 const PURE_FILES = [
   ["the app core", "apps/signalk-route-comfort/src/core/assess.ts"],
   ["the kernel package", "packages/kernel/src/units.ts"],
+  ["the route-timing package", "packages/route-timing/src/geo.ts"],
 ] as const;
 
 async function errorsFor(code: string, filePath: string): Promise<string[]> {

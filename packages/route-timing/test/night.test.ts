@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNight } from "../../src/core/night";
+import { isNight } from "../src/night";
 import type { LatLon } from "@route-comfort/kernel";
 
 const SEATTLE: LatLon = { lat: 47.68, lon: -122.41 };

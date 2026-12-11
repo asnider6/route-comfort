@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { destinationPoint, distanceM, initialBearingRad, intermediatePoint } from "../../src/core/geo";
+import { destinationPoint, distanceM, initialBearingRad, intermediatePoint } from "../src/geo";
 import { degToRad, radToDeg } from "@route-comfort/kernel";
 
 describe("distanceM", () => {

@@ -217,14 +217,13 @@ importers:
         version: 5.1.2(@types/node@22.20.7)(happy-dom@21.0.4)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15))
 
   apps/signalk-route-comfort:
-    dependencies:
-      suncalc:
-        specifier: ~1.9.0
-        version: 1.9.0
     devDependencies:
       '@route-comfort/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
+      '@route-comfort/route-timing':
+        specifier: workspace:*
+        version: link:../../packages/route-timing
       '@signalk/server-api':
         specifier: ^2.38.0
         version: 2.38.0
@@ -234,9 +233,6 @@ importers:
       '@types/express':
         specifier: ^4.17.25
         version: 4.17.25
-      '@types/suncalc':
-        specifier: ^1.9.2
-        version: 1.9.2
       '@types/supertest':
         specifier: ^7.2.1
         version: 7.2.1
@@ -257,6 +253,19 @@ importers:
         version: 4.23.15
 
   packages/kernel: {}
+
+  packages/route-timing:
+    dependencies:
+      '@route-comfort/kernel':
+        specifier: workspace:*
+        version: link:../kernel
+      suncalc:
+        specifier: ~1.9.0
+        version: 1.9.0
+    devDependencies:
+      '@types/suncalc':
+        specifier: ^1.9.2
+        version: 1.9.2
 
 packages:
 

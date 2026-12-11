@@ -319,7 +319,7 @@ After changing code, run `npm run build` and `docker compose restart signalk`. F
 
 ### Loading the fixture routes
 
-The design's two test routes are in `test/fixtures/routes/`:
+The design's two test routes are in `packages/route-timing/test/fixtures/routes/`:
 
 - `puget-sound.json`: Shilshole → Point Wilson → Port Angeles → Neah Bay.
 - `offshore-newport.json`: Neah Bay → 100 nm offshore → Newport, OR.
@@ -331,7 +331,7 @@ TOKEN=$(curl -s -X POST -H 'content-type: application/json' \
   -d '{"username":"admin","password":"<your password>"}' \
   http://localhost:3000/signalk/v1/auth/login | node -pe 'JSON.parse(require("fs").readFileSync(0)).token')
 
-for f in test/fixtures/routes/*.json; do
+for f in packages/route-timing/test/fixtures/routes/*.json; do
   curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
     --data-binary @"$f" http://localhost:3000/signalk/v2/api/resources/routes
 done
