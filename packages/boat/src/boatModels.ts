@@ -2,7 +2,7 @@
  * The boat-model list (data/sailboats.json): validated at the edge, then offered as a name list and a lookup.
  * Pure: index.ts reads the file and hands the parsed JSON here.
  */
-import type { BoatFields, BoatSources, KeelType } from "../core/boat";
+import type { BoatFields, BoatSources, KeelType } from "./boat";
 
 export interface BoatModels {
   readonly names: readonly string[];

@@ -218,6 +218,9 @@ importers:
 
   apps/signalk-route-comfort:
     devDependencies:
+      '@route-comfort/boat':
+        specifier: workspace:*
+        version: link:../../packages/boat
       '@route-comfort/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
@@ -254,6 +257,12 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
+
+  packages/boat:
+    dependencies:
+      '@route-comfort/kernel':
+        specifier: workspace:*
+        version: link:../kernel
 
   packages/kernel: {}
 

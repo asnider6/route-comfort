@@ -13,7 +13,7 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "pnpm --filter signalk-route-comfort copy-data && vitest run",
     "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "changeset": "changeset"
   },

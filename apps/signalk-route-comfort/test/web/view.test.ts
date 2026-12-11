@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveBoat } from "../../src/core/boat";
+import { resolveBoat } from "@route-comfort/boat";
 import { DEFAULT_SETTINGS } from "../../src/plugin/settings";
 import {
   boatSourcesLines,

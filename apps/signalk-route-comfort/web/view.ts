@@ -3,7 +3,7 @@
  * Pure and framework-free: no Preact, no DOM, no clock. Components only render what this returns.
  * Safety and discomfort are kept apart, and missing data reads as unknown, never as the lowest level.
  */
-import { estimatedFields, type BoatFields, type BoatProfile } from "../src/core/boat";
+import { estimatedFields, type BoatFields, type BoatProfile } from "@route-comfort/boat";
 import { hasTiming } from "../src/core/departure";
 import type { Level } from "../src/core/discomfort";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "../src/core/discomfortSet";

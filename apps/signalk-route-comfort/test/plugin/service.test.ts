@@ -12,7 +12,7 @@ import { fakeFetch, HOUR, T0, type FakeOptions } from "@route-comfort/open-meteo
 import { assessment, departureOf, NOON_MS } from "../helpers/assessment";
 import { HOUR_MS, hazard, rated, segment } from "../helpers/reports";
 import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
-import { loadBoatModels } from "../../src/plugin/boatModels";
+import { loadBoatModels } from "@route-comfort/boat";
 import type { Here } from "../../src/plugin/here";
 
 const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {

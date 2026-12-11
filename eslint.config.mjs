@@ -7,8 +7,15 @@ import { fileURLToPath } from "node:url";
 import tseslint from "typescript-eslint";
 
 const CLOCK = "Pure code must not read the clock: pass time in as an argument.";
-// Source that stays pure: no Signal K, no I/O, no clock, no timers. Each pure package adds its src here; edges (the plugin layer, the open-meteo package) do not.
-const PURE_SOURCE = ["apps/*/src/core/**/*.ts", "packages/kernel/src/**/*.ts", "packages/route-timing/src/**/*.ts"];
+// Source that stays pure: no Signal K, no I/O, no clock, no timers. Each pure package adds its src here; edges (the plugin layer, the open-meteo package,
+// the boat package's Signal K entry) do not.
+const PURE_SOURCE = [
+  "apps/*/src/core/**/*.ts",
+  "packages/kernel/src/**/*.ts",
+  "packages/route-timing/src/**/*.ts",
+  "packages/boat/src/**/*.ts",
+];
+const EDGE_IN_PURE_PACKAGE = ["packages/boat/src/signalk/**"];
 const SWITCH = { selector: "SwitchStatement", message: "Prefer a lookup table or a chain of expressions." };
 const FOR_IN = { selector: "ForInStatement", message: "Prefer Object.entries/keys with map, filter and reduce." };
 const tsconfigRootDir = fileURLToPath(new URL(".", import.meta.url));
@@ -19,7 +26,10 @@ export default defineConfig(
   {
     languageOptions: {
       parserOptions: {
-        projectService: { allowDefaultProject: ["eslint.config.mjs", "vitest.config.mts"], defaultProject: "tsconfig.tools.json" },
+        projectService: {
+          allowDefaultProject: ["eslint.config.mjs", "vitest.config.mts", "apps/*/scripts/*.mjs"],
+          defaultProject: "tsconfig.tools.json",
+        },
         tsconfigRootDir,
       },
     },
@@ -59,6 +69,7 @@ export default defineConfig(
   {
     // Pure source stays pure. Time is passed in. test/lint/corePurity.test.ts checks this rule against known escape routes.
     files: PURE_SOURCE,
+    ignores: EDGE_IN_PURE_PACKAGE,
     rules: {
       "no-restricted-imports": [
         "error",

@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/assess";
-import type { BoatProfile } from "../../src/core/boat";
+import type { BoatProfile } from "@route-comfort/boat";
 import { LEVEL_RANK } from "../../src/core/discomfort";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";

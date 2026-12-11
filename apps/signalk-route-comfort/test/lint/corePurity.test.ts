@@ -12,6 +12,7 @@ const PURE_FILES = [
   ["the app core", "apps/signalk-route-comfort/src/core/assess.ts"],
   ["the kernel package", "packages/kernel/src/units.ts"],
   ["the route-timing package", "packages/route-timing/src/geo.ts"],
+  ["the boat package main entry", "packages/boat/src/boat.ts"],
 ] as const;
 
 async function errorsFor(code: string, filePath: string): Promise<string[]> {
@@ -60,5 +61,14 @@ describe.each(PURE_FILES)("purity lint rule in %s", (_name, filePath) => {
 describe("purity lint rule at an edge", () => {
   it("does not restrict the open-meteo package, which does network and filesystem I/O", async () => {
     expect(await errorsFor("import fs from 'fs';\nexport const x = [fs, fetch('x')];", "packages/open-meteo/src/openMeteo.ts")).toEqual([]);
+  });
+
+  it("does not restrict the boat package's Signal K entry", async () => {
+    expect(
+      await errorsFor(
+        "import type { ServerAPI } from '@signalk/server-api';\nexport type X = ServerAPI;",
+        "packages/boat/src/signalk/index.ts",
+      ),
+    ).toEqual([]);
   });
 });

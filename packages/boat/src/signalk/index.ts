@@ -2,7 +2,7 @@
  * The boat's own figures from Signal K. Read only: getSelfPath is called once per assessment,
  * and every value is checked here, because Signal K is outside our control.
  */
-import { mapSignalKKeel, type BoatSources } from "../core/boat";
+import { mapSignalKKeel, type BoatSources } from "../boat";
 
 const DEPTH_SURFACE = "environment.depth.surfaceToTransducer";
 const DEPTH_KEEL = "environment.depth.transducerToKeel";

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/preact";
 import { afterEach, describe, expect, it } from "vitest";
-import { resolveBoat } from "../../src/core/boat";
+import { resolveBoat } from "@route-comfort/boat";
 import { summarizeDeparture, withTimeDifferences, type DepartureSummary } from "../../src/core/departure";
 import { DEFAULT_LIMITS, type Limits } from "../../src/core/limits";
 import type { Assessment } from "../../src/plugin/store";

@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fitAll, type SailboatRow } from "../../scripts/sailboats/fit";
-import { DIMENSION_FITS, SAMPLE_SIZE } from "../../src/core/boatFits";
-import { fitLogLinear } from "../../src/core/fitLogLinear";
+import { fitAll, type SailboatRow } from "../scripts/fit";
+import { DIMENSION_FITS, SAMPLE_SIZE } from "../src/boatFits";
+import { fitLogLinear } from "../src/fitLogLinear";
 
-const boats = (JSON.parse(readFileSync(join(__dirname, "../../data/sailboats.json"), "utf8")) as { boats: SailboatRow[] }).boats;
+const boats = (JSON.parse(readFileSync(join(__dirname, "../data/sailboats.json"), "utf8")) as { boats: SailboatRow[] }).boats;
 
 describe("fitted boat estimators", () => {
   const refit = fitAll(boats);

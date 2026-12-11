@@ -9,3 +9,4 @@ coverage/
 **/public/app.js.map
 dev/signalk-data/
 *.tsbuildinfo
+apps/signalk-route-comfort/data/

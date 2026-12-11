@@ -1,0 +1,26 @@
+{
+  "name": "@route-comfort/boat",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./signalk": {
+      "source": "./src/signalk/index.ts",
+      "types": "./dist/signalk/index.d.ts",
+      "default": "./dist/signalk/index.js"
+    },
+    "./data/sailboats.json": "./data/sailboats.json"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "fit:boats": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fit.ts > src/boatFits.ts.new && mv src/boatFits.ts.new src/boatFits.ts || (rm -f src/boatFits.ts.new; exit 1)"
+  },
+  "dependencies": {
+    "@route-comfort/kernel": "workspace:*"
+  }
+}

@@ -3,7 +3,7 @@
  * per option → chosen tack → sail plan → heel at the step carried → departure summary and status. No score and no
  * ranking.
  */
-import type { BoatProfile } from "./boat";
+import type { BoatProfile } from "@route-comfort/boat";
 import { departureStatus, summarizeDeparture, withTimeDifferences, type DepartureStatus, type DepartureSummary } from "./departure";
 import { type SailingParams, type TimedSegment, buildTimeline, isNight, segmentRoute } from "@route-comfort/route-timing";
 import { assessOption, chooseOption, scheduleSegments, withCarriedSail, type SegmentReport } from "./report";

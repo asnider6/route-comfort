@@ -7,11 +7,11 @@ import {
   resolveBoat,
   type BoatFields,
   type BoatSources,
-} from "../../src/core/boat";
+} from "../src/boat";
 
 /** The plugin's default assumed GM, m. */
 const DEFAULT_ASSUMED_GM_M = 0.5;
-import { DIMENSION_FITS, KEEL_DUMMIES, type DimensionFit, type Predictor } from "../../src/core/boatFits";
+import { DIMENSION_FITS, KEEL_DUMMIES, type DimensionFit, type Predictor } from "../src/boatFits";
 import type { Valued } from "@route-comfort/kernel";
 
 const PS37: BoatFields = {

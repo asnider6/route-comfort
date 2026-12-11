@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { loadBoatModels, modelSource } from "../../src/plugin/boatModels";
+import { loadBoatModels, modelSource } from "../src/boatModels";
 
 const file = (boats: readonly unknown[]): unknown => ({ source: "test", boats });
-const REAL: unknown = JSON.parse(readFileSync(join(__dirname, "../../data/sailboats.json"), "utf8"));
+const REAL: unknown = JSON.parse(readFileSync(join(__dirname, "../data/sailboats.json"), "utf8"));
 
 describe("loadBoatModels", () => {
   it("lists the 1,243 boats of the real file and gives a boat its figures", () => {

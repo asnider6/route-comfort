@@ -17,14 +17,14 @@ flowchart TB
   plugin -- "prepare(points, window)" --> source
 ```
 
-| Folder                | Holds                                                                                                                                                        | May touch                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| `src/core`            | Segmenting, passage timing, wave physics and geometry, hazards, discomfort, the sail plan, departure summaries                                               | Nothing: no Signal K, no network, no files, no clock |
-| `packages/open-meteo` | `SeaStateSource` and its Open-Meteo implementation, with a cache                                                                                             | The network                                          |
-| `src/plugin`          | Settings schema, REST routes, the assessment service, the `routeAssessments` resource, Freeboard notes and regions, reading the boat's figures from Signal K | Signal K, the filesystem, the clock                  |
-| `web`                 | The Preact web app: a view model in plain TypeScript (`view.ts`, `compare.ts`, `week.ts`) and components that only render it                                 | The browser and the plugin's REST API                |
-| `data`                | The built-in list of boat models (`sailboats.json`)                                                                                                          | Read at start-up                                     |
-| `test`                | Unit tests per folder, end-to-end runs over the fixture routes, lint-rule tests, recorded forecasts                                                          | Never the network                                    |
+| Folder                | Holds                                                                                                                        | May touch                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `src/core`            | Segmenting, passage timing, wave physics and geometry, hazards, discomfort, the sail plan, departure summaries               | Nothing: no Signal K, no network, no files, no clock |
+| `packages/open-meteo` | `SeaStateSource` and its Open-Meteo implementation, with a cache                                                             | The network                                          |
+| `src/plugin`          | Settings schema, REST routes, the assessment service, the `routeAssessments` resource, Freeboard notes and regions           | Signal K, the filesystem, the clock                  |
+| `web`                 | The Preact web app: a view model in plain TypeScript (`view.ts`, `compare.ts`, `week.ts`) and components that only render it | The browser and the plugin's REST API                |
+| `packages/boat`       | The boat estimator, the built-in list of boat models (`data/sailboats.json`) and the Signal K `design.*` reader (`/signalk`) | Nothing in `.`; `/signalk` reads Signal K paths      |
+| `test`                | Unit tests per folder, end-to-end runs over the fixture routes, lint-rule tests, recorded forecasts                          | Never the network                                    |
 
 ## A request end to end
 

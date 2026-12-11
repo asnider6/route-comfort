@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readSignalKBoat } from "../../src/plugin/signalKBoat";
+import { readSignalKBoat } from "../src/signalk";
 
 const fake =
   (paths: Record<string, unknown>) =>

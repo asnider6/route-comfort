@@ -7,7 +7,7 @@ data/
 **/test/fixtures/
 pnpm-lock.yaml
 .*/
-apps/signalk-route-comfort/src/core/boatFits.ts
+packages/boat/src/boatFits.ts
 apps/signalk-route-comfort/test/golden/baseline/
 CLAUDE.md
 docs/superpowers/

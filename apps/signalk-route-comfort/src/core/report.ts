@@ -2,7 +2,7 @@
  * One segment's assessment: the conditions record, safety hazards, discomfort by kind and the on-board
  * description, per sailed option, plus the choice between tacks.
  */
-import type { BoatProfile } from "./boat";
+import type { BoatProfile } from "@route-comfort/boat";
 import type { SeakeepingBoat } from "./seakeepingBoat";
 import { buildConditions, type ConditionsRecord, type RecordInput } from "./conditions";
 import { describeOnBoard } from "./describe";

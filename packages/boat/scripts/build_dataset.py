@@ -3,7 +3,7 @@ Build data/sailboats.json from the Wikipedia pages fetched by fetch_wikipedia.py
 
 One-off provenance tool (stdlib Python): run it to rebuild the dataset, not at plugin run time.
   python3 fetch_wikipedia.py pages.json     # every article using Infobox sailboat specifications
-  python3 build_dataset.py pages.json ../../data/sailboats.json
+  python3 build_dataset.py pages.json ../data/sailboats.json
 Implausible single values (e.g. a waterline longer than LOA) are dropped, not the whole boat.
 """
 import json, re, sys

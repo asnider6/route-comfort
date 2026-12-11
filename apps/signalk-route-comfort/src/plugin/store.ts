@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { gunzip, gzip } from "node:zlib";
 import type { RouteAssessment } from "../core/assess";
-import type { BoatProfile } from "../core/boat";
+import type { BoatProfile } from "@route-comfort/boat";
 import type { DiscomfortKind } from "../core/discomfortSet";
 import type { HazardKind } from "../core/hazards";
 import type { LatLon } from "@route-comfort/kernel";

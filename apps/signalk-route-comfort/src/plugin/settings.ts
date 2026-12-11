@@ -3,7 +3,14 @@
  * and their conversion to the core's SI config. Units are converted here and nowhere else.
  */
 import type { AssessConfig } from "../core/assess";
-import { resolveBoat, type BoatProfile, type BoatSources, type DesignCategory, type KeelType, type SourceConflict } from "../core/boat";
+import {
+  resolveBoat,
+  type BoatProfile,
+  type BoatSources,
+  type DesignCategory,
+  type KeelType,
+  type SourceConflict,
+} from "@route-comfort/boat";
 import { type Polar, parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { calibrate } from "../core/heel";
 import { DEFAULT_DOWNWIND_REEF_TWS_KN, DEFAULT_SAIL_STEPS, defaultSailPlanConfig, type SailPlanConfig } from "../core/sailPlan";
