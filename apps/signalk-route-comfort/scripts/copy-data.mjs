@@ -1,7 +1,7 @@
 // Copies what the bundled plugin ships beside its code. The copies are build products and git ignores them.
 //  - data/: the boat package's model list and its licence, which dist/index.js reads at runtime (it looks in ../data).
-//  - dist/THIRD_PARTY_LICENSES: the notice of each library inlined into dist/index.js whose licence requires it to travel
-//    with the binary form (the bundler drops the notice from the bundled code).
+//  - dist/THIRD_PARTY_LICENSES: the notice of each library inlined into dist/index.js (the server) or public/app.js (the web app)
+//    whose licence requires it to travel with the binary form (the bundlers drop the notices from the bundled code).
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -15,14 +15,22 @@ mkdirSync(to, { recursive: true });
   copyFileSync(join(packages, "boat", "data", file), join(to, file));
 });
 
-/** The licence file of a library that a workspace package depends on, found the way that package resolves it. */
-const licenceOf = (library, fromPackage) => {
-  const manifest = createRequire(join(packages, fromPackage, "package.json")).resolve(`${library}/package.json`);
+/** The licence file of a library, found the way the package in `fromDir` resolves it. */
+const licenceOf = (library, fromDir) => {
+  const manifest = createRequire(join(fromDir, "package.json")).resolve(`${library}/package.json`);
   return readFileSync(join(dirname(manifest), "LICENSE"), "utf8").trim();
 };
+
+/** Each bundled library: its name, licence, the bundle it is in and where it resolves from. */
+const BUNDLED = [
+  { library: "suncalc", licence: "BSD-2-Clause", bundle: "index.js", fromDir: join(packages, "route-timing") },
+  { library: "preact", licence: "MIT", bundle: "app.js", fromDir: root },
+];
 
 mkdirSync(join(root, "dist"), { recursive: true });
 writeFileSync(
   join(root, "dist", "THIRD_PARTY_LICENSES"),
-  `This plugin's bundle (index.js) includes the following third-party code.\n\nsuncalc (BSD-2-Clause)\n\n${licenceOf("suncalc", "route-timing")}\n`,
+  `This plugin's bundles (dist/index.js and public/app.js) include the following third-party code.\n\n${BUNDLED.map(
+    ({ library, licence, bundle, fromDir }) => `${library} (${licence}), in ${bundle}\n\n${licenceOf(library, fromDir)}\n`,
+  ).join("\n")}`,
 );
