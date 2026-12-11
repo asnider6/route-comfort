@@ -9,7 +9,7 @@ flowchart TB
   web["Web app (web/)<br/>Preact components render a plain-TypeScript view model"]
   sk["Signal K server<br/>routes, position, polar, design.* · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
-  core["Pure core (src/core)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
+  core["Pure core (src/core, packages/sea-state)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
   source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
   web -- "HTTP" --> plugin
   sk <-- "reads data, writes notes" --> plugin
@@ -19,7 +19,8 @@ flowchart TB
 
 | Folder                | Holds                                                                                                                        | May touch                                            |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `src/core`            | Segmenting, passage timing, wave physics and geometry, hazards, discomfort, the sail plan, departure summaries               | Nothing: no Signal K, no network, no files, no clock |
+| `src/core`            | Segmenting, passage timing, the sail plan, departure summaries                                                               | Nothing: no Signal K, no network, no files, no clock |
+| `packages/sea-state`  | Wave physics and geometry, the conditions record, seakeeping hazards, discomfort by kind                                     | Nothing: no Signal K, no network, no files, no clock |
 | `packages/open-meteo` | `SeaStateSource` and its Open-Meteo implementation, with a cache                                                             | The network                                          |
 | `src/plugin`          | Settings schema, REST routes, the assessment service, the `routeAssessments` resource, Freeboard notes and regions           | Signal K, the filesystem, the clock                  |
 | `web`                 | The Preact web app: a view model in plain TypeScript (`view.ts`, `compare.ts`, `week.ts`) and components that only render it | The browser and the plugin's REST API                |
@@ -36,7 +37,7 @@ One `POST /assess` goes through six steps. Steps 1, 3 and 6 have side effects; e
 4. **Core.** `assessRoute(points, departuresMs, config, lookup)` in `src/core/assess.ts`:
    1. `segmentRoute` cuts the legs into segments no longer than the configured length.
    2. `buildTimeline` times each segment from the polar or the fallback speed, sailing upwind and downwind legs at the best VMG angle.
-   3. For each segment and each tack or gybe: the conditions per wave system (`conditions.ts`, `waves.ts`), `evaluateHazards`, `evaluateDiscomfort` and the sail needed.
+   3. For each segment and each tack or gybe: the conditions per wave system (`packages/sea-state`: `conditions.ts`, `waves.ts`), `evaluateHazards`, `evaluateDiscomfort` and the sail needed.
    4. `sailSchedule` turns the sail needed into a reefing plan, and the heel is rechecked with the sail actually carried.
    5. Each departure gets a summary and a status. Departures are compared on time differences only; nothing is scored or ranked.
 5. **Store.** The result is saved as an `Assessment` (`src/plugin/store.ts`) with the forecast's model runs and fetch time.

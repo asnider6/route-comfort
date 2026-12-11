@@ -14,6 +14,7 @@ const PURE_SOURCE = [
   "packages/kernel/src/**/*.ts",
   "packages/route-timing/src/**/*.ts",
   "packages/boat/src/**/*.ts",
+  "packages/sea-state/src/**/*.ts",
 ];
 const EDGE_IN_PURE_PACKAGE = ["packages/boat/src/signalk/**"];
 const SWITCH = { selector: "SwitchStatement", message: "Prefer a lookup table or a chain of expressions." };

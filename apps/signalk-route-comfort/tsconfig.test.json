@@ -18,6 +18,9 @@
       "path": "../../packages/boat"
     },
     {
+      "path": "../../packages/sea-state"
+    },
+    {
       "path": "../../packages/open-meteo"
     },
     {

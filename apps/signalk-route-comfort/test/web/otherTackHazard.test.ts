@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Hazard } from "../../src/core/hazards";
+import { type Hazard } from "@route-comfort/sea-state";
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { discomfortLanes } from "../../web/chart";
 import { departureCards, segmentRows } from "../../web/view";

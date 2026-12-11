@@ -3,7 +3,7 @@
  * SI. These are untested starting points, meant to be tuned.
  */
 import { HEEL_MODERATE, HEEL_SCALED_KEYS, type HeelThresholds } from "./heelThresholds";
-import { SEA_STATE_MODERATE, SEA_STATE_SCALED_KEYS, type SeaStateThresholds } from "./seaStateThresholds";
+import { SEA_STATE_MODERATE, SEA_STATE_SCALED_KEYS, type SeaStateThresholds } from "@route-comfort/sea-state";
 import { knToMps } from "@route-comfort/kernel";
 
 /** The limits only the app reads: the on-board wording and the trip summary. */

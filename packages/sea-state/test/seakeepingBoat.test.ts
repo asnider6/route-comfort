@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { surfRidingSpeedMps } from "../../src/core/seakeepingBoat";
+import { surfRidingSpeedMps } from "../src/seakeepingBoat";
 import { degToRad } from "@route-comfort/kernel";
 
 describe("seakeeping boat physics", () => {

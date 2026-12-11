@@ -2,10 +2,9 @@
  * A departure summarised in time order, with no score and no ranking.
  * The skipper decides; this says what each departure holds.
  */
-import type { Level } from "./discomfort";
+import { type Level, HAZARD_LABEL, SEVERITY_TITLE } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "./discomfortSet";
 import { hoursPhrase } from "@route-comfort/kernel";
-import { HAZARD_LABEL, SEVERITY_TITLE } from "./hazards";
 import { runsBy } from "./runs";
 import type { AppThresholds } from "./thresholds";
 import {

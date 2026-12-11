@@ -1,7 +1,7 @@
 import { entered, estimated, type PointConditions, type SailedOption, type WaveSystem } from "@route-comfort/kernel";
-import type { SeakeepingBoat } from "../../src/core/seakeepingBoat";
-import { buildConditions, type ConditionsRecord } from "../../src/core/conditions";
-import { MODERATE } from "../../src/core/thresholds";
+import type { SeakeepingBoat } from "../../src/seakeepingBoat";
+import { buildConditions, type ConditionsRecord } from "../../src/conditions";
+import { SEA_STATE_MODERATE } from "../../src/seaStateThresholds";
 
 /** The wind fields of a forecast point. */
 export type WindInput = Pick<PointConditions, "twsMps" | "twdRad" | "gustMps">;
@@ -61,5 +61,5 @@ export const record = (over: RecordOverrides = {}): ConditionsRecord =>
       boat: over.boat ?? PS37_PROFILE,
       night: over.night ?? false,
     },
-    MODERATE,
+    SEA_STATE_MODERATE,
   );

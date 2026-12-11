@@ -3,7 +3,7 @@ import { calibrate } from "../../src/core/heel";
 import { carriedSail, defaultSailPlanConfig, isHeelSailing, requiredSail } from "../../src/core/sailPlan";
 import { MODERATE } from "../../src/core/thresholds";
 import { degToRad, knToMps } from "@route-comfort/kernel";
-import { record } from "../helpers/records";
+import { record } from "@route-comfort/sea-state/test-support";
 
 const plan = defaultSailPlanConfig();
 const BOAT = 0; // boat speed zero so true wind = apparent wind; heading is 0, so twdRad is the TWA

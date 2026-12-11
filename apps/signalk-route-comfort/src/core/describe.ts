@@ -3,14 +3,12 @@
  * the seas, the motion, wet decks and night. A pure function of the conditions record and its
  * discomfort ratings. Missing data reads as missing, never as calm. Display units only here.
  */
-import type { ConditionsRecord, WaveConditions } from "./conditions";
-import { LEVEL_RANK } from "./discomfort";
+import { type ConditionsRecord, type WaveConditions, LEVEL_RANK, POINT_OF_SAIL_LABEL } from "@route-comfort/sea-state";
 import type { DiscomfortSet } from "./discomfortSet";
 import { fmtKn, fmtM, fmtS, sideLabel, waveLabel } from "@route-comfort/kernel";
 import { heelPhrase } from "./heel";
 import type { SailAtSegment } from "./sailPlan";
 import type { Thresholds } from "./thresholds";
-import { POINT_OF_SAIL_LABEL } from "./wind";
 
 type Sentence = (r: ConditionsRecord, d: DiscomfortSet, t: Thresholds, sail: SailAtSegment) => string | null;
 

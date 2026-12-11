@@ -3,12 +3,10 @@
  * within the skipper's tolerance when sailing to windward, or the true-wind reef points downwind.
  * Pure: reads the conditions record and the plan; thresholds come in as an argument.
  */
-import type { ConditionsRecord } from "./conditions";
+import { type ConditionsRecord, type HazardKind, apparentWind, type PointOfSail } from "@route-comfort/sea-state";
 import { fmtKn, fmtKnVs, degToRad, knToMps, radToDeg } from "@route-comfort/kernel";
 import { calibrate, fmtHeel, HEEL_DISPLAY_MAX_RAD, heelPhrase, heelRad, type HeelCalibration } from "./heel";
-import type { HazardKind } from "./hazards";
 import type { HeelThresholds } from "./heelThresholds";
-import { apparentWind, type PointOfSail } from "./wind";
 
 /** The sail carried on a segment, as the sail plan works it out: the heel discomfort reads it. */
 export type SailBasis = "heel" | "downwind" | "motoring" | "unknown";

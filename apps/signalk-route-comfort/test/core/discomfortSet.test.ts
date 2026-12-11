@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, DISCOMFORT_SOURCE, discomfortSet } from "../../src/core/discomfortSet";
-import { LEVEL_RANK } from "../../src/core/discomfort";
-import type { ConditionsRecord } from "../../src/core/conditions";
+import { LEVEL_RANK, type ConditionsRecord } from "@route-comfort/sea-state";
 import type { SailAtSegment } from "../../src/core/sailPlan";
 import { MODERATE, resolveThresholds, type Thresholds } from "../../src/core/thresholds";
 import { type WaveKind, type WaveSystem, degToRad, knToMps, entered } from "@route-comfort/kernel";
-import { PS37_PROFILE, record, type RecordOverrides } from "../helpers/records";
+import { PS37_PROFILE, record, type RecordOverrides } from "@route-comfort/sea-state/test-support";
 import { sailFor } from "../helpers/sailRecords";
 
 /** Rated with the sail the default plan requires, as the pipeline does before smoothing. */

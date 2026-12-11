@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { SEA_MOTION_SOURCE, evaluateDiscomfort, resonanceLevel, type Discomfort, type SeaMotionKind } from "../../src/core/discomfort";
-import { SEASICK_SOURCE } from "../../src/core/seasickness";
-import type { ConditionsRecord } from "../../src/core/conditions";
-import { MODERATE, type Thresholds } from "../../src/core/thresholds";
+import { SEA_MOTION_SOURCE, evaluateDiscomfort, resonanceLevel, type Discomfort, type SeaMotionKind } from "../src/discomfort";
+import { SEASICK_SOURCE } from "../src/seasickness";
+import type { ConditionsRecord } from "../src/conditions";
+import { SEA_STATE_MODERATE as MODERATE, type SeaStateThresholds as Thresholds } from "../src/seaStateThresholds";
 import { type WaveKind, type WaveSystem, degToRad, entered } from "@route-comfort/kernel";
-import { PS37_PROFILE, record, type RecordOverrides } from "../helpers/records";
+import { PS37_PROFILE, record, type RecordOverrides } from "./support";
 
 const rate = (r: ConditionsRecord, t: Thresholds): ReturnType<typeof evaluateDiscomfort> => evaluateDiscomfort(r, t);
 

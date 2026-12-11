@@ -8,7 +8,7 @@ import {
   relativeWaveAngle,
   steepness,
   wavelengthM,
-} from "../../src/core/waves";
+} from "../src/waves";
 import { ANGLE_TOL_RAD, wrap2Pi, degToRad, knToMps } from "@route-comfort/kernel";
 
 const EPS = 0.1;

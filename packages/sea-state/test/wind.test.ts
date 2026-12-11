@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ANGLE_TOL_RAD, degToRad, radToDeg } from "@route-comfort/kernel";
-import { apparentWind, pointOfSail, POINT_OF_SAIL_LABEL } from "../../src/core/wind";
+import { apparentWind, pointOfSail, POINT_OF_SAIL_LABEL } from "../src/wind";
 
 describe("apparentWind", () => {
   it("computes AWS and AWA for a beam true wind", () => {

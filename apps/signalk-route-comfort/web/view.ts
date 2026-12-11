@@ -5,7 +5,7 @@
  */
 import { estimatedFields, type BoatFields, type BoatProfile } from "@route-comfort/boat";
 import { hasTiming } from "../src/core/departure";
-import type { Level } from "../src/core/discomfort";
+import { type Level, HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE, type Hazard, POINT_OF_SAIL_LABEL } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "../src/core/discomfortSet";
 import {
   fmtDeg,
@@ -20,7 +20,6 @@ import {
   mpsToKn,
   radToDeg,
 } from "@route-comfort/kernel";
-import { HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE, type Hazard } from "../src/core/hazards";
 import {
   FORECAST_GAPS,
   forecastCoverage,
@@ -34,7 +33,6 @@ import {
 } from "../src/core/report";
 import type { SegmentMode } from "@route-comfort/route-timing";
 import { heelPhrase } from "../src/core/heel";
-import { POINT_OF_SAIL_LABEL } from "../src/core/wind";
 import type { Assessment } from "../src/plugin/store";
 import { sentenceCase } from "./text";
 

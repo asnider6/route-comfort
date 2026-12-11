@@ -2,11 +2,9 @@
  * Heel discomfort: the heel the sail step carried puts on the boat, rated against the skipper's
  * tolerance, with the sail plan's reason. A pure function of the conditions record and the sail.
  */
-import type { ConditionsRecord } from "./conditions";
-import type { Discomfort, Level } from "./discomfort";
+import { type ConditionsRecord, type Discomfort, type Level, POINT_OF_SAIL_LABEL } from "@route-comfort/sea-state";
 import type { SailAtSegment } from "./sailPlan";
 import type { HeelThresholds } from "./heelThresholds";
-import { POINT_OF_SAIL_LABEL } from "./wind";
 
 export const HEEL_LABEL = "heel";
 

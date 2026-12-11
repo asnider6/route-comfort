@@ -3,13 +3,22 @@
  * description, per sailed option, plus the choice between tacks.
  */
 import type { BoatProfile } from "@route-comfort/boat";
-import type { SeakeepingBoat } from "./seakeepingBoat";
-import { buildConditions, type ConditionsRecord, type RecordInput } from "./conditions";
+import {
+  type SeakeepingBoat,
+  buildConditions,
+  type ConditionsRecord,
+  type RecordInput,
+  LEVEL_RANK,
+  byHazardOrder,
+  evaluateHazards,
+  HAZARD_LABEL,
+  SEVERITY_RANK,
+  SEVERITY_TITLE,
+  type Hazard,
+} from "@route-comfort/sea-state";
 import { describeOnBoard } from "./describe";
-import { LEVEL_RANK } from "./discomfort";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, discomfortSet, type DiscomfortKind, type DiscomfortSet } from "./discomfortSet";
 import { fmtKn, fmtM, type LatLon } from "@route-comfort/kernel";
-import { byHazardOrder, evaluateHazards, HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE, type Hazard } from "./hazards";
 import { heelDiscomfort } from "./heelDiscomfort";
 import { carriedSail, requiredSail, type SailAtSegment, type SailPlanConfig } from "./sailPlan";
 import type { SailFlag, ScheduleSegment } from "./sailSchedule";

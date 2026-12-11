@@ -21,6 +21,9 @@
       "path": "../../packages/open-meteo"
     },
     {
+      "path": "../../packages/sea-state"
+    },
+    {
       "path": "../../packages/route-timing"
     }
   ]

@@ -5,9 +5,8 @@
  */
 import { randomUUID } from "node:crypto";
 import { destinationPoint, initialBearingRad } from "@route-comfort/route-timing";
-import { LEVEL_RANK } from "../core/discomfort";
+import { LEVEL_RANK, HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL } from "../core/discomfortSet";
-import { HAZARD_LABEL, SEVERITY_RANK, SEVERITY_TITLE } from "../core/hazards";
 import { asSentence, hoursPhrase, type LatLon, M_PER_NM } from "@route-comfort/kernel";
 import { runsBy } from "../core/runs";
 import { forecastCoverage, segmentHazards, type ForecastGap, type SegmentReport } from "../core/report";

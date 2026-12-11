@@ -230,6 +230,9 @@ importers:
       '@route-comfort/route-timing':
         specifier: workspace:*
         version: link:../../packages/route-timing
+      '@route-comfort/sea-state':
+        specifier: workspace:*
+        version: link:../../packages/sea-state
       '@signalk/server-api':
         specifier: ^2.38.0
         version: 2.38.0
@@ -288,6 +291,12 @@ importers:
       '@types/suncalc':
         specifier: ^1.9.2
         version: 1.9.2
+
+  packages/sea-state:
+    dependencies:
+      '@route-comfort/kernel':
+        specifier: workspace:*
+        version: link:../kernel
 
 packages:
 

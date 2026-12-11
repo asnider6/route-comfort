@@ -2,12 +2,18 @@
  * The full discomfort set a segment is rated with: the sea's motion (seasickness, slamming, roll,
  * confused sea) and the heel the sail plan carries, in one fixed order.
  */
-import type { ConditionsRecord } from "./conditions";
-import { SEA_MOTION_LABEL, SEA_MOTION_SOURCE, evaluateDiscomfort, type Discomfort, type SeaMotionKind } from "./discomfort";
+import {
+  type ConditionsRecord,
+  SEA_MOTION_LABEL,
+  SEA_MOTION_SOURCE,
+  evaluateDiscomfort,
+  type Discomfort,
+  type SeaMotionKind,
+  type SeaStateThresholds,
+} from "@route-comfort/sea-state";
 import { HEEL_LABEL, HEEL_SOURCE, heelDiscomfort } from "./heelDiscomfort";
 import type { HeelThresholds } from "./heelThresholds";
 import type { SailAtSegment } from "./sailPlan";
-import type { SeaStateThresholds } from "./seaStateThresholds";
 
 export type DiscomfortKind = SeaMotionKind | "heel";
 

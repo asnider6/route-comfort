@@ -1,4 +1,4 @@
-import type { ConditionsRecord } from "../../src/core/conditions";
+import { type ConditionsRecord } from "@route-comfort/sea-state";
 import { defaultSailPlanConfig, requiredSail, type SailAtSegment } from "../../src/core/sailPlan";
 import { MODERATE, type Thresholds } from "../../src/core/thresholds";
 

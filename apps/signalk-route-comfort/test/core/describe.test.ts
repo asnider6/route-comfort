@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { ConditionsRecord } from "../../src/core/conditions";
+import { type ConditionsRecord, analyzeWave } from "@route-comfort/sea-state";
 import { describeOnBoard } from "../../src/core/describe";
 import { discomfortSet, type DiscomfortSet } from "../../src/core/discomfortSet";
 import { fmtKn, fmtS, type WaveKind, type WaveSystem, degToRad, knToMps } from "@route-comfort/kernel";
 import { fmtHeel } from "../../src/core/heel";
 import type { SailAtSegment } from "../../src/core/sailPlan";
 import { MODERATE } from "../../src/core/thresholds";
-import { analyzeWave } from "../../src/core/waves";
-import { record, type RecordOverrides } from "../helpers/records";
+import { record, type RecordOverrides } from "@route-comfort/sea-state/test-support";
 import { sailFor } from "../helpers/sailRecords";
 
 const wave = (heightM: number, periodS: number, fromDeg: number, kind: WaveKind = "primarySwell"): WaveSystem => ({

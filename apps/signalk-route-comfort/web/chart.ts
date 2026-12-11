@@ -2,9 +2,8 @@
  * The discomfort strip's geometry: one lane per discomfort kind, a cell per segment,
  * and a tick per hazard. Pure: no DOM, no Preact.
  */
-import type { Level } from "../src/core/discomfort";
+import { type Level, HAZARD_LABEL, type HazardSeverity } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS, DISCOMFORT_LABEL, type DiscomfortKind } from "../src/core/discomfortSet";
-import { HAZARD_LABEL, type HazardSeverity } from "../src/core/hazards";
 import { runsBy } from "../src/core/runs";
 import { isForecastGap, segmentHazards, type SegmentReport } from "../src/core/report";
 import { sentenceCase } from "./text";

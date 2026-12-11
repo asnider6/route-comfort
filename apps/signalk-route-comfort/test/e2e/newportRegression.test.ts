@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/assess";
 import type { BoatProfile } from "@route-comfort/boat";
-import { LEVEL_RANK } from "../../src/core/discomfort";
+import { LEVEL_RANK, apparentWind } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { heelRad } from "../../src/core/heel";
@@ -13,7 +13,6 @@ import { defaultSailPlanConfig, isHeelSailing } from "../../src/core/sailPlan";
 import { recordFor, segmentHazards } from "../../src/core/report";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { knToMps } from "@route-comfort/kernel";
-import { apparentWind } from "../../src/core/wind";
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { assessment } from "../helpers/assessment";
 import { PS37_CAT_B, PS37_PROFILE } from "../helpers/boatProfiles";

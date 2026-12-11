@@ -26,6 +26,12 @@
       "path": "packages/route-timing/tsconfig.test.json"
     },
     {
+      "path": "packages/sea-state"
+    },
+    {
+      "path": "packages/sea-state/tsconfig.test.json"
+    },
+    {
       "path": "apps/signalk-route-comfort"
     },
     {

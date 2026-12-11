@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seasickPct, verticalAccelRmsMps2, wfWeight } from "../../src/core/seasickness";
+import { seasickPct, verticalAccelRmsMps2, wfWeight } from "../src/seasickness";
 
 describe("wfWeight (ISO 2631-1 Wf, tabulated factors)", () => {
   it.each([

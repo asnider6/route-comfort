@@ -1,17 +1,9 @@
 import { describe, expect, it } from "vitest";
-import {
-  HAZARD_LABEL,
-  HAZARD_ORDER,
-  HAZARD_SOURCE,
-  SEVERITY_RANK,
-  evaluateHazards,
-  type Hazard,
-  type HazardKind,
-} from "../../src/core/hazards";
-import { celerityMps } from "../../src/core/waves";
+import { HAZARD_LABEL, HAZARD_ORDER, HAZARD_SOURCE, SEVERITY_RANK, evaluateHazards, type Hazard, type HazardKind } from "../src/hazards";
+import { celerityMps } from "../src/waves";
 import { entered, estimated, type WaveKind, type WaveSystem, degToRad, knToMps } from "@route-comfort/kernel";
-import { MODERATE } from "../../src/core/thresholds";
-import { PS37_CAT_B, PS37_PROFILE, record, type RecordOverrides } from "../helpers/records";
+import { SEA_STATE_MODERATE as MODERATE } from "../src/seaStateThresholds";
+import { PS37_CAT_B, PS37_PROFILE, record, type RecordOverrides } from "./support";
 
 const wave = (heightM: number, periodS: number, fromDeg: number, kind: WaveKind = "primarySwell"): WaveSystem => ({
   kind,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { beaufortForce } from "../../src/core/beaufort";
+import { beaufortForce } from "../src/beaufort";
 import { knToMps } from "@route-comfort/kernel";
 
 describe("beaufortForce", () => {

@@ -11,7 +11,7 @@ import { gunzip, gzip } from "node:zlib";
 import type { RouteAssessment } from "../core/assess";
 import type { BoatProfile } from "@route-comfort/boat";
 import type { DiscomfortKind } from "../core/discomfortSet";
-import type { HazardKind } from "../core/hazards";
+import { type HazardKind } from "@route-comfort/sea-state";
 import type { LatLon } from "@route-comfort/kernel";
 import type { Preset, Thresholds } from "../core/thresholds";
 import type { ForecastMeta } from "@route-comfort/open-meteo";

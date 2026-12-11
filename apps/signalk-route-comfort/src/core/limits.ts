@@ -3,8 +3,7 @@
  * Every row is within, over, or can't tell (forecast gaps); over beats can't tell. No score, no ranking.
  */
 import type { DepartureSummary, SegmentHazard } from "./departure";
-import { HAZARD_ORDER, type HazardSeverity, type HazardKind } from "./hazards";
-import { LEVEL_RANK, type Level } from "./discomfort";
+import { HAZARD_ORDER, type HazardSeverity, type HazardKind, LEVEL_RANK, type Level } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS, type DiscomfortKind } from "./discomfortSet";
 import { runsBy } from "./runs";
 import { forecastCoverage, GAP_TEXT, segmentHazards, type SegmentReport } from "./report";
