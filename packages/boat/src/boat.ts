@@ -77,6 +77,13 @@ export const capsizeScreening = (beamM: number, displacementKg: number): number 
 const LOA_MISSING =
   "Boat length overall (LOA) is not set: enter it in the plugin settings, pick your boat model, or set design.length.overall in Signal K";
 
+/** No source gives the boat's length: something the skipper fills in, unlike a setting that is out of range. */
+export type BoatLengthMissing = RangeError & { readonly name: "BoatLengthMissing" };
+
+export const isBoatLengthMissing = (e: unknown): e is BoatLengthMissing => e instanceof RangeError && e.name === "BoatLengthMissing";
+
+const boatLengthMissing = (): BoatLengthMissing => Object.assign(new RangeError(LOA_MISSING), { name: "BoatLengthMissing" as const });
+
 const SIGNAL_K_KEELS: Readonly<Record<string, KeelType>> = {
   centerboard: "lifting",
   daggerboard: "lifting",
@@ -166,7 +173,7 @@ const estimatedWord = (label: string, v: Valued<unknown>): string => (v.provenan
 
 export const resolveBoat = (sources: BoatSources, conflictFraction = 0.05): BoatProfile => {
   const loa = pick(sources, "loaM");
-  if (loa === null) throw new RangeError(LOA_MISSING);
+  if (loa === null) throw boatLengthMissing();
   const loaM: Valued<number> = { ...loa, value: requirePositive("loaM", loa.value) };
   const gmM = requirePositive("assumedGmM", sources.assumedGmM);
 

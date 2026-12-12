@@ -3,6 +3,7 @@ import {
   capsizeScreening,
   estimatedFields,
   imoRollPeriodS,
+  isBoatLengthMissing,
   mapSignalKKeel,
   resolveBoat,
   type BoatFields,
@@ -111,11 +112,23 @@ describe("resolveBoat from settings only", () => {
   });
 
   it("throws when LOA is missing everywhere", () => {
+    expect(() => resolveBoat(sources({ beamM: 3 }))).toThrow(RangeError);
     expect(() => resolveBoat(sources({ beamM: 3 }))).toThrow(
-      new RangeError(
-        "Boat length overall (LOA) is not set: enter it in the plugin settings, pick your boat model, or set design.length.overall in Signal K",
-      ),
+      "Boat length overall (LOA) is not set: enter it in the plugin settings, pick your boat model, or set design.length.overall in Signal K",
     );
+  });
+
+  it("marks the missing length so a caller can tell it from a broken setting", () => {
+    const missing = (() => {
+      try {
+        return resolveBoat(sources({ beamM: 3 }));
+      } catch (e) {
+        return e;
+      }
+    })();
+    expect(isBoatLengthMissing(missing)).toBe(true);
+    expect(isBoatLengthMissing(new RangeError("loaM must be greater than 0 (got 0)"))).toBe(false);
+    expect(isBoatLengthMissing("Boat length overall (LOA) is not set")).toBe(false);
   });
 
   it("rejects non-positive LOA and GM", () => {

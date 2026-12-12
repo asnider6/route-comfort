@@ -200,9 +200,9 @@ describe("createService.assess", () => {
     expect(e.message).toMatch(/^Setting boat\.fallbackSpeedKn /);
   });
 
-  it("500s a boat with no length, with the message that says how to give one", async () => {
+  it("409s a boat with no length, with the message that says how to give one", async () => {
     const e = await failure(setup({}, {}, withDefaults({})).service.assess({ routeId: "puget" }));
-    expect(e.status).toBe(500);
+    expect(e.status).toBe(409);
     expect(e.message).toMatch(/Boat length overall \(LOA\) is not set/);
   });
 
@@ -403,10 +403,10 @@ describe("createService.assess boat sources", () => {
     expect(calls).toBe(2);
   });
 
-  it("answers 500 with the LOA message when no source has a length", async () => {
+  it("answers 409 with the LOA message when no source has a length", async () => {
     const { service } = setup({}, {}, withDefaults({}));
     const e = await failure(service.assess({ routeId: "puget" }));
-    expect(e.status).toBe(500);
+    expect(e.status).toBe(409);
     expect(e.message).toMatch(/Boat length overall \(LOA\) is not set/);
   });
 });

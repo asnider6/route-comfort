@@ -172,11 +172,11 @@ describe("start", () => {
     expect(errors[0]).toContain("Boat length is not in the settings or the model; Signal K design.length is read when you assess.");
   });
 
-  it("answers 500 to an assessment when no source has a length", async () => {
+  it("answers 409 to an assessment when no source has a length", async () => {
     const { plugin, http } = setup();
     plugin.start({}, () => undefined);
     const res = await request(http).post("/assess").send({ routeId: ROUTE_ID });
-    expect(res.status).toBe(500);
+    expect(res.status).toBe(409);
     expect((res.body as { error: string }).error).toMatch(/Boat length overall \(LOA\) is not set/);
   });
 

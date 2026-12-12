@@ -1,5 +1,6 @@
 export {
   estimatedFields,
+  isBoatLengthMissing,
   mapSignalKKeel,
   resolveBoat,
   type BoatFields,

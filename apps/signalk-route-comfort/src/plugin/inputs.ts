@@ -6,6 +6,7 @@ import type { AssessConfig } from "../core/assess";
 import { type JoinRule, distanceM, isRouteError, routeFromHere, segmentRoute } from "@route-comfort/route-timing";
 import { resolveThresholds, type Preset } from "../core/thresholds";
 import type { LatLon } from "@route-comfort/kernel";
+import { isBoatLengthMissing } from "@route-comfort/boat";
 import type { ForecastMeta } from "@route-comfort/open-meteo";
 import type { Here } from "./here";
 import type { ServiceDeps } from "./service";
@@ -56,12 +57,15 @@ export function advisoryText(meta: ForecastMeta): string {
 
 export const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
-/** Run a step, answering any error it throws with this status and the error's message. */
-export const failingWith = async <T>(status: ServiceError["status"], step: () => T | Promise<T>): Promise<T> => {
+/** Run a step, answering any error it throws with this status (or the status chosen for that error) and the error's message. */
+export const failingWith = async <T>(
+  status: ServiceError["status"] | ((e: unknown) => ServiceError["status"]),
+  step: () => T | Promise<T>,
+): Promise<T> => {
   try {
     return await step();
   } catch (e) {
-    throw serviceError(status, errorMessage(e));
+    throw serviceError(typeof status === "function" ? status(e) : status, errorMessage(e));
   }
 };
 
@@ -82,7 +86,7 @@ const midpointsOf = (points: readonly LatLon[], maxLengthM: number): LatLon[] =>
   }
 };
 
-/** The assessment config for this request: settings, polar, boat, then the preset and overrides. 500 for broken settings, 400 for a bad tolerance. */
+/** The assessment config for this request: settings, polar, boat, then the preset and overrides. 500 for broken settings, 409 for a boat with no length, 400 for a bad tolerance. */
 export async function configFor(
   tolerance: AssessRequest["tolerance"],
   deps: Pick<ServiceDeps, "settings" | "polarText" | "boatSources">,
@@ -92,9 +96,12 @@ export async function configFor(
   readonly overrides: ReturnType<typeof overridesToSi>;
   readonly warnings: readonly string[];
 }> {
-  // Settings first: if they are broken it's the server's problem, not the request's.
+  // Settings first: if they are broken it's the server's problem, not the request's. A boat with no length is the skipper's to fill in.
   const settings = deps.settings();
-  const base = await failingWith(500, () => toAssessConfig(settings, deps.polarText(), deps.boatSources()));
+  const base = await failingWith(
+    (e) => (isBoatLengthMissing(e) ? 409 : 500),
+    () => toAssessConfig(settings, deps.polarText(), deps.boatSources()),
+  );
 
   const preset: unknown = tolerance?.preset ?? settings.tolerance.preset;
   if (typeof preset !== "string" || !PRESETS.includes(preset)) {
