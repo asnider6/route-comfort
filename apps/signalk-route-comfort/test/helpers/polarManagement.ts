@@ -1,30 +1,13 @@
 import { degToRad, knToMps } from "@route-comfort/kernel";
 import { fixturePolarText } from "@route-comfort/route-timing/test-support";
+import type { PropertyValue } from "@signalk/server-api";
 import { Polar } from "polar-math";
-
-interface PolarResult<T> {
-  readonly value: T | null;
-  readonly state: { readonly available: boolean; readonly reason?: string };
-}
-
-interface PolarHandle {
-  speedAt(query: { tws: number; twa: number }): PolarResult<number>;
-  targetsAt(query: { tws: number }): PolarResult<{
-    beat: { twa: number; speed: number } | null;
-    run: { twa: number; speed: number } | null;
-  }>;
-  describe():
-    { available: true; name: string | null; performanceFactor: number; twsAxis: readonly number[] } | { available: false; reason: string };
-}
-
-interface PolarServiceShape {
-  readonly apiVersion: 1;
-  readonly available: boolean;
-  activePolar(): PolarHandle;
-}
+import type { PolarHandle, PolarService } from "../../src/plugin/polarManagement";
 
 const POLAR_NAME = "Fixture polar";
 const SETTER = "signalk-polar-management";
+/** 2026-12-10T12:00:00Z, in milliseconds as the server records it. */
+const RECORDED_AT_MS = 1_796_904_000_000;
 
 const parseCsv = (csv: string): { twsKn: readonly number[]; twaDeg: readonly number[]; speedsKn: readonly (readonly number[])[] } => {
   const [header, ...rows] = csv
@@ -74,7 +57,7 @@ export function polarFormatFromCsv(csv: string): unknown {
 }
 
 /** A stand-in for the Polar Management in-process service, answering from the real polar-math. */
-export function fakePolarService(over: { performanceFactor?: number; available?: boolean } = {}): PolarServiceShape {
+export function fakePolarService(over: { performanceFactor?: number; available?: boolean } = {}): PolarService {
   const performanceFactor = over.performanceFactor ?? 1;
   const table = polarFormatFromCsv(fixturePolarText());
   const polar = Polar.fromTable(table);
@@ -88,8 +71,8 @@ export function fakePolarService(over: { performanceFactor?: number; available?:
 }
 
 /** One property-values entry, as the server records a value that a plugin published. */
-export function polarRecord(service: unknown, setter: string = SETTER): unknown {
-  return { timestamp: "2026-12-10T12:00:00.000Z", setter, name: "polarManagement", value: service };
+export function polarRecord(service: unknown, setter: string = SETTER): PropertyValue {
+  return { timestamp: RECORDED_AT_MS, setter, name: "polarManagement", value: service };
 }
 
 /** The history the server passes to a listener: an undefined default, then each record. */

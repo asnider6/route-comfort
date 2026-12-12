@@ -44,6 +44,7 @@ describe("the Polar Management stand-in", () => {
     const service = fakePolarService();
     const record = polarRecord(service);
     expect(record).toMatchObject({ setter: "signalk-polar-management", name: "polarManagement", value: service });
+    expect(typeof record.timestamp).toBe("number");
     expect(polarHistory(record)).toEqual([undefined, record]);
     expect(polarRecord(service, "other")).toMatchObject({ setter: "other" });
   });
