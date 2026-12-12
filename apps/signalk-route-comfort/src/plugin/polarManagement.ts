@@ -1,0 +1,132 @@
+import type { BoatSpeedModel } from "@route-comfort/route-timing";
+
+/*
+ * Polar Management's in-process service, as the server hands it to us through property values.
+ * The types are structural (method shapes), so the service is recognised by what it can do, not by where it came from.
+ * Every call is synchronous and answers in SI units (m/s, radians), with the owner's performance factor already applied.
+ */
+
+export interface PolarResult<T> {
+  readonly value: T | null;
+  readonly state: { readonly available: boolean; readonly reason?: string };
+}
+
+export interface PolarTarget {
+  readonly twa: number;
+  readonly speed: number;
+}
+
+export interface PolarHandle {
+  speedAt(query: { tws: number; twa: number }): PolarResult<number>;
+  targetsAt(query: { tws: number }): PolarResult<{ readonly beat: PolarTarget | null; readonly run: PolarTarget | null }>;
+  describe():
+    | { readonly available: true; readonly name: string | null; readonly performanceFactor: number; readonly twsAxis: readonly number[] }
+    | { readonly available: false; readonly reason: string };
+}
+
+export interface PolarService {
+  readonly apiVersion: 1;
+  readonly available: boolean;
+  activePolar(): PolarHandle;
+}
+
+export interface PolarInfo {
+  readonly name: string | null;
+  readonly provider: "Polar Management";
+  readonly performanceFactor: number;
+}
+
+export interface SpeedModelRead {
+  readonly model: BoatSpeedModel | null;
+  readonly polar: PolarInfo | null;
+  /** Why there is no model; empty when there is one. */
+  readonly warnings: readonly string[];
+  /** Reasons of the calls that failed since the read, distinct, in the order they first happened. */
+  failures(): readonly string[];
+}
+
+const SETTER = "signalk-polar-management";
+
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === "object" && value !== null;
+
+const isPolarService = (value: unknown): value is PolarService =>
+  isRecord(value) && value.apiVersion === 1 && value.available === true && typeof value.activePolar === "function";
+
+/**
+ * The service from the latest record Polar Management published, if it is running.
+ * The latest record wins even when it is a stop announcement, so a stopped provider never leaves an older service behind.
+ * The history starts with `undefined`, then holds each record in order.
+ */
+export function latestPolarService(history: readonly unknown[]): PolarService | undefined {
+  const latest = history.filter((entry) => isRecord(entry) && entry.setter === SETTER).at(-1);
+  const value = isRecord(latest) ? latest.value : undefined;
+  return isPolarService(value) ? value : undefined;
+}
+
+const fixedSpeed = (fallbackSpeedKn: number): string => `the boat sails at the fixed ${fallbackSpeedKn.toFixed(1)} kn`;
+
+const withoutPolar = (warning: string): SpeedModelRead => ({ model: null, polar: null, warnings: [warning], failures: () => [] });
+
+const noPolarWarning = (reason: string, fallbackSpeedKn: number): string =>
+  reason === "no_active_polar"
+    ? `No active polar in Polar Management: ${fixedSpeed(fallbackSpeedKn)}`
+    : `Polar Management cannot use its active polar (${reason}): ${fixedSpeed(fallbackSpeedKn)}`;
+
+/** What the timeline does when the polar gives no best-VMG point: no progress either way, so it motors rather than tacks. */
+const NO_TARGET = {
+  up: { angleRad: 0, boatSpeedMps: 0 },
+  down: { angleRad: Math.PI, boatSpeedMps: 0 },
+} as const;
+
+interface CallLog {
+  /** Distinct reasons of failed calls, in order. */
+  readonly failures: readonly string[];
+  /** The reason the most recent call failed with; undefined when it was answered. */
+  readonly last: string | undefined;
+}
+
+/**
+ * The boat speed model backed by Polar Management's active polar, and the provenance to show for it.
+ * Whether there is a polar at all is decided here, once. A call that fails later (the provider stopped, say) gives
+ * a speed of 0, so that segment motors with the reason in its note, and is collected in `failures()`.
+ *
+ * The service has no snapshots: a polar edited during an assessment can show in part of it.
+ */
+export function readSpeedModel(service: PolarService | undefined, fallbackSpeedKn: number): SpeedModelRead {
+  if (service === undefined) return withoutPolar(`Polar Management is not installed: ${fixedSpeed(fallbackSpeedKn)}`);
+  const handle = service.activePolar();
+  const described = handle.describe();
+  if (!described.available) return withoutPolar(noPolarWarning(described.reason, fallbackSpeedKn));
+
+  // The failure log is state with the lifetime of one assessment, filled in by calls the timeline makes while it runs.
+  // eslint-disable-next-line functional/no-let -- per-assessment lifetime state: the calls that failed since this read
+  let log: CallLog = { failures: [], last: undefined };
+
+  /** The value of an answered call; null (and a log entry) when the service could not answer. */
+  const answered = <T>(result: PolarResult<T>): T | null => {
+    const reason = result.state.available ? undefined : (result.state.reason ?? "unavailable");
+    log = {
+      failures: reason === undefined || log.failures.includes(reason) ? log.failures : [...log.failures, reason],
+      last: reason,
+    };
+    return reason === undefined ? result.value : null;
+  };
+
+  const model: BoatSpeedModel = {
+    speedAt: (twsMps, twaRad) => answered(handle.speedAt({ tws: twsMps, twa: twaRad })) ?? 0,
+    bestVmg: (twsMps, dir) => {
+      const targets = answered(handle.targetsAt({ tws: twsMps }));
+      const target = dir === "up" ? targets?.beat : targets?.run;
+      return target ? { angleRad: target.twa, boatSpeedMps: target.speed } : NO_TARGET[dir];
+    },
+    lightestTwsMps: described.twsAxis[0] ?? 0,
+    unavailableReason: () => log.last,
+  };
+
+  return {
+    model,
+    polar: { name: described.name, provider: "Polar Management", performanceFactor: described.performanceFactor },
+    warnings: [],
+    failures: () => log.failures,
+  };
+}
