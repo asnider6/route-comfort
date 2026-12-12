@@ -363,6 +363,18 @@ describe("estimatesBanner", () => {
     );
   });
 
+  it("names the picked model when it lacks the figures, instead of asking for a model", () => {
+    const boat = resolveBoat({
+      settings: {},
+      signalK: {},
+      model: { name: "Catalina 34", fields: { loaM: 10.4, lwlM: 8.8, beamM: 3.4, draftM: 1.7, displacementKg: 5900 } },
+      assumedGmM: 1,
+    });
+    expect(estimatesBanner(assessment({ boat }))).toBe(
+      'Using estimates for: design category, roll period. The boat model "Catalina 34" does not list them: enter them in the plugin settings or set them in Signal K to replace them.',
+    );
+  });
+
   it("is null for a fully entered boat", () => {
     const full = resolveBoat({
       settings: { loaM: 11.25, lwlM: 8.46, beamM: 3.3, draftM: 1.68, displacementKg: 7257, designCategory: "B", rollPeriodS: 3.4 },

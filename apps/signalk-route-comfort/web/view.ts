@@ -416,12 +416,22 @@ export const boatSourcesLines = (a: Readonly<Assessment>): readonly string[] => 
   ...a.boat.conflicts.map((c) => `${labelOf(c.field)}: ${c.values.map((v) => `${v.source} ${fmtField(c.field, v.value)}`).join(", ")}`),
 ];
 
+/** The boat model any figure came from, if one is picked. */
+const pickedModel = (b: BoatProfile): string | undefined =>
+  Object.values(fieldValues(b))
+    .flatMap((v) => (v !== null && v.provenance.kind === "model" ? [v.provenance.model] : []))
+    .at(0);
+
+/** What to do about estimated figures: the picked model does not list them, or no model is picked. */
+const estimatesAdvice = (model: string | undefined): string =>
+  model === undefined
+    ? "Enter them in the plugin settings, set them in Signal K, or pick your boat model to replace them."
+    : `The boat model "${model}" does not list them: enter them in the plugin settings or set them in Signal K to replace them.`;
+
 /** The estimated figures and what to do about them; null when the boat is fully known. */
 export function estimatesBanner(a: Readonly<Assessment>): string | null {
   const fields = estimatedFields(a.boat);
-  return fields.length === 0
-    ? null
-    : `Using estimates for: ${fields.join(", ")}. Enter them in the plugin settings, set them in Signal K, or pick your boat model to replace them.`;
+  return fields.length === 0 ? null : `Using estimates for: ${fields.join(", ")}. ${estimatesAdvice(pickedModel(a.boat))}`;
 }
 
 const line = (group: WorkingLine["group"], label: string, value: string, provenance: string): WorkingLine => ({
