@@ -103,6 +103,8 @@ function planSegment(segment: Segment, c: PointConditions, params: SailingParams
   const tooSlow = (speedMps: number): boolean => !(speedMps > 0) || speedMps < params.minSailSpeedMps;
   /** Say "light wind" only when the wind is below the polar's lightest column; otherwise give the polar's numbers. */
   const slowNote = (speedMps: number, twaRad: number): string => {
+    const reason = speedModel.unavailableReason?.();
+    if (reason !== undefined) return `${reason}: motoring at ${fixed} assumed`;
     return twsMps < speedModel.lightestTwsMps
       ? `Light wind (${kn(twsMps)}): motoring at ${fixed} assumed`
       : `Polar gives ${kn(speedMps)} at ${Math.round(Math.abs(radToDeg(twaRad)))}° TWA in ${kn(twsMps)}: motoring at ${fixed} assumed`;

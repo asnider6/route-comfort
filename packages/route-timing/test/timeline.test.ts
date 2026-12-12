@@ -235,3 +235,25 @@ describe("buildTimeline: notes tell the truth", () => {
     expect(s?.notes.join(" ")).toMatch(/Polar gives 0\.0 kn at 30° TWA in 15\.0 kn: motoring at 5\.0 kn assumed/);
   });
 });
+
+describe("buildTimeline: a speed model that failed", () => {
+  const failed = {
+    speedAt: () => 0,
+    bestVmg: (_tws: number, dir: "up" | "down") => ({ angleRad: dir === "up" ? 0 : Math.PI, boatSpeedMps: 0 }),
+    lightestTwsMps: 0,
+  };
+
+  it("gives the model's reason before the motoring assumption", () => {
+    const speedModel = { ...failed, unavailableReason: () => "provider_stopped" };
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), { ...params, speedModel });
+    expect(s?.mode).toBe("motoring");
+    expect(s?.alongLegSpeedMps).toBe(params.fallbackSpeedMps);
+    expect(s?.notes[0]).toContain("provider_stopped");
+    expect(s?.notes[0]).toContain("motoring at 5.0 kn assumed");
+  });
+
+  it("keeps the polar wording when the model gives no reason", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), { ...params, speedModel: failed });
+    expect(s?.notes[0]).toMatch(/^Polar gives 0\.0 kn/);
+  });
+});
