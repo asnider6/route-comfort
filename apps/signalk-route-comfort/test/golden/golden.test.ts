@@ -46,6 +46,18 @@ const SETTINGS = {
   },
 };
 
+/** The same boat, timed with the fixture polar. */
+const POLAR_SETTINGS = {
+  boat: { ...SETTINGS.boat, polarPath: join(__dirname, "../../../../packages/route-timing/test/fixtures/polars/test.csv") },
+};
+
+/** The polar's path is a machine path: it stays out of the recording. */
+const withoutPolarPath = (body: unknown): unknown => {
+  const b = body as { assessment: { inputs: { boat: Record<string, unknown> } } };
+  const { polarPath: _polarPath, ...boat } = b.assessment.inputs.boat;
+  return { ...b, assessment: { ...b.assessment, inputs: { ...b.assessment.inputs, boat } } };
+};
+
 interface Written {
   readonly type: string;
   readonly id: string;
@@ -134,6 +146,14 @@ describe("golden outputs", () => {
 
   it("assess-newport", async () => {
     matchBaseline("assess-newport", await post(setup().http, "/assess", { routeId: NEWPORT }));
+  });
+
+  it("assess-puget-polar", async () => {
+    matchBaseline("assess-puget-polar", withoutPolarPath(await post(setup(POLAR_SETTINGS).http, "/assess", { routeId: PUGET })));
+  });
+
+  it("assess-newport-polar", async () => {
+    matchBaseline("assess-newport-polar", withoutPolarPath(await post(setup(POLAR_SETTINGS).http, "/assess", { routeId: NEWPORT })));
   });
 
   it("assess-puget-conservative", async () => {
