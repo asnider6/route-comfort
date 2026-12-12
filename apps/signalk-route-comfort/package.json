@@ -45,6 +45,7 @@
     "@types/supertest": "^7.2.1",
     "express": "^4.22.3",
     "happy-dom": "^21.0.4",
+    "polar-math": "1.2.0",
     "preact": "^11.2.0",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15"
