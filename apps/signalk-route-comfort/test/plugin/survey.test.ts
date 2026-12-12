@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { LatLon } from "@route-comfort/kernel";
 import type { Here } from "../../src/plugin/here";
 import { createService, isServiceError, type ServiceDeps, type ServiceError } from "../../src/plugin/service";
-import { withDefaults } from "../../src/plugin/settings";
+import { withDefaults, type PluginSettings } from "../../src/plugin/settings";
 import { createStore } from "../../src/plugin/store";
 import { MAX_SURVEY_SEGMENT_DEPARTURES, type SurveyCell } from "../../src/plugin/survey";
 import { segmentMaxLengthM } from "@route-comfort/route-timing";
@@ -18,6 +18,13 @@ const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {
   puget: { name: "Shilshole to Neah Bay", points: PUGET },
   strait: { name: "The strait", points: PUGET.slice(-3) },
   sound: { name: "The sound", points: PUGET.slice(0, 3) },
+  baltic: {
+    name: "Across the world",
+    points: [
+      { lat: 55, lon: 15 },
+      { lat: 55.2, lon: 15.2 },
+    ],
+  },
 };
 const SETTINGS = withDefaults({ boat: { loaM: 11.25 } });
 const POLAR = fixturePolarText();
@@ -119,7 +126,9 @@ describe("createService.survey", () => {
   it("a route the boat is past the end of is an error cell", async () => {
     const last = PUGET[PUGET.length - 1] as LatLon;
     const here = (): Promise<Here> => Promise.resolve({ ...HERE, position: last });
-    const survey = await setup({ here }).service.survey({ routeIds: ["strait", "puget"], from: "here" });
+    // The active route's next point is mid-route, so the join is well over the default limit from the boat.
+    const settings = (): PluginSettings => withDefaults({ boat: { loaM: 11.25 }, maxJoinNm: 500 });
+    const survey = await setup({ here, settings }).service.survey({ routeIds: ["strait", "puget"], from: "here" });
     expect(survey.cells[0]).toMatchObject({ routeId: "strait", error: "Already at the end of the route" });
     expect(summaryOf(survey.cells[1])).toBeDefined();
   });
@@ -182,6 +191,16 @@ describe("createService.survey", () => {
     const e = await failure(setup({ here }).service.survey({ routeIds: ["puget"], from: "here" }));
     expect(e.status).toBe(409);
     expect(e.message).toBe("No position from the boat");
+  });
+
+  it("a route the boat is too far from is an error cell, not a failed survey", async () => {
+    const survey = await setup().service.survey({ routeIds: ["baltic", "puget"], from: "here" });
+    const [far] = survey.cells;
+    expect(far).toMatchObject({ routeId: "baltic" });
+    expect(far !== undefined && "error" in far ? far.error : "").toMatch(
+      /^The boat is \d+ nm from the point where it would join the route/,
+    );
+    expect(summaryOf(survey.cells[1])).toBeDefined();
   });
 
   it("runs one at a time with assessments", async () => {

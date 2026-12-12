@@ -7,7 +7,7 @@ import { assessRoute } from "../core/assess";
 import { DISCOMFORT_SOURCE } from "../core/discomfortSet";
 import type { JoinRule } from "@route-comfort/route-timing";
 import { HAZARD_SOURCE } from "@route-comfort/sea-state";
-import type { LatLon } from "@route-comfort/kernel";
+import { nmToM, type LatLon } from "@route-comfort/kernel";
 import type { SeaStateSource } from "@route-comfort/open-meteo";
 import type { FreeboardWriter } from "./freeboard";
 import type { Here } from "./here";
@@ -192,6 +192,7 @@ export function createService(deps: ServiceDeps): AssessmentService {
       found.points,
       start === undefined ? undefined : { position: start.position, rule: start.rule },
       config.segmentMaxLengthM,
+      nmToM(settings.maxJoinNm),
     );
 
     const grid = await failingWith(502, () =>

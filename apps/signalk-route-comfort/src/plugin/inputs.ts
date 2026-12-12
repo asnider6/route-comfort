@@ -5,7 +5,7 @@
 import type { AssessConfig } from "../core/assess";
 import { type JoinRule, distanceM, isRouteError, routeFromHere, segmentRoute } from "@route-comfort/route-timing";
 import { resolveThresholds, type Preset } from "../core/thresholds";
-import type { LatLon } from "@route-comfort/kernel";
+import { M_PER_NM, type LatLon } from "@route-comfort/kernel";
 import { isBoatLengthMissing } from "@route-comfort/boat";
 import type { ForecastMeta } from "@route-comfort/open-meteo";
 import type { Here } from "./here";
@@ -128,11 +128,23 @@ export const joinRuleFor = (here: Here, routeId: string): JoinRule => {
     : { kind: "nearest" };
 };
 
+/** A boat far from the route would be timed along a straight connector that is nonsense: 409, so the skipper can pick another route or move. */
+const refuseFarJoin = (position: LatLon, joinPoint: LatLon | undefined, maxJoinM: number): void => {
+  const distM = joinPoint === undefined ? 0 : distanceM(position, joinPoint);
+  if (distM > maxJoinM) {
+    throw serviceError(
+      409,
+      `The boat is ${Math.round(distM / M_PER_NM)} nm from the point where it would join the route; the limit is ${Number((maxJoinM / M_PER_NM).toFixed(1))} nm (setting maxJoinNm)`,
+    );
+  }
+};
+
 /** The points to assess, from the route's first point or joined from a position. A route the segmenter rejects, at its end, or over MAX_SEGMENTS throws a 400 with today's messages. */
 export function pointsToAssess(
   points: readonly LatLon[],
   start: { readonly position: LatLon; readonly rule: JoinRule } | undefined,
   segmentMaxLengthM: number,
+  maxJoinM: number,
 ): {
   readonly points: LatLon[];
   readonly mids: LatLon[];
@@ -145,6 +157,7 @@ export function pointsToAssess(
       throw serviceError(400, errorMessage(e));
     }
   })();
+  if (start !== undefined && joined !== undefined) refuseFarJoin(start.position, points[joined.join.routePointIndex], maxJoinM);
   const route = joined === undefined ? [...points] : [...joined.points];
   const count = segmentCount(route, segmentMaxLengthM);
   if (count > MAX_SEGMENTS) {

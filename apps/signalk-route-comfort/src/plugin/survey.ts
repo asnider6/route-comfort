@@ -4,7 +4,7 @@
  */
 import { routeSummaries } from "../core/assess";
 import { withTimeDifferences, type DepartureSummary } from "../core/departure";
-import type { LatLon } from "@route-comfort/kernel";
+import { nmToM, type LatLon } from "@route-comfort/kernel";
 import type { ForecastMeta } from "@route-comfort/open-meteo";
 import {
   advisoryText,
@@ -116,7 +116,7 @@ export async function runSurvey(req: SurveyRequest, deps: ServiceDeps): Promise<
       if (found === undefined) return { routeId, routeName: null, error: `No route "${routeId}"` };
       try {
         const rule = here !== undefined && position !== null ? { position, rule: joinRuleFor(here, routeId) } : undefined;
-        const { points, mids, join } = pointsToAssess(found.points, rule, config.segmentMaxLengthM);
+        const { points, mids, join } = pointsToAssess(found.points, rule, config.segmentMaxLengthM, nmToM(settings.maxJoinNm));
         const start =
           position !== null && join !== undefined
             ? { position, departure: isoOf(nowMs), routePointIndex: join.routePointIndex, reverse: join.reverse }

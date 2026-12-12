@@ -125,6 +125,7 @@ describe("toAssessConfig", () => {
     ["segmentMaxNm", { segmentMaxNm: Number.NaN }],
     ["segmentMaxMinutes", { segmentMaxMinutes: 0 }],
     ["maxPassageHours", { maxPassageHours: 0 }],
+    ["maxJoinNm", { maxJoinNm: 0 }],
     ["cacheMinutes", { cacheMinutes: -5 }],
     ["departureOffsetsHours", { departureOffsetsHours: [0, -6] }],
     ["departureOffsetsHours", { departureOffsetsHours: Array.from({ length: 13 }, (_, i) => i) }],

@@ -155,6 +155,8 @@ export interface PluginSettings {
   segmentMaxMinutes: number;
   departureOffsetsHours: number[];
   maxPassageHours: number;
+  /** From here refuses a boat farther than this from the point where it would join the route. */
+  maxJoinNm: number;
   cacheMinutes: number;
   /** Open-Meteo forecast model for wind. */
   windModel: string;
@@ -173,6 +175,7 @@ export const DEFAULT_SETTINGS: Readonly<PluginSettings> = Object.freeze({
   segmentMaxMinutes: 60,
   departureOffsetsHours: [0, 6, 12, 24],
   maxPassageHours: 72,
+  maxJoinNm: 50,
   cacheMinutes: 60,
   windModel: DEFAULT_WIND_MODEL,
   writeFreeboard: false,
@@ -283,6 +286,7 @@ export function validateSettings(s: PluginSettings): void {
   check("segmentMaxNm", s.segmentMaxNm, (v) => v >= MIN_SEGMENT_NM, `at least ${MIN_SEGMENT_NM}`);
   check("segmentMaxMinutes", s.segmentMaxMinutes, positive, "greater than 0");
   check("maxPassageHours", s.maxPassageHours, positive, "greater than 0");
+  check("maxJoinNm", s.maxJoinNm, positive, "greater than 0");
   check("cacheMinutes", s.cacheMinutes, nonNegative, "0 or more");
   const offsets: unknown = s.departureOffsetsHours;
   if (!Array.isArray(offsets) || offsets.length === 0 || offsets.length > MAX_DEPARTURES) {
@@ -631,6 +635,10 @@ export const settingsSchema = (modelNames: readonly string[]) => ({
       default: [...DEFAULT_SETTINGS.departureOffsetsHours],
     },
     maxPassageHours: num("Longest passage (hours)", { default: DEFAULT_SETTINGS.maxPassageHours, exclusiveMinimum: 0 }),
+    maxJoinNm: num("Furthest the boat may be from the route for From here (nm)", {
+      default: DEFAULT_SETTINGS.maxJoinNm,
+      exclusiveMinimum: 0,
+    }),
     cacheMinutes: num("Keep forecasts for (minutes)", { default: DEFAULT_SETTINGS.cacheMinutes, minimum: 0 }),
     windModel: {
       type: "string",

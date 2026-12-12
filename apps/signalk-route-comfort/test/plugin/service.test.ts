@@ -472,6 +472,33 @@ describe("createService.assess from here", () => {
     expect(e.message).toBe("No position from the boat");
   });
 
+  it("409s a boat too far from the route to join it, before fetching a forecast", async () => {
+    const baltic: LatLon = { lat: 55, lon: 15 };
+    const e = await failure(
+      setup({ here: () => Promise.resolve({ ...HERE, position: baltic }) }, { status: 503 }).service.assess({ from: "here" }),
+    );
+    expect(e.status).toBe(409);
+    expect(e.message).toMatch(
+      /^The boat is \d+ nm from the point where it would join the route; the limit is 50 nm \(setting maxJoinNm\)$/,
+    );
+  });
+
+  it("joins a boat just inside the limit and refuses one just outside, using the configured limit", async () => {
+    const far: LatLon = { lat: (PUGET[2]?.lat ?? 0) + 0.5, lon: PUGET[2]?.lon ?? 0 };
+    const at = (maxJoinNm: number) =>
+      setup(
+        { here: () => Promise.resolve({ ...HERE, position: far }) },
+        {},
+        withDefaults({ boat: { loaM: 11.25 }, maxJoinNm }),
+      ).service.assess({
+        from: "here",
+      });
+    expect((await at(40)).inputs.from?.position).toEqual(far);
+    const e = await failure(at(20));
+    expect(e.status).toBe(409);
+    expect(e.message).toMatch(/the limit is 20 nm/);
+  });
+
   it("no active route and no route id is a 409", async () => {
     const e = await failure(setup({ here: () => Promise.resolve({ ...HERE, activeRoute: null }) }).service.assess({ from: "here" }));
     expect(e.status).toBe(409);
