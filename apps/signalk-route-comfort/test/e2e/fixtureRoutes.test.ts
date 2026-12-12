@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { assessRoute, type AssessConfig, type RouteAssessment } from "../../src/core/assess";
-import { parsePolar, segmentMaxLengthM, segmentRoute } from "@route-comfort/route-timing";
+import { parsePolar, polarSpeedModel, segmentMaxLengthM, segmentRoute } from "@route-comfort/route-timing";
 import { defaultSailPlanConfig } from "@route-comfort/sail-plan";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { resolveThresholds } from "../../src/core/thresholds";
@@ -18,7 +18,7 @@ import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/
 const config: AssessConfig = {
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    polar: parsePolar(fixturePolarText()),
+    speedModel: polarSpeedModel(parsePolar(fixturePolarText())),
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

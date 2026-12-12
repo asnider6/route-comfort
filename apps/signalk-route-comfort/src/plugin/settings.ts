@@ -11,7 +11,7 @@ import {
   type KeelType,
   type SourceConflict,
 } from "@route-comfort/boat";
-import { type Polar, parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
+import { type Polar, parsePolar, polarSpeedModel, segmentMaxLengthM } from "@route-comfort/route-timing";
 import {
   calibrate,
   DEFAULT_DOWNWIND_REEF_TWS_KN,
@@ -445,7 +445,7 @@ export function toAssessConfig(
   const config: AssessConfig = {
     segmentMaxLengthM: segmentMaxLengthM(s.segmentMaxNm, s.boat.fallbackSpeedKn, s.segmentMaxMinutes),
     sailing: {
-      polar,
+      speedModel: polar === null ? null : polarSpeedModel(polar),
       fallbackSpeedMps: knToMps(s.boat.fallbackSpeedKn),
       minSailSpeedMps: knToMps(s.boat.minSailSpeedKn),
     },

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { bestVmg, parsePolar, speedAt } from "../src/polar";
+import { bestVmg, parsePolar, polarSpeedModel, speedAt } from "../src/polar";
 import { degToRad, knToMps, mpsToKn, radToDeg } from "@route-comfort/kernel";
 
 const text = readFileSync(join(__dirname, "./fixtures/polars/test.csv"), "utf8");
@@ -112,5 +112,27 @@ describe("bestVmg", () => {
     expect(radToDeg(down.angleRad)).toBeCloseTo(163, 9);
     expect(mpsToKn(down.vmgMps)).toBeCloseTo(5.41, 2);
     expect(down.vmgMps).toBeGreaterThan(0);
+  });
+});
+
+describe("polarSpeedModel", () => {
+  const model = polarSpeedModel(polar);
+
+  it.each([
+    [10, 90],
+    [10, -90],
+    [4, 60],
+    [20, 135],
+  ])("gives the polar's speed at %i kn TWS and %i° TWA", (twsKn, twaDeg) => {
+    expect(model.speedAt(knToMps(twsKn), degToRad(twaDeg))).toBe(speedAt(polar, knToMps(twsKn), degToRad(twaDeg)));
+  });
+
+  it.each(["up", "down"] as const)("gives the polar's best %s angle and boat speed, and nothing else", (dir) => {
+    const best = bestVmg(polar, knToMps(10), dir);
+    expect(model.bestVmg(knToMps(10), dir)).toEqual({ angleRad: best.angleRad, boatSpeedMps: best.boatSpeedMps });
+  });
+
+  it("reports the polar's lightest wind", () => {
+    expect(model.lightestTwsMps).toBe(polar.twsMps[0]);
   });
 });

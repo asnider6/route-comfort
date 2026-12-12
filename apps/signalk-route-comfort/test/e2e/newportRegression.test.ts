@@ -7,7 +7,7 @@ import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/a
 import type { BoatProfile } from "@route-comfort/boat";
 import { LEVEL_RANK, apparentWind } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
-import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
+import { parsePolar, polarSpeedModel, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { heelRad, defaultSailPlanConfig, isHeelSailing } from "@route-comfort/sail-plan";
 import { recordFor, segmentHazards } from "../../src/core/report";
 import { resolveThresholds } from "../../src/core/thresholds";
@@ -24,7 +24,7 @@ const fixture = loadRunFixture();
 const configFor = (boat: BoatProfile): AssessConfig => ({
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    polar: parsePolar(fixturePolarText()),
+    speedModel: polarSpeedModel(parsePolar(fixturePolarText())),
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

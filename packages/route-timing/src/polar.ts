@@ -3,6 +3,7 @@
  * a header row of TWS values (kn), then one row per TWA (degrees) with boat speeds (kn).
  */
 import { wrapPi, degToRad, knToMps, radToDeg } from "@route-comfort/kernel";
+import type { BoatSpeedModel } from "./speedModel";
 
 export interface Polar {
   /** Strictly increasing. */
@@ -173,3 +174,13 @@ export function bestVmg(polar: Polar, twsMps: number, dir: "up" | "down"): VmgRe
     return { angleRad, boatSpeedMps, vmgMps: sign * boatSpeedMps * Math.cos(angleRad) };
   }).reduce((best, candidate) => (candidate.vmgMps > best.vmgMps ? candidate : best), none);
 }
+
+/** The polar table as the speed model the timeline reads. */
+export const polarSpeedModel = (polar: Polar): BoatSpeedModel => ({
+  speedAt: (twsMps, twaRad) => speedAt(polar, twsMps, twaRad),
+  bestVmg: (twsMps, dir) => {
+    const { angleRad, boatSpeedMps } = bestVmg(polar, twsMps, dir);
+    return { angleRad, boatSpeedMps };
+  },
+  lightestTwsMps: polar.twsMps[0] ?? 0,
+});

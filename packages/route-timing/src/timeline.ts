@@ -13,13 +13,13 @@ import {
   mpsToKn,
   radToDeg,
 } from "@route-comfort/kernel";
-import { bestVmg, speedAt, type Polar } from "./polar";
+import type { BoatSpeedModel } from "./speedModel";
 import type { Segment } from "./segment";
 
 export type { SailedOption, SegmentMode };
 
 export interface SailingParams {
-  polar: Polar | null;
+  speedModel: BoatSpeedModel | null;
   fallbackSpeedMps: number;
   minSailSpeedMps: number;
 }
@@ -96,21 +96,20 @@ function planSegment(segment: Segment, c: PointConditions, params: SailingParams
     return motoring(bearing, 0, params, `No wind data: motoring at ${fixed} assumed`);
   }
   const twa = wrapPi(twdRad - bearing);
-  const polar = params.polar;
-  if (polar === null) return motoring(bearing, twa, params, `No polar: fixed ${fixed}`);
+  const speedModel = params.speedModel;
+  if (speedModel === null) return motoring(bearing, twa, params, `No polar: fixed ${fixed}`);
 
   /** Too slow to sail: a zero speed always motors, whatever minSailSpeedMps says, so no ETA is infinite. */
   const tooSlow = (speedMps: number): boolean => !(speedMps > 0) || speedMps < params.minSailSpeedMps;
   /** Say "light wind" only when the wind is below the polar's lightest column; otherwise give the polar's numbers. */
   const slowNote = (speedMps: number, twaRad: number): string => {
-    const lightest = polar.twsMps[0] ?? 0;
-    return twsMps < lightest
+    return twsMps < speedModel.lightestTwsMps
       ? `Light wind (${kn(twsMps)}): motoring at ${fixed} assumed`
       : `Polar gives ${kn(speedMps)} at ${Math.round(Math.abs(radToDeg(twaRad)))}° TWA in ${kn(twsMps)}: motoring at ${fixed} assumed`;
   };
   const twaAbs = Math.abs(twa);
-  const up = bestVmg(polar, twsMps, "up");
-  const down = bestVmg(polar, twsMps, "down");
+  const up = speedModel.bestVmg(twsMps, "up");
+  const down = speedModel.bestVmg(twsMps, "down");
 
   if (twaAbs < up.angleRad || twaAbs > down.angleRad) {
     const mode = twaAbs < up.angleRad ? "tacking" : "gybing";
@@ -137,7 +136,7 @@ function planSegment(segment: Segment, c: PointConditions, params: SailingParams
     return sailed;
   }
 
-  const speed = speedAt(polar, twsMps, twa);
+  const speed = speedModel.speedAt(twsMps, twa);
   if (tooSlow(speed)) return motoring(bearing, twa, params, slowNote(speed, twa));
   return {
     mode: "direct",

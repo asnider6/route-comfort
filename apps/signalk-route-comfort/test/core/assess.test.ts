@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/assess";
-import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
+import { parsePolar, polarSpeedModel, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { recordFor, scheduleSegments, withCarriedSail } from "../../src/core/report";
 import { sailSchedule, defaultSailPlanConfig, requiredSail, type SailAtSegment } from "@route-comfort/sail-plan";
@@ -17,7 +17,7 @@ const departures = [0, 3, 6, 9].map((h) => T0 + h * HOUR);
 const config: AssessConfig = {
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    polar: parsePolar(fixturePolarText()),
+    speedModel: polarSpeedModel(parsePolar(fixturePolarText())),
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

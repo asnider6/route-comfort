@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { assessRoute, type AssessConfig } from "../../src/core/assess";
-import { parsePolar, segmentMaxLengthM } from "@route-comfort/route-timing";
+import { parsePolar, polarSpeedModel, segmentMaxLengthM } from "@route-comfort/route-timing";
 import { defaultSailPlanConfig } from "@route-comfort/sail-plan";
 import { isForecastGap } from "../../src/core/report";
 import { resolveThresholds } from "../../src/core/thresholds";
@@ -16,7 +16,7 @@ const T0 = Date.UTC(2026, 11, 3, 16);
 const config: AssessConfig = {
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    polar: parsePolar(fixturePolarText()),
+    speedModel: polarSpeedModel(parsePolar(fixturePolarText())),
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

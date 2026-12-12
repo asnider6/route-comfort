@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MODERATE, resolveThresholds } from "../../src/core/thresholds";
 import { degToRad, knToMps, nmToM } from "@route-comfort/kernel";
 import { DEFAULT_SAIL_STEPS } from "@route-comfort/sail-plan";
+import { parsePolar, polarSpeedModel } from "@route-comfort/route-timing";
 import { DEFAULT_SETTINGS, overridesToSi, settingsSchema, toAssessConfig, withDefaults } from "../../src/plugin/settings";
 
 const POLAR = "twa/tws;6;10\n45;4.5;5.8\n90;5.6;6.9\n150;4.9;6.5\n";
@@ -15,7 +16,7 @@ describe("toAssessConfig", () => {
     expect(config.thresholds).toEqual(MODERATE);
     // min(5 nm, 5 kn × 60 min) = 5 nm.
     expect(config.segmentMaxLengthM).toBeCloseTo(nmToM(5), 6);
-    expect(config.sailing).toMatchObject({ polar: null, fallbackSpeedMps: knToMps(5), minSailSpeedMps: knToMps(3) });
+    expect(config.sailing).toMatchObject({ speedModel: null, fallbackSpeedMps: knToMps(5), minSailSpeedMps: knToMps(3) });
     expect(config.boat.loaM).toEqual({ value: 11.25, provenance: { kind: "entered" } });
     expect(config.boat.rollPeriodS.provenance.kind).toBe("estimated");
     expect(warnings).toEqual([]);
@@ -85,13 +86,15 @@ describe("toAssessConfig", () => {
 
   it("parses a polar", () => {
     const { config, warnings } = toAssessConfig(WITH_LOA, POLAR, NO_SOURCES);
-    expect(config.sailing.polar?.twaRad).toHaveLength(3);
+    expect(config.sailing.speedModel?.speedAt(knToMps(10), degToRad(90))).toBe(
+      polarSpeedModel(parsePolar(POLAR)).speedAt(knToMps(10), degToRad(90)),
+    );
     expect(warnings).toEqual([]);
   });
 
   it("falls back to the fixed speed with a warning naming the error when the polar is bad", () => {
     const { config, warnings } = toAssessConfig(WITH_LOA, "not a polar", NO_SOURCES);
-    expect(config.sailing.polar).toBeNull();
+    expect(config.sailing.speedModel).toBeNull();
     expect(warnings).toHaveLength(1);
     expect(warnings[0]).toMatch(/^Polar file could not be used: .+\. Using the fallback speed of 5 kn\.$/);
   });
