@@ -148,6 +148,13 @@ export interface PluginSettings {
       holdReefsUntilDaylight: boolean;
     };
   };
+  /** How tidal-current predictions are used when the tidal-currents plugin is running. */
+  currents: {
+    /** A current station farther than this from a leg's midpoint is not used for that leg. */
+    maxStationDistanceNm: number;
+    /** The lowest speed made good along a leg once a foul current is applied. */
+    minHeadwayKn: number;
+  };
   tolerance: { preset: Preset; overrides?: Partial<UserThresholds> };
   segmentMaxNm: number;
   segmentMaxMinutes: number;
@@ -168,6 +175,7 @@ export const DEFAULT_SETTINGS: Readonly<PluginSettings> = Object.freeze({
     assumedGmM: 0.5,
     sailPlan: Object.freeze({ minHoldHours: 2, duskLeadHours: 4, holdReefsUntilDaylight: true }),
   }),
+  currents: Object.freeze({ maxStationDistanceNm: 2, minHeadwayKn: 1 }),
   tolerance: Object.freeze({ preset: "moderate" }),
   segmentMaxNm: 5,
   segmentMaxMinutes: 60,
@@ -231,6 +239,7 @@ export function withDefaults(raw: unknown): PluginSettings {
   const r = isRecord(raw) ? raw : {};
   const boat = isRecord(r.boat) ? r.boat : {};
   const tolerance = isRecord(r.tolerance) ? r.tolerance : {};
+  const currents = isRecord(r.currents) ? r.currents : {};
   return {
     ...DEFAULT_SETTINGS,
     ...r,
@@ -242,6 +251,7 @@ export function withDefaults(raw: unknown): PluginSettings {
         ...(isRecord(boat.sailPlan) ? withoutNullSailPlanOptionals(boat.sailPlan) : {}),
       },
     },
+    currents: { ...DEFAULT_SETTINGS.currents, ...currents },
     tolerance: { ...DEFAULT_SETTINGS.tolerance, ...tolerance },
     departureOffsetsHours: Array.isArray(r.departureOffsetsHours)
       ? [...(r.departureOffsetsHours as number[])]
@@ -297,6 +307,8 @@ export function validateSettings(s: PluginSettings): void {
   check("maxPassageHours", s.maxPassageHours, positive, "greater than 0");
   check("maxJoinNm", s.maxJoinNm, positive, "greater than 0");
   check("cacheMinutes", s.cacheMinutes, nonNegative, "0 or more");
+  check("currents.maxStationDistanceNm", s.currents.maxStationDistanceNm, positive, "greater than 0");
+  check("currents.minHeadwayKn", s.currents.minHeadwayKn, positive, "greater than 0");
   const offsets: unknown = s.departureOffsetsHours;
   if (!Array.isArray(offsets) || offsets.length === 0 || offsets.length > MAX_DEPARTURES) {
     throw new RangeError(`Setting departureOffsetsHours must list 1 to ${MAX_DEPARTURES} offsets, got ${JSON.stringify(offsets)}`);
@@ -632,6 +644,25 @@ export const settingsSchema = (modelNames: readonly string[]) => ({
       default: DEFAULT_SETTINGS.maxJoinNm,
       exclusiveMinimum: 0,
     }),
+    currents: {
+      type: "object",
+      title: "Tidal currents",
+      description: "Used only when the tidal-currents plugin is running. Without it, speed made good ignores the tide.",
+      properties: {
+        maxStationDistanceNm: num("Furthest a current station may be from a leg (nm)", {
+          default: DEFAULT_SETTINGS.currents.maxStationDistanceNm,
+          exclusiveMinimum: 0,
+          description:
+            "A leg uses the nearest current station only if the station is within this distance of the leg's midpoint. Farther away, the leg is sailed as if there were no current.",
+        }),
+        minHeadwayKn: num("Lowest speed made good against a foul current (kn)", {
+          default: DEFAULT_SETTINGS.currents.minHeadwayKn,
+          exclusiveMinimum: 0,
+          description:
+            "When a foul current is applied to a leg, the speed made good along it is never taken below this, so a strong tide cannot stop or reverse the boat in the timing.",
+        }),
+      },
+    },
     cacheMinutes: num("Keep forecasts for (minutes)", { default: DEFAULT_SETTINGS.cacheMinutes, minimum: 0 }),
     windModel: {
       type: "string",

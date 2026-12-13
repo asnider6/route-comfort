@@ -129,6 +129,10 @@ describe("toAssessConfig", () => {
     ["segmentMaxMinutes", { segmentMaxMinutes: 0 }],
     ["maxPassageHours", { maxPassageHours: 0 }],
     ["maxJoinNm", { maxJoinNm: 0 }],
+    ["currents.maxStationDistanceNm", { currents: { maxStationDistanceNm: 0 } }],
+    ["currents.maxStationDistanceNm", { currents: { maxStationDistanceNm: -1 } }],
+    ["currents.minHeadwayKn", { currents: { minHeadwayKn: 0 } }],
+    ["currents.minHeadwayKn", { currents: { minHeadwayKn: -0.5 } }],
     ["cacheMinutes", { cacheMinutes: -5 }],
     ["departureOffsetsHours", { departureOffsetsHours: [0, -6] }],
     ["departureOffsetsHours", { departureOffsetsHours: Array.from({ length: 13 }, (_, i) => i) }],
@@ -421,5 +425,28 @@ describe("settingsSchema without a polar path", () => {
   it("has no polarPath property", () => {
     const schema = settingsSchema([]) as { properties: { boat: { properties: Record<string, unknown> } } };
     expect(schema.properties.boat.properties).not.toHaveProperty("polarPath");
+  });
+});
+
+describe("the currents settings", () => {
+  it("defaults to a 2 nm station distance and a 1 kn minimum headway", () => {
+    expect(DEFAULT_SETTINGS.currents).toEqual({ maxStationDistanceNm: 2, minHeadwayKn: 1 });
+    expect(withDefaults({}).currents).toEqual({ maxStationDistanceNm: 2, minHeadwayKn: 1 });
+  });
+
+  it("fills the figures left out", () => {
+    expect(withDefaults({ currents: { minHeadwayKn: 2 } }).currents).toEqual({ maxStationDistanceNm: 2, minHeadwayKn: 2 });
+  });
+
+  it("gives the defaults for settings saved before the group existed", () => {
+    expect(withDefaults({ boat: { loaM: 11.25 }, maxJoinNm: 30 }).currents).toEqual({ maxStationDistanceNm: 2, minHeadwayKn: 1 });
+  });
+
+  it("is in the Admin UI schema with its defaults, titles and descriptions", () => {
+    const { currents } = settingsSchema([]).properties;
+    expect(currents.properties.maxStationDistanceNm).toMatchObject({ type: "number", default: 2, exclusiveMinimum: 0 });
+    expect(currents.properties.minHeadwayKn).toMatchObject({ type: "number", default: 1, exclusiveMinimum: 0 });
+    expect(currents.properties.maxStationDistanceNm.description).toBeTruthy();
+    expect(currents.properties.minHeadwayKn.description).toBeTruthy();
   });
 });
