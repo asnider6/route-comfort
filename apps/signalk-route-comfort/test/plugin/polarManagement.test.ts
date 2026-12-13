@@ -86,6 +86,55 @@ describe("readSpeedModel without a usable polar", () => {
   );
 });
 
+describe("readSpeedModel when Polar Management throws", () => {
+  const boom = (): never => {
+    throw new Error("boom");
+  };
+
+  it("has no model and names the problem when reading the active polar throws", () => {
+    const read = readSpeedModel({ apiVersion: 1, available: true, activePolar: boom }, 5);
+    expect(read.model).toBeNull();
+    expect(read.polar).toBeNull();
+    expect(read.warnings).toEqual(["Polar Management could not be read (boom): the boat sails at the fixed 5.0 kn"]);
+    expect(read.failures()).toEqual([]);
+  });
+
+  it("has no model and names the problem when describing the polar throws", () => {
+    const read = readSpeedModel(serviceOf(available({ describe: boom })), 5);
+    expect(read.model).toBeNull();
+    expect(read.warnings).toEqual(["Polar Management could not be read (boom): the boat sails at the fixed 5.0 kn"]);
+  });
+
+  it("names what was thrown even when it is not an Error", () => {
+    const read = readSpeedModel(
+      serviceOf(
+        available({
+          describe: () => {
+            // eslint-disable-next-line @typescript-eslint/only-throw-error -- a provider can throw anything
+            throw "offline";
+          },
+        }),
+      ),
+      5,
+    );
+    expect(read.warnings).toEqual(["Polar Management could not be read (offline): the boat sails at the fixed 5.0 kn"]);
+  });
+
+  it("gives a speed of 0 and records the error when a speed lookup throws", () => {
+    const read = readSpeedModel(serviceOf(available({ speedAt: boom })), 5);
+    expect(read.model?.speedAt(TWS, degToRad(90))).toBe(0);
+    expect(read.model?.unavailableReason?.()).toBe("error: boom");
+    expect(read.failures()).toEqual(["error: boom"]);
+  });
+
+  it("gives the missing-target answers and records the error when a targets lookup throws", () => {
+    const read = readSpeedModel(serviceOf(available({ targetsAt: boom })), 5);
+    expect(read.model?.bestVmg(TWS, "up")).toEqual({ angleRad: 0, boatSpeedMps: 0 });
+    expect(read.model?.bestVmg(TWS, "down")).toEqual({ angleRad: Math.PI, boatSpeedMps: 0 });
+    expect(read.failures()).toEqual(["error: boom"]);
+  });
+});
+
 describe("readSpeedModel with Polar Management's polar", () => {
   const read = readSpeedModel(fakePolarService(), 5);
   const model = read.model;

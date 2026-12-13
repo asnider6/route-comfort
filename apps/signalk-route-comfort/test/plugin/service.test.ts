@@ -214,6 +214,38 @@ describe("createService.assess", () => {
       expect(a.warnings.some((w) => w.includes("stopped answering"))).toBe(false);
     });
 
+    it("still assesses at the fixed speed when the provider throws while the polar is read", async () => {
+      const throwing: PolarService = {
+        apiVersion: 1,
+        available: true,
+        activePolar: () => {
+          throw new Error("boom");
+        },
+      };
+      const a = await setup({ speedModel: () => readSpeedModel(throwing, 5) }).service.assess({ routeId: "puget" });
+      expect(a.warnings).toContain("Polar Management could not be read (boom): the boat sails at the fixed 5.0 kn");
+      expect(a.departures).toHaveLength(4);
+    });
+
+    it("completes with one warning when the provider throws partway", async () => {
+      const service = fakePolarService();
+      const handle = service.activePolar();
+      const throwing: PolarService = {
+        ...service,
+        activePolar: () => ({
+          ...handle,
+          speedAt: () => {
+            throw new Error("boom");
+          },
+        }),
+      };
+      const a = await setup({ speedModel: () => readSpeedModel(throwing, 5) }).service.assess({ routeId: "puget" });
+      expect(a.warnings.filter((w) => w.includes("stopped answering"))).toEqual([
+        "Polar Management stopped answering during this assessment (error: boom): the affected segments motor at the fixed 5.0 kn.",
+      ]);
+      expect(a.departures).toHaveLength(4);
+    });
+
     it("adds no stopped warning when every call is answered", async () => {
       const a = await setup().service.assess({ routeId: "puget" });
       expect(a.warnings.some((w) => w.includes("stopped answering"))).toBe(false);

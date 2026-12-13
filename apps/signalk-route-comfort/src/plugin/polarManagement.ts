@@ -65,6 +65,23 @@ export function latestPolarService(history: readonly unknown[]): PolarService | 
 
 const fixedSpeed = (fallbackSpeedKn: number): string => `the boat sails at the fixed ${fallbackSpeedKn.toFixed(1)} kn`;
 
+type Attempt<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly message: string };
+
+/** The call's answer, or the message of whatever it threw: the provider is another plugin's code and can fail in ways its types do not say. */
+const attempt = <T>(call: () => T): Attempt<T> => {
+  try {
+    return { ok: true, value: call() };
+  } catch (e) {
+    return { ok: false, message: e instanceof Error ? e.message : String(e) };
+  }
+};
+
+/** A call's result; a throw becomes an unavailable result with the error as its reason, so it is logged like any failed call. */
+const guarded = <T>(call: () => PolarResult<T>): PolarResult<T> => {
+  const result = attempt(call);
+  return result.ok ? result.value : { value: null, state: { available: false, reason: `error: ${result.message}` } };
+};
+
 const withoutPolar = (warning: string): SpeedModelRead => ({ model: null, polar: null, warnings: [warning], failures: () => [] });
 
 const noPolarWarning = (reason: string, fallbackSpeedKn: number): string =>
@@ -95,14 +112,19 @@ interface CallLog {
  * The boat speed model backed by Polar Management's active polar, and the provenance to show for it.
  * Whether there is a polar at all is decided here, once. A call that fails later (the provider stopped, say) gives
  * a speed of 0, so that segment motors with the reason in its note, and is collected in `failures()`.
+ * A call that throws counts as a failed call (reason `error: <message>`); one that throws while the polar is read leaves no model.
  * A polar with no value for one angle is not a failure: that is a speed of 0 there, like any angle the boat cannot sail.
  *
  * The service has no snapshots: a polar edited during an assessment can show in part of it.
  */
 export function readSpeedModel(service: PolarService | undefined, fallbackSpeedKn: number): SpeedModelRead {
   if (service === undefined) return withoutPolar(`Polar Management is not installed: ${fixedSpeed(fallbackSpeedKn)}`);
-  const handle = service.activePolar();
-  const described = handle.describe();
+  const opened = attempt(() => {
+    const handle = service.activePolar();
+    return { handle, described: handle.describe() };
+  });
+  if (!opened.ok) return withoutPolar(`Polar Management could not be read (${opened.message}): ${fixedSpeed(fallbackSpeedKn)}`);
+  const { handle, described } = opened.value;
   if (!described.available) return withoutPolar(noPolarWarning(described.reason, fallbackSpeedKn));
 
   // The failure log is state with the lifetime of one assessment, filled in by calls the timeline makes while it runs.
@@ -121,9 +143,9 @@ export function readSpeedModel(service: PolarService | undefined, fallbackSpeedK
   };
 
   const model: BoatSpeedModel = {
-    speedAt: (twsMps, twaRad) => answered(handle.speedAt({ tws: twsMps, twa: twaRad })) ?? 0,
+    speedAt: (twsMps, twaRad) => answered(guarded(() => handle.speedAt({ tws: twsMps, twa: twaRad }))) ?? 0,
     bestVmg: (twsMps, dir) => {
-      const targets = answered(handle.targetsAt({ tws: twsMps }));
+      const targets = answered(guarded(() => handle.targetsAt({ tws: twsMps })));
       const target = dir === "up" ? targets?.beat : targets?.run;
       return target ? { angleRad: target.twa, boatSpeedMps: target.speed } : NO_TARGET[dir];
     },
