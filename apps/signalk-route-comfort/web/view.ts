@@ -520,7 +520,7 @@ const currentLines = (current: SegmentReport["current"]): readonly WorkingLine[]
           "Current",
           "Current",
           `${current.source.stationName}, ${trimmed(mToNm(current.source.distanceM), 1)} nm away: ${trimmed(mpsToKn(current.driftMps), 1)} kn setting ${fmtDeg(current.setRad)}`,
-          current.source.estimated ? "estimated from the nearest station" : "predicted",
+          current.source.estimated ? "estimated (a subordinate station, with offsets from a reference station)" : "predicted",
         ),
       ];
 

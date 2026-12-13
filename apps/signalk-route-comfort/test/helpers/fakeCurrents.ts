@@ -84,7 +84,7 @@ export function fakeCurrents(
   return { api, calls: () => calls };
 }
 
-/** One property-values entry, as the server records a value that a plugin published; an undefined value is a stop announcement. */
+/** One property-values entry, as the server records a value that a plugin published; an undefined value is an empty record a provider might publish. */
 export function currentsRecord(api: CurrentsApi | undefined, setter: string = SETTER): PropertyValue {
   return { timestamp: RECORDED_AT_MS, setter, name: "currentsApi", value: api };
 }

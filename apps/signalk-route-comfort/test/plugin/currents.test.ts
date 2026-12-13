@@ -114,7 +114,7 @@ describe("fetchCurrents", () => {
     expect(await fetchCurrents(undefined, [mid], WINDOW, SETTINGS)).toEqual({ input: undefined, warnings: [] });
   });
 
-  it("picks the nearest vector-capable station and skips a nearer reference station", async () => {
+  it("picks the nearest vector-capable station and skips a nearer station without flood and ebb directions", async () => {
     const { api } = fakeApi({
       stations: () => [
         station({ id: "REF", name: "Reference", distanceKm: 0.926, vectorCapable: false }),

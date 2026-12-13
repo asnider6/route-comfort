@@ -19,7 +19,7 @@ export interface CurrentsStation {
   readonly name: string;
   readonly type: string;
   readonly distanceKm: number;
-  /** Only these stations have a direction; the others are reference stations (a time offset from another station). */
+  /** Only these stations have a direction; the others are stations without known flood and ebb directions. */
   readonly vectorCapable: boolean;
 }
 
@@ -47,7 +47,7 @@ const isCurrentsApi = (value: unknown): value is CurrentsApi =>
 
 /**
  * The service from the latest record tidal-currents published, if it is running.
- * The latest record wins even when its value is empty (a stop announcement), so a stopped provider never leaves an older
+ * The latest record wins even when its value is empty (if a provider publishes an empty record), so a stopped provider never leaves an older
  * service behind. The history starts with `undefined`, then holds each record in order.
  */
 export function latestCurrentsApi(history: readonly unknown[]): CurrentsApi | undefined {
@@ -90,7 +90,7 @@ const sameSpot = (a: LatLon, b: LatLon): boolean => a.lat === b.lat && a.lon ===
 const distinctSpots = (spots: readonly LatLon[]): readonly LatLon[] =>
   spots.filter((spot, index) => spots.findIndex((other) => sameSpot(other, spot)) === index);
 
-/** The nearest vector-capable station within range; reference stations have no direction and are skipped. */
+/** The nearest vector-capable station within range; stations without known flood and ebb directions are skipped. */
 const nearestUsable = (stations: readonly CurrentsStation[], maxDistanceM: number): CurrentsStation | undefined =>
   stations
     .filter((s) => s.vectorCapable && s.distanceKm * 1000 <= maxDistanceM)
