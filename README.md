@@ -145,8 +145,8 @@ Settings use the units sailors use: knots, nautical miles, degrees, metres and h
 | Departures to compare (hours from now)                                                                                          | 0, 6, 12, 24   | Used when a request gives no departures. At most 12.                                                                                                                                                                                                 |
 | Longest passage (hours)                                                                                                         | 72             |                                                                                                                                                                                                                                                      |
 | Furthest the boat may be from the route for From here (nm)                                                                      | 50             | From here refuses to join a route when the boat is farther than this from the point where it would join, and says how far it is.                                                                                                                     |
-| Tidal currents: furthest station (nm)                                                                                           | 2              | A leg uses the nearest current station only if it is within this distance of the leg's midpoint. Used only when the tidal-currents plugin is running.                                                                                                |
-| Tidal currents: lowest speed made good (kn)                                                                                     | 1              | The speed along a leg is never taken below this once a foul current is applied.                                                                                                                                                                      |
+| Tidal currents: furthest a current station may be from a leg (nm)                                                               | 2              | A leg uses the nearest current station only if it is within this distance of the leg's midpoint. Used only when the tidal-currents plugin is running.                                                                                                |
+| Tidal currents: lowest speed made good against a foul current (kn)                                                              | 1              | The speed along a leg is never taken below this once a foul current is applied.                                                                                                                                                                      |
 | Keep forecasts for (minutes)                                                                                                    | 60             |                                                                                                                                                                                                                                                      |
 | Wind forecast model (Open-Meteo)                                                                                                | `gfs_seamless` | Any Open-Meteo forecast model name.                                                                                                                                                                                                                  |
 | Allow drawing an assessed departure on the chart                                                                                | off            | Lets **Show on chart** write notes and regions to Freeboard-SK. It draws one departure at a time, and drawing again replaces the route's earlier notes. **Clear from chart** works even with this off. Nothing is drawn unless you press the button. |
@@ -181,7 +181,7 @@ Tidal currents come from the **tidal-currents** plugin, which this plugin recomm
 
 The current changes only the timing: the speed along each leg, and so each arrival time. It is applied to sailed legs and to motored ones, and a foul current never takes the speed below the lowest speed made good in the settings. The wind and waves are not adjusted for it; see [Limitations](#limitations).
 
-Without the plugin, or when no station is in range, assessments run as before. The timing ignores the tide, and the report says nothing about it. If the plugin is running but a station list or timeline can't be read, the report carries a warning and those segments are timed without a current.
+Without the plugin installed, or when no station is in range, assessments run as before and the report says nothing. If the plugin is installed but stopped, has no station data loaded, or a call fails, the report carries a warning and those segments are timed without a current.
 
 Routes from other plugins that put routes into Signal K, such as `weather-router-plus`, appear in the server's routes like any other, so you can pick them in **Compare routes**. Nothing in this plugin is specific to them.
 
@@ -221,7 +221,7 @@ The advisory line on every assessment names each model and its run time, or says
 
 What it doesn't do yet, so you know where to look elsewhere:
 
-- **Currents only near tide stations, and the wind is taken over the ground, not over the water.** A current is applied only where the tidal-currents plugin has a station within range of the segment, and the forecast wind is not corrected for the boat's motion through the water. A current is read only inside the forecast window, so a passage slowed past the window's end loses its current for the late segments, as it loses its forecast. Timing still gives one arrival time with no spread.
+- **Currents only near tide stations, and the wind is taken over the ground, not over the water.** A current is applied only where the tidal-currents plugin has a station within range of the segment, and the forecast wind is not corrected for the current: the boat feels the wind over the moving water, not over the ground. A current is read only inside the forecast window, so a passage slowed past the window's end loses its current for the late segments, as it loses its forecast. Timing still gives one arrival time with no spread.
 - **One forecast provider.** Forecasts come from Open-Meteo, online, when you assess. There's no Signal K Weather API source and no offline GRIB.
 - **Reefing doesn't change speed.** The sail plan is advice on top of the timing, not fed back into it.
 - **No slatting.** Light air with a leftover swell, where the sails stop damping the roll, isn't rated.
@@ -304,13 +304,13 @@ Each package has its own README. The packages are private and not published yet.
 ```mermaid
 flowchart TB
   web["Web app (web/)<br/>Preact components render a plain-TypeScript view model"]
-  sk["Signal K server<br/>routes, position, design.*, Polar Management · Freeboard-SK"]
+  sk["Signal K server<br/>routes, position, design.*, Polar Management, tidal-currents · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
   core["Pure core (src/core, packages/route-timing, packages/sea-state, packages/sail-plan)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
   source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
   web -- "HTTP" --> plugin
   sk <-- "reads data, writes notes" --> plugin
-  plugin -- "assessRoute(points, times, config, lookup)" --> core
+  plugin -- "assessRoute(points, times, config, lookup, currents)" --> core
   plugin -- "prepare(points, window)" --> source
 ```
 

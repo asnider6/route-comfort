@@ -9,13 +9,13 @@ The repository is a pnpm workspace: the plugin is the app in `apps/signalk-route
 ```mermaid
 flowchart TB
   web["Web app (web/)<br/>Preact components render a plain-TypeScript view model"]
-  sk["Signal K server<br/>routes, position, design.*, Polar Management · Freeboard-SK"]
+  sk["Signal K server<br/>routes, position, design.*, Polar Management, tidal-currents · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
   core["Pure core (src/core, packages/route-timing, packages/sea-state, packages/sail-plan)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
   source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
   web -- "HTTP" --> plugin
   sk <-- "reads data, writes notes" --> plugin
-  plugin -- "assessRoute(points, times, config, lookup)" --> core
+  plugin -- "assessRoute(points, times, config, lookup, currents)" --> core
   plugin -- "prepare(points, window)" --> source
 ```
 
@@ -41,7 +41,7 @@ One `POST /assess` goes through six steps. Steps 1, 3 and 6 have side effects; e
 1. **Route handler** (`src/plugin/router.ts`) checks read/write access and hands the body to the service.
 2. **Service** (`src/plugin/service.ts`) validates the departures and builds the configuration from the settings and the boat's figures (`src/plugin/inputs.ts`), and reads the boat speed model: `src/index.ts` passes `readSpeedModel` (`src/plugin/polarManagement.ts`) the Polar Management service it discovered through `app.onPropertyValues` (the latest `polarManagement` record, checked by its setter and API version, and dropped on `stop`). `src/index.ts` discovers a second service the same way, the tidal-currents plugin's `currentsApi` record (`latestCurrentsApi` in `src/plugin/currents.ts`, checked for API version 1, and dropped on `stop`). `service.ts` and `survey.ts` call `fetchCurrents` once per request, after the segment midpoints are known: it finds the nearest vector-capable station within range of each midpoint, reads each station's timeline over the passage window once, and returns a synchronous lookup, so the core never awaits. With no service, or a failure, the lookup is empty and the timing is unchanged. Failures add a warning; a missing service adds nothing. With no service or no active polar the model is empty and the timeline uses the fixed speed. One assessment runs at a time; a second request gets `429`.
 3. **Forecast.** `SeaStateSource.prepare(points, window)` fetches, or reuses from the cache, forecasts for every segment midpoint over the whole passage window. It returns a synchronous `ConditionsLookup`, so the core never awaits.
-4. **Core.** `assessRoute(points, departuresMs, config, lookup)` in `src/core/assess.ts`:
+4. **Core.** `assessRoute(points, departuresMs, config, lookup, currents)` in `src/core/assess.ts`:
    1. `segmentRoute` (`packages/route-timing`) cuts the legs into segments no longer than the configured length.
    2. `buildTimeline` (`packages/route-timing`) times each segment from that speed model or the fallback speed, sailing upwind and downwind legs at the best VMG angle. When the lookup has a current for a segment's midpoint at the time it is reached, the same step applies it to the speed along the leg (`madeGoodWithCurrent` in `packages/route-timing/src/current.ts`) and adds a note with the numbers.
    3. For each segment and each tack or gybe: the conditions per wave system (`packages/sea-state`: `conditions.ts`, `waves.ts`), `evaluateHazards`, `evaluateDiscomfort` and the sail needed (`packages/sail-plan`), with the heel discomfort assembled in `src/core/discomfortSet.ts`.
