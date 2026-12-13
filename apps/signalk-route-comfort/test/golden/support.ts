@@ -51,6 +51,36 @@ export const sortKeys = (value: unknown): unknown =>
         )
       : value;
 
+/**
+ * How far apart two recorded numbers may be and still count as the same: relative to their size (absolute below 1). The
+ * maths library differs between operating systems and processors in the last digits of sin, cos, pow and the like, so
+ * the same code gives 0.26198029479001533 on one machine and 0.2619802947900153 on another. A real change in a rule or
+ * a threshold moves a number by far more than this.
+ */
+export const NUMBER_TOLERANCE = 1e-9;
+
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const closeEnough = (a: number, b: number): boolean => Math.abs(a - b) <= NUMBER_TOLERANCE * Math.max(1, Math.abs(a), Math.abs(b));
+
+/**
+ * The actual value with each number that is within NUMBER_TOLERANCE of the number at the same place in the expected
+ * value replaced by that expected number, so an exact comparison afterwards ignores floating-point noise and nothing else.
+ */
+export const snapToBaseline = (actual: unknown, expected: unknown): unknown =>
+  typeof actual === "number" && typeof expected === "number"
+    ? closeEnough(actual, expected)
+      ? expected
+      : actual
+    : Array.isArray(actual) && Array.isArray(expected)
+      ? actual.map((item: unknown, i) => snapToBaseline(item, expected[i]))
+      : isRecord(actual) && isRecord(expected)
+        ? Object.fromEntries(
+            Object.entries(actual).map(([key, item]) => [key, Object.hasOwn(expected, key) ? snapToBaseline(item, expected[key]) : item]),
+          )
+        : actual;
+
 /** With UPDATE_GOLDEN=1, record the normalised value as baseline/<name>.json; otherwise compare it to the recorded file. */
 export function matchBaseline(name: string, actual: unknown): void {
   const normalised = normalise(actual);
@@ -60,5 +90,6 @@ export function matchBaseline(name: string, actual: unknown): void {
     writeFileSync(file, `${JSON.stringify(normalised, null, 2)}\n`);
     return;
   }
-  expect(normalised).toStrictEqual(JSON.parse(readFileSync(file, "utf8")) as unknown);
+  const recorded = JSON.parse(readFileSync(file, "utf8")) as unknown;
+  expect(snapToBaseline(normalised, recorded)).toStrictEqual(recorded);
 }
