@@ -18,6 +18,7 @@ import {
   type Provenance,
   type Valued,
   mpsToKn,
+  mToNm,
   radToDeg,
 } from "@route-comfort/kernel";
 import {
@@ -72,7 +73,7 @@ export interface DiscomfortBadge {
 }
 
 export interface WorkingLine {
-  readonly group: "Wind" | "Waves" | "Boat" | "Sail" | "Envelope";
+  readonly group: "Wind" | "Waves" | "Boat" | "Current" | "Sail" | "Envelope";
   readonly label: string;
   readonly value: string;
   /** 'forecast' | 'computed' | 'settings' | 'Signal K <path>' | '<model> listing' | an estimate's own text, which begins "estimated …" */
@@ -510,19 +511,33 @@ const envelopeLines = (c: StoredConditions): readonly WorkingLine[] => [
   ),
 ];
 
+/** The tidal current applied to the segment's timing: where it comes from, how strong and which way the water flows. */
+const currentLines = (current: SegmentReport["current"]): readonly WorkingLine[] =>
+  current === undefined
+    ? []
+    : [
+        line(
+          "Current",
+          "Current",
+          `${current.source.stationName}, ${trimmed(mToNm(current.source.distanceM), 1)} nm away: ${trimmed(mpsToKn(current.driftMps), 1)} kn setting ${fmtDeg(current.setRad)}`,
+          current.source.estimated ? "estimated from the nearest station" : "predicted",
+        ),
+      ];
+
 /** The step the option carries and its heel, or the reason there is none (motoring, unknown wind). */
 const sailLines = (picked: AssessedOption): readonly WorkingLine[] => {
   const { stepName, heelRad, reason } = picked.sail;
   return [line("Sail", "Sail", stepName !== null && heelRad !== null ? `${stepName}, heeling ${heelPhrase(heelRad)}` : reason, "computed")];
 };
 
-const workingLines = (picked: AssessedOption | undefined, boat: BoatProfile): readonly WorkingLine[] =>
+const workingLines = (picked: AssessedOption | undefined, boat: BoatProfile, current: SegmentReport["current"]): readonly WorkingLine[] =>
   picked === undefined
     ? []
     : [
         ...windLines(picked.conditions),
         ...waveLines(picked.conditions),
         ...boatLines(picked.option, boat),
+        ...currentLines(current),
         ...sailLines(picked),
         ...envelopeLines(picked.conditions),
       ];
@@ -563,7 +578,7 @@ function segmentRow(s: SegmentReport, selection: TackSelection, timeZone: string
     safetyLabel: safety.label,
     safetyClass: safety.className,
     discomfort: discomfortBadges(picked),
-    working: workingLines(picked, boat),
+    working: workingLines(picked, boat, s.current),
     notes: [...reasonNotes(picked), ...s.notes],
   };
 }

@@ -7,7 +7,7 @@ export interface SegmentRowProps {
 }
 
 const COLUMNS = 8;
-const GROUPS = ["Wind", "Waves", "Boat", "Sail", "Envelope"] as const;
+const GROUPS = ["Wind", "Waves", "Boat", "Current", "Sail", "Envelope"] as const;
 
 const linesOf = (lines: readonly WorkingLine[], group: WorkingLine["group"]): readonly WorkingLine[] =>
   lines.filter((l) => l.group === group);

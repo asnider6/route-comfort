@@ -660,3 +660,33 @@ describe("Why panel sail line", () => {
     expect(sail?.value).toBe("Motoring: under the minimum sailing speed");
   });
 });
+
+describe("segmentRows: the current in the working", () => {
+  const dep = assessmentOf([{ startMs: T0, specs: [calm(), calm()] }]).departures[0] as Departure;
+  const current = {
+    setRad: Math.PI / 2,
+    driftMps: 0.9,
+    source: { stationId: "s1", stationName: "Test Narrows", distanceM: 3704, estimated: false },
+  };
+  const rows = segmentRows({ ...dep, segments: dep.segments.map((s, i) => (i === 0 ? { ...s, current } : s)) }, {}, TZ, PS37_PROFILE);
+
+  it("shows the station, distance, drift and set on a segment with a current", () => {
+    const line = rows[0]?.working.find((w) => w.group === "Current");
+    expect(line).toMatchObject({ label: "Current" });
+    expect(line?.value).toContain("Test Narrows");
+    expect(line?.value).toContain("2 nm");
+    expect(line?.value).toContain("1.7 kn");
+    expect(line?.value).toContain("setting 90°");
+    expect(line?.provenance).toBe("predicted");
+  });
+
+  it("shows no such line on a segment without one", () => {
+    expect(rows[1]?.working.some((w) => w.group === "Current")).toBe(false);
+  });
+
+  it("calls an estimated current an estimate", () => {
+    const est = { ...current, source: { ...current.source, estimated: true } };
+    const r = segmentRows({ ...dep, segments: dep.segments.map((s) => ({ ...s, current: est })) }, {}, TZ, PS37_PROFILE);
+    expect(r[0]?.working.find((w) => w.group === "Current")?.provenance).toMatch(/^estimated/);
+  });
+});

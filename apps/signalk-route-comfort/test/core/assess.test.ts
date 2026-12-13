@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/assess";
-import { segmentMaxLengthM } from "@route-comfort/route-timing";
+import { segmentMaxLengthM, type CurrentInput, type CurrentLookup } from "@route-comfort/route-timing";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { recordFor, scheduleSegments, withCarriedSail } from "../../src/core/report";
 import { sailSchedule, defaultSailPlanConfig, requiredSail, type SailAtSegment } from "@route-comfort/sail-plan";
@@ -258,5 +258,38 @@ describe("routeSummaries", () => {
 
   it("leaves the time difference for the caller to set", () => {
     expect(summaries.map((s) => s.slowerThanFastestHours)).toEqual(departures.map(() => null));
+  });
+});
+
+describe("assessRoute: a tidal current", () => {
+  const route = loadFixtureRoute("puget-sound");
+  const source = { stationId: "s1", stationName: "Test Narrows", distanceM: 3704, estimated: false };
+  const first = assessRoute(route, [T0], config, constant).departures[0]?.segments[0];
+  const firstMid = first?.mid;
+  const lookup: CurrentLookup = (pos) =>
+    firstMid !== undefined && pos.lat === firstMid.lat && pos.lon === firstMid.lon
+      ? { setRad: first?.options[0]?.option.headingRad ?? 0, driftMps: knToMps(1.5), source }
+      : undefined;
+  const currents: CurrentInput = { lookup, minHeadwayMps: knToMps(1) };
+  const withCurrent = assessRoute(route, [T0], config, constant, currents).departures[0]?.segments ?? [];
+  const without = assessRoute(route, [T0], config, constant).departures[0]?.segments ?? [];
+
+  it("reports the current on the segments that got one, and omits the key on the others", () => {
+    expect(withCurrent[0]?.current).toEqual({ setRad: first?.options[0]?.option.headingRad, driftMps: knToMps(1.5), source });
+    expect(withCurrent.slice(1).every((s) => !("current" in s))).toBe(true);
+  });
+
+  it("times the segment with the current by the speed made good", () => {
+    expect(Date.parse(withCurrent[0]?.endTime ?? "")).toBeLessThan(Date.parse(without[0]?.endTime ?? ""));
+  });
+
+  it("leaves a run without currents without the key", () => {
+    expect(without.every((s) => !("current" in s))).toBe(true);
+  });
+
+  it("summarises with the current too", () => {
+    const a = routeSummaries(route, [T0], config, constant, currents)[0];
+    const b = routeSummaries(route, [T0], config, constant)[0];
+    expect(Date.parse(a?.arrival ?? "")).toBeLessThan(Date.parse(b?.arrival ?? ""));
   });
 });

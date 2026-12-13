@@ -29,7 +29,7 @@ import {
   type ScheduleSegment,
 } from "@route-comfort/sail-plan";
 import type { Thresholds } from "./thresholds";
-import type { SailedOption, SegmentMode } from "@route-comfort/route-timing";
+import type { CurrentReading, SailedOption, SegmentMode } from "@route-comfort/route-timing";
 
 /**
  * The record as stored and returned: what is not held elsewhere. The boat is held once (`assessment.boat`), and the
@@ -71,6 +71,8 @@ export interface SegmentReport {
   readonly twdRad: number | null;
   readonly gustMps: number | null;
   readonly notes: readonly string[];
+  /** The tidal current applied to this segment's timing; absent when none was. */
+  readonly current?: CurrentReading;
   readonly options: readonly AssessedOption[];
   /** Index into options; -1 when there are none (noForecast). */
   readonly recommended: number;

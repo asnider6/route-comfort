@@ -5,7 +5,14 @@
  */
 import type { BoatProfile } from "@route-comfort/boat";
 import { departureStatus, summarizeDeparture, withTimeDifferences, type DepartureStatus, type DepartureSummary } from "./departure";
-import { type SailingParams, type TimedSegment, buildTimeline, isNight, segmentRoute } from "@route-comfort/route-timing";
+import {
+  type CurrentInput,
+  type SailingParams,
+  type TimedSegment,
+  buildTimeline,
+  isNight,
+  segmentRoute,
+} from "@route-comfort/route-timing";
 import { assessOption, chooseOption, scheduleSegments, withCarriedSail, type SegmentReport } from "./report";
 import { type SailPlanConfig, sailSchedule, type SailSchedule } from "@route-comfort/sail-plan";
 import type { Thresholds } from "./thresholds";
@@ -41,6 +48,7 @@ const reportSegment = (ts: TimedSegment, config: AssessConfig): SegmentReport =>
     endTime: new Date(ts.endMs).toISOString(),
     mode: ts.mode,
     notes: ts.notes,
+    ...(ts.current === undefined ? {} : { current: ts.current }),
   };
   if (c === undefined || ts.options.length === 0) {
     return { ...base, twsMps: null, twdRad: null, gustMps: null, options: [], recommended: -1 };
@@ -52,10 +60,16 @@ const reportSegment = (ts: TimedSegment, config: AssessConfig): SegmentReport =>
   return { ...base, twsMps: c.twsMps, twdRad: c.twdRad, gustMps: c.gustMps, options, recommended: chooseOption(options) };
 };
 
-export function assessRoute(points: LatLon[], departuresMs: number[], config: AssessConfig, lookup: ConditionsLookup): RouteAssessment {
+export function assessRoute(
+  points: LatLon[],
+  departuresMs: number[],
+  config: AssessConfig,
+  ...rest: readonly [lookup: ConditionsLookup, currents?: CurrentInput]
+): RouteAssessment {
+  const [lookup, currents] = rest;
   const segments = segmentRoute(points, config.segmentMaxLengthM);
   const reports = departuresMs.map((departureMs) => {
-    const required = buildTimeline(segments, departureMs, lookup, config.sailing).map((ts) => reportSegment(ts, config));
+    const required = buildTimeline(segments, departureMs, lookup, config.sailing, currents).map((ts) => reportSegment(ts, config));
     const sailPlan = sailSchedule(scheduleSegments(required), config.sailPlan);
     const carried = required.map((s, i) => withCarriedSail(s, sailPlan.carried[i] ?? null, config));
     return { summary: summarizeDeparture(departureMs, carried), segments: carried, sailPlan };
@@ -74,6 +88,6 @@ export const routeSummaries = (
   points: LatLon[],
   departuresMs: number[],
   config: AssessConfig,
-  lookup: ConditionsLookup,
+  ...rest: readonly [lookup: ConditionsLookup, currents?: CurrentInput]
 ): readonly DepartureSummary[] =>
-  assessRoute(points, departuresMs, config, lookup).departures.map((d) => ({ ...d.summary, slowerThanFastestHours: null }));
+  assessRoute(points, departuresMs, config, ...rest).departures.map((d) => ({ ...d.summary, slowerThanFastestHours: null }));
