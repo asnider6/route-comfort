@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { assessRoute, type AssessConfig } from "../../src/core/assess";
-import { parsePolar, polarSpeedModel, segmentMaxLengthM } from "@route-comfort/route-timing";
+import { segmentMaxLengthM } from "@route-comfort/route-timing";
 import { defaultSailPlanConfig } from "@route-comfort/sail-plan";
 import { isForecastGap } from "../../src/core/report";
 import { resolveThresholds } from "../../src/core/thresholds";
@@ -8,15 +8,17 @@ import { type ConditionsLookup, type PointConditions, degToRad, knToMps } from "
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { departureCards, segmentRows } from "../../web/view";
 import { assessment } from "../helpers/assessment";
+import { readSpeedModel } from "../../src/plugin/polarManagement";
+import { fakePolarService } from "../helpers/polarManagement";
 import { PS37_PROFILE } from "../helpers/boatProfiles";
-import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
+import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 import { TZ } from "../helpers/web";
 
 const T0 = Date.UTC(2026, 11, 3, 16);
 const config: AssessConfig = {
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    speedModel: polarSpeedModel(parsePolar(fixturePolarText())),
+    speedModel: readSpeedModel(fakePolarService(), 5).model,
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

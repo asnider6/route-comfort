@@ -17,6 +17,7 @@ import type { Preset, Thresholds } from "../core/thresholds";
 import type { ForecastMeta } from "@route-comfort/open-meteo";
 import { createSerializer } from "./serialize";
 import { SCHEMA_VERSION } from "./schemaVersion";
+import type { PolarInfo } from "./polarManagement";
 import type { PluginSettings } from "./settings";
 
 export { SCHEMA_VERSION };
@@ -47,6 +48,8 @@ export interface Assessment {
     discomfort: Record<DiscomfortKind, string>;
   };
   departures: RouteAssessment["departures"];
+  /** The polar that timed the route; absent when the boat sailed at the fixed speed. */
+  polar?: PolarInfo;
 }
 
 export interface AssessmentStore {

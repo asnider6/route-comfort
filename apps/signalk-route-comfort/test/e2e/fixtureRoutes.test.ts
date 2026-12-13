@@ -5,20 +5,22 @@
  */
 import { describe, expect, it } from "vitest";
 import { assessRoute, type AssessConfig, type RouteAssessment } from "../../src/core/assess";
-import { parsePolar, polarSpeedModel, segmentMaxLengthM, segmentRoute } from "@route-comfort/route-timing";
+import { segmentMaxLengthM, segmentRoute } from "@route-comfort/route-timing";
 import { defaultSailPlanConfig } from "@route-comfort/sail-plan";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { type LatLon, knToMps } from "@route-comfort/kernel";
 import { cellKey, createOpenMeteoSource } from "@route-comfort/open-meteo";
+import { readSpeedModel } from "../../src/plugin/polarManagement";
+import { fakePolarService } from "../helpers/polarManagement";
 import { PS37_PROFILE } from "../helpers/boatProfiles";
 import { fakeFetch, fixture, HOUR, nearestFixture, T0, type Fake } from "@route-comfort/open-meteo/test-support";
-import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
+import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 
 const config: AssessConfig = {
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    speedModel: polarSpeedModel(parsePolar(fixturePolarText())),
+    speedModel: readSpeedModel(fakePolarService(), 5).model,
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

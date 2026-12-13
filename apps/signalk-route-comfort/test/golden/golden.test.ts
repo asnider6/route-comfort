@@ -20,6 +20,7 @@ import { weekGrid } from "../../web/week";
 import { fakeApp } from "../helpers/fakeApp";
 import { fakeFetch, HOUR, T0 } from "@route-comfort/open-meteo/test-support";
 import { pluginRouter } from "../helpers/pluginRouter";
+import { fakePolarService, polarHistory, polarRecord } from "../helpers/polarManagement";
 import { BASELINE_DIR, matchBaseline, UPDATE_GOLDEN, useFakeWallClock } from "./support";
 
 const PUGET = "a1b2c3d4-0000-4000-8000-000000000001";
@@ -46,17 +47,9 @@ const SETTINGS = {
   },
 };
 
-/** The same boat, timed with the fixture polar. */
-const POLAR_SETTINGS = {
-  boat: { ...SETTINGS.boat, polarPath: join(__dirname, "../../../../packages/route-timing/test/fixtures/polars/test.csv") },
-};
-
-/** The polar's path is a machine path: it stays out of the recording. */
-const withoutPolarPath = (body: unknown): unknown => {
-  const b = body as { assessment: { inputs: { boat: Record<string, unknown> } } };
-  const { polarPath: _polarPath, ...boat } = b.assessment.inputs.boat;
-  return { ...b, assessment: { ...b.assessment, inputs: { ...b.assessment.inputs, boat } } };
-};
+/** What Polar Management has published: nothing, or the fixture polar. */
+const NO_POLAR = polarHistory();
+const WITH_POLAR = polarHistory(polarRecord(fakePolarService()));
 
 interface Written {
   readonly type: string;
@@ -75,10 +68,18 @@ const activeCourse = (): CourseInfo => {
   } as unknown as CourseInfo;
 };
 
-function setup(settings: Record<string, unknown> = SETTINGS, dataDir: string = mkdtempSync(join(tmpdir(), "route-comfort-golden-"))) {
+function setup(
+  settings: Record<string, unknown> = SETTINGS,
+  dataDir: string = mkdtempSync(join(tmpdir(), "route-comfort-golden-")),
+  polarValues: readonly unknown[] = NO_POLAR,
+) {
   const written: Written[] = [];
   const app = fakeApp({
     getDataDirPath: () => dataDir,
+    onPropertyValues: (_name: string, cb: (history: never) => void) => {
+      cb(polarValues as never);
+      return () => undefined;
+    },
     registerResourceProvider: (_p: ResourceProvider) => undefined,
     getSelfPath: (path: string) => (path === "navigation.position" ? { value: POSITION } : undefined),
     getCourse: () => Promise.resolve(activeCourse()),
@@ -149,11 +150,11 @@ describe("golden outputs", () => {
   });
 
   it("assess-puget-polar", async () => {
-    matchBaseline("assess-puget-polar", withoutPolarPath(await post(setup(POLAR_SETTINGS).http, "/assess", { routeId: PUGET })));
+    matchBaseline("assess-puget-polar", await post(setup(SETTINGS, undefined, WITH_POLAR).http, "/assess", { routeId: PUGET }));
   });
 
   it("assess-newport-polar", async () => {
-    matchBaseline("assess-newport-polar", withoutPolarPath(await post(setup(POLAR_SETTINGS).http, "/assess", { routeId: NEWPORT })));
+    matchBaseline("assess-newport-polar", await post(setup(SETTINGS, undefined, WITH_POLAR).http, "/assess", { routeId: NEWPORT }));
   });
 
   it("assess-puget-conservative", async () => {

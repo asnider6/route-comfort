@@ -12,7 +12,9 @@ import { createOpenMeteoSource } from "@route-comfort/open-meteo";
 import { fakeFetch, HOUR, T0, type FakeOptions } from "@route-comfort/open-meteo/test-support";
 import { assessment, departureOf, NOON_MS } from "../helpers/assessment";
 import { HOUR_MS, hazard, rated, segment } from "../helpers/reports";
-import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
+import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
+import { readSpeedModel, type PolarService } from "../../src/plugin/polarManagement";
+import { fakePolarService } from "../helpers/polarManagement";
 import { loadBoatModels } from "@route-comfort/boat";
 import type { Here } from "../../src/plugin/here";
 
@@ -22,7 +24,6 @@ const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {
 };
 /** Defaults, plus the one thing a boat must give: its length. */
 const SETTINGS = withDefaults({ boat: { loaM: 11.25 } });
-const POLAR = fixturePolarText();
 
 const PUGET = ROUTES.puget?.points ?? [];
 /** A little off the track between the second and third waypoints. */
@@ -45,7 +46,7 @@ function setup(over: Partial<ServiceDeps> = {}, fake: FakeOptions = {}, settings
     source,
     store,
     settings: () => settings,
-    polarText: () => POLAR,
+    speedModel: () => readSpeedModel(fakePolarService(), 5),
     boatSources: () => ({ signalK: {}, model: null, warnings: [] }),
     now,
     here: () => Promise.resolve(HERE),
@@ -154,10 +155,65 @@ describe("createService.assess", () => {
     expect(prepared).toEqual([]);
   });
 
-  it("carries a polar warning and still assesses at the fallback speed", async () => {
-    const a = await setup({ polarText: () => "nonsense" }).service.assess({ routeId: "puget" });
-    expect(a.warnings[0]).toMatch(/^Polar file could not be used/);
-    expect(a.departures).toHaveLength(4);
+  describe("boat speed from Polar Management", () => {
+    const stoppedResult = { value: null, state: { available: false, reason: "provider_stopped" } } as const;
+    /** A service that answers `answered` speed lookups and then reports that the provider stopped. */
+    const stoppingAfter = (answered: number): PolarService => {
+      const service = fakePolarService();
+      const handle = service.activePolar();
+      let calls = 0;
+      return { ...service, activePolar: () => ({ ...handle, speedAt: (q) => (calls++ < answered ? handle.speedAt(q) : stoppedResult) }) };
+    };
+
+    it("times the route from the active polar, says which, and has no polar warning", async () => {
+      const a = await setup({ speedModel: () => readSpeedModel(fakePolarService(), 5) }).service.assess({ routeId: "puget" });
+      expect(a.polar).toEqual({ name: "Fixture polar", provider: "Polar Management", performanceFactor: 1 });
+      expect(a.warnings.filter((w) => /polar/i.test(w))).toEqual([]);
+      const modes = new Set(a.departures.flatMap((d) => d.segments.map((s) => s.mode)));
+      expect(modes).not.toEqual(new Set(["motoring"]));
+    });
+
+    it("assesses at the fixed speed with a warning, and no polar field, when Polar Management is not installed", async () => {
+      const a = await setup({ speedModel: () => readSpeedModel(undefined, 5) }).service.assess({ routeId: "puget" });
+      expect(a.warnings).toContain("Polar Management is not installed: the boat sails at the fixed 5.0 kn");
+      expect("polar" in a).toBe(false);
+      expect(a.departures).toHaveLength(4);
+    });
+
+    it("reads the speed model once for each assessment", async () => {
+      let reads = 0;
+      const speedModel = () => {
+        reads += 1;
+        return readSpeedModel(fakePolarService(), 5);
+      };
+      await setup({ speedModel }).service.assess({ routeId: "puget" });
+      expect(reads).toBe(1);
+    });
+
+    it("completes when the provider stops partway, with one warning naming why and the affected segments' notes", async () => {
+      const a = await setup({ speedModel: () => readSpeedModel(stoppingAfter(20), 5) }).service.assess({ routeId: "puget" });
+      const stopped = a.warnings.filter((w) => w.includes("provider_stopped"));
+      expect(stopped).toEqual([
+        "Polar Management stopped answering during this assessment (provider_stopped): the affected segments motor at the fixed 5.0 kn.",
+      ]);
+      expect(a.warnings.filter((w) => w.includes("stopped answering"))).toHaveLength(1);
+      const notes = a.departures.flatMap((d) => d.segments.flatMap((s) => s.notes));
+      expect(notes.some((n) => n.includes("provider_stopped") && n.includes("motoring"))).toBe(true);
+      expect(a.departures).toHaveLength(4);
+    });
+
+    it("adds no stopped warning when every call is answered", async () => {
+      const a = await setup().service.assess({ routeId: "puget" });
+      expect(a.warnings.some((w) => w.includes("stopped answering"))).toBe(false);
+    });
+
+    it("carries the stopped warning on a survey too", async () => {
+      const survey = await setup({ speedModel: () => readSpeedModel(stoppingAfter(20), 5) }).service.survey({
+        routeIds: ["puget"],
+        from: { departures: [new Date(T0).toISOString()] },
+      });
+      expect(survey.warnings.filter((w) => w.includes("provider_stopped"))).toHaveLength(1);
+    });
   });
 
   it("404s an unknown route", async () => {

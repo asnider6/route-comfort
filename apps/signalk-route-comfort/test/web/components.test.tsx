@@ -36,7 +36,7 @@ function result(): Assessment {
       { startMs: T0 + 6 * H, specs: [calm()] },
       { startMs: T0, specs: [calm(), [starboard, port], "noForecast", rated({ heel: "high" })] },
     ],
-    { advisory: ADVISORY, warnings: ["Polar file could not be used: no header row. Using the fallback speed of 5 kn."] },
+    { advisory: ADVISORY, warnings: ["Polar Management is not installed: the boat sails at the fixed 5.0 kn"] },
   );
 }
 
@@ -120,7 +120,7 @@ describe("App", () => {
     const banner = screen.getByRole("region", { name: "Advisory" });
     expect(banner.textContent).toContain("meteofrance_wave run 2026-12-03 00:00 UTC");
     expect(banner.textContent).toContain("gfs_seamless run about 2026-12-03 06:00 UTC");
-    expect(banner.textContent).toContain("Polar file could not be used");
+    expect(banner.textContent).toContain("Polar Management is not installed");
   });
 
   it("shows the departure cards in time order, the earliest selected, each with its headline", async () => {

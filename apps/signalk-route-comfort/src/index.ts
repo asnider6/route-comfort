@@ -14,7 +14,8 @@ import { createAssessmentProvider } from "./plugin/resourceProvider";
 import { registerRoutes } from "./plugin/router";
 import { readSignalKBoat } from "@route-comfort/boat/signalk";
 import { createService, serviceError, type AssessmentService } from "./plugin/service";
-import { settingsSchema, toAssessConfig, withDefaults, type PluginSettings } from "./plugin/settings";
+import { latestPolarService, readSpeedModel, type PolarService } from "./plugin/polarManagement";
+import { retiredSettingWarnings, settingsSchema, toAssessConfig, withDefaults, type PluginSettings } from "./plugin/settings";
 import { createStore, type AssessmentStore } from "./plugin/store";
 import { createOpenMeteoSource } from "@route-comfort/open-meteo";
 
@@ -68,15 +69,17 @@ function fileState(path: string): FreeboardState {
   };
 }
 
-/** The polar file's text, or null with the reason it could not be read; no path set is not a problem. */
-function readPolar(polarPath: string | undefined): { readonly text: string | null; readonly problems: readonly string[] } {
-  if (polarPath === undefined || polarPath === "") return { text: null, problems: [] };
-  try {
-    return { text: readFileSync(polarPath, "utf8"), problems: [] };
-  } catch (e) {
-    return { text: null, problems: [`Polar file ${polarPath} could not be read (${message(e)}). Using the fallback speed.`] };
-  }
+/** Polar Management's property: its record carries the in-process service while it runs. */
+const POLAR_PROPERTY = "polarManagement";
+
+/** What the plugin knows of Polar Management between start and stop; a new run starts a new generation. */
+interface PolarFeed {
+  readonly generation: number;
+  readonly service: PolarService | undefined;
+  readonly unsubscribe: () => void;
 }
+
+const idleFeed = (generation: number): PolarFeed => ({ generation, service: undefined, unsubscribe: () => undefined });
 
 export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>): Plugin {
   const here = (): Promise<Here> =>
@@ -87,6 +90,8 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
   const now = deps?.now ?? Date.now;
   // eslint-disable-next-line functional/no-let -- plugin lifetime state
   let running: Running | undefined;
+  // eslint-disable-next-line functional/no-let -- plugin lifetime state: the latest Polar Management service, replaced as records arrive
+  let polarFeed: PolarFeed = idleFeed(0);
 
   // The model list is read once, at construction. If it can't be, the plugin runs with an empty list and says so at start.
   const noModels: BoatModels = loadBoatModels({ boats: [] });
@@ -139,8 +144,14 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
 
     start(options: unknown) {
       const settings: PluginSettings = withDefaults(options);
-      const polar = readPolar(settings.boat.polarPath);
-      const polarText = polar.text;
+      polarFeed.unsubscribe();
+      const generation = polarFeed.generation + 1;
+      polarFeed = idleFeed(generation);
+      // The server may call back at once with what was published before we started. A callback from an earlier run is ignored.
+      const unsubscribe = app.onPropertyValues(POLAR_PROPERTY, (history) => {
+        if (polarFeed.generation === generation) polarFeed = { ...polarFeed, service: latestPolarService(history) };
+      });
+      polarFeed = { ...polarFeed, unsubscribe };
       // Signal K is read at assessment time only, so this check sees settings and the model alone. When neither
       // has a length, a stand-in Signal K length lets every other problem still surface; the gap is a note.
       const chosen = modelSource(boatModels, settings.boat.model);
@@ -151,12 +162,12 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
       };
       const configProblems = ((): readonly string[] => {
         try {
-          return toAssessConfig(settings, polarText, startSources).warnings;
+          return toAssessConfig(settings, null, startSources).warnings;
         } catch (e) {
           return [message(e)];
         }
       })();
-      const problems = [...polar.problems, ...(loaded.problem === null ? [] : [loaded.problem]), ...configProblems];
+      const problems = [...retiredSettingWarnings(options), ...(loaded.problem === null ? [] : [loaded.problem]), ...configProblems];
       const notes = lengthFromSettingsOrModel ? [] : [LENGTH_NOTE];
 
       const dataDir = app.getDataDirPath();
@@ -190,7 +201,7 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
           source,
           store: assessments,
           settings: () => settings,
-          polarText: () => polarText,
+          speedModel: () => readSpeedModel(polarFeed.service, settings.boat.fallbackSpeedKn),
           boatSources() {
             const sk = readSignalKBoat((path) => app.getSelfPath(path));
             const m = modelSource(boatModels, settings.boat.model);
@@ -214,6 +225,8 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
     },
 
     stop() {
+      polarFeed.unsubscribe();
+      polarFeed = idleFeed(polarFeed.generation + 1);
       running = undefined;
     },
 

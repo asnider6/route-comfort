@@ -14,6 +14,7 @@ import {
   joinRuleFor,
   pointsToAssess,
   serviceError,
+  speedFailureWarnings,
   type AssessRequest,
   type FixedStart,
 } from "./inputs";
@@ -102,7 +103,7 @@ type Prepared =
 export async function runSurvey(req: SurveyRequest, deps: ServiceDeps): Promise<Survey> {
   const { routeIds, fixedDeparturesMs } = checked(req);
   const settings = deps.settings();
-  const { config, warnings } = await configFor(req.tolerance, deps);
+  const { config, warnings, speed } = await configFor(req.tolerance, deps);
 
   const nowMs = deps.now();
   const here = fixedDeparturesMs === undefined ? await failingWith(500, () => deps.here()) : undefined;
@@ -165,5 +166,11 @@ export async function runSurvey(req: SurveyRequest, deps: ServiceDeps): Promise<
     "summary" in c ? { ...c, summary: differenced[raw.slice(0, i).filter((r) => "summary" in r).length] ?? c.summary } : c,
   );
 
-  return { forecast: grid.meta, advisory: advisoryText(grid.meta), warnings, cells };
+  // The summaries have been computed: only now is it known which polar calls failed.
+  return {
+    forecast: grid.meta,
+    advisory: advisoryText(grid.meta),
+    warnings: [...warnings, ...speedFailureWarnings(speed, settings.boat.fallbackSpeedKn)],
+    cells,
+  };
 }

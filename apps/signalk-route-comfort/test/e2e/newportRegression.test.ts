@@ -7,15 +7,16 @@ import { assessRoute, routeSummaries, type AssessConfig } from "../../src/core/a
 import type { BoatProfile } from "@route-comfort/boat";
 import { LEVEL_RANK, apparentWind } from "@route-comfort/sea-state";
 import { DISCOMFORT_KINDS } from "../../src/core/discomfortSet";
-import { parsePolar, polarSpeedModel, segmentMaxLengthM } from "@route-comfort/route-timing";
+import { segmentMaxLengthM } from "@route-comfort/route-timing";
 import { heelRad, defaultSailPlanConfig, isHeelSailing } from "@route-comfort/sail-plan";
 import { recordFor, segmentHazards } from "../../src/core/report";
 import { resolveThresholds } from "../../src/core/thresholds";
 import { knToMps } from "@route-comfort/kernel";
 import { createFreeboardWriter } from "../../src/plugin/freeboard";
 import { assessment } from "../helpers/assessment";
+import { readSpeedModel } from "../../src/plugin/polarManagement";
+import { fakePolarService } from "../helpers/polarManagement";
 import { PS37_CAT_B, PS37_PROFILE } from "../helpers/boatProfiles";
-import { fixturePolarText } from "@route-comfort/route-timing/test-support";
 import { loadRunFixture } from "../helpers/runFixture";
 
 const RECORDED_RUN = 3;
@@ -24,7 +25,7 @@ const fixture = loadRunFixture();
 const configFor = (boat: BoatProfile): AssessConfig => ({
   segmentMaxLengthM: segmentMaxLengthM(5, 5, 60),
   sailing: {
-    speedModel: polarSpeedModel(parsePolar(fixturePolarText())),
+    speedModel: readSpeedModel(fakePolarService(), 5).model,
     fallbackSpeedMps: knToMps(5),
     minSailSpeedMps: knToMps(3),
   },

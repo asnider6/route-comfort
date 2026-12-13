@@ -57,7 +57,9 @@
       "fetchedAt": "2026-12-03T00:00:00.000Z"
     },
     "advisory": "Advisory only. Based on the Open-Meteo forecast: meteofrance_wave run 2026-12-03 00:00 UTC, gfs_seamless run about 2026-12-03 12:00 UTC. Thresholds are provisional rules of thumb.",
-    "warnings": [],
+    "warnings": [
+      "Polar Management is not installed: the boat sails at the fixed 5.0 kn"
+    ],
     "boat": {
       "loaM": {
         "value": 11.25,

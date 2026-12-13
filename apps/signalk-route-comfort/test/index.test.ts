@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import type { ResourceProvider, ServerAPI } from "@signalk/server-api";
+import type { PropertyValue, ResourceProvider, ServerAPI } from "@signalk/server-api";
 import express from "express";
 import request from "supertest";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -13,6 +13,7 @@ import { fakeApp } from "./helpers/fakeApp";
 import { fakeFetch, T0 } from "@route-comfort/open-meteo/test-support";
 import { pluginRouter } from "./helpers/pluginRouter";
 import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
+import { fakePolarService, polarHistory, polarRecord } from "./helpers/polarManagement";
 
 const ROUTE_ID = "a1b2c3d4-0000-4000-8000-000000000001";
 const points = loadFixtureRoute("puget-sound");
@@ -127,22 +128,11 @@ describe("start", () => {
     expect(res.body).toEqual({ error: "route needs at least two distinct points" });
   });
 
-  it("reports a bad polar path but keeps running on the fallback speed", async () => {
+  it("reports a saved polarPath as no longer read, and keeps running", async () => {
     const { plugin, http, errors } = setup();
-    plugin.start({ boat: { loaM: 11.25, polarPath: "/nonexistent/polar.csv" } }, () => undefined);
-    expect(errors).toHaveLength(1);
-    expect(errors[0]).toMatch(/\/nonexistent\/polar\.csv/);
-    expect(errors[0]).toMatch(/ENOENT|no such file/);
-    const res = await request(http).post("/assess").send({ routeId: ROUTE_ID });
-    expect(res.status).toBe(200);
-  });
-
-  it("reports a polar that will not parse", () => {
-    const { plugin, errors, dataDir } = setup();
-    const path = join(dataDir, "polar.csv");
-    writeFileSync(path, "not a polar");
-    plugin.start({ boat: { loaM: 11.25, polarPath: path } }, () => undefined);
-    expect(errors[0]).toMatch(/^Polar file could not be used/);
+    plugin.start({ boat: { loaM: 11.25, polarPath: "/x.csv" } }, () => undefined);
+    expect(errors).toEqual(["polarPath is no longer read: import the file into Polar Management and select it."]);
+    expect((await request(http).post("/assess").send({ routeId: ROUTE_ID })).status).toBe(200);
   });
 
   it("reports bad settings by name", () => {
@@ -286,5 +276,122 @@ describe("stop", () => {
     void plugin.stop();
     expect((await request(http).get("/assessments")).status).toBe(503);
     expect((await request(http).get("/capabilities")).status).toBe(503);
+  });
+});
+
+/** A server's property values for one name: records each listener, lets a test deliver a history, counts unsubscribes. */
+function polarFeed() {
+  const names: string[] = [];
+  const listeners: ((history: (PropertyValue | undefined)[]) => void)[] = [];
+  const counts = { unsubscribed: 0 };
+  const onPropertyValues: ServerAPI["onPropertyValues"] = (name, cb) => {
+    names.push(name);
+    listeners.push(cb);
+    return () => {
+      counts.unsubscribed += 1;
+    };
+  };
+  const deliver = (...records: readonly PropertyValue[]): void => {
+    listeners.forEach((cb) => {
+      cb(polarHistory(...records) as (PropertyValue | undefined)[]);
+    });
+  };
+  return { names, listeners, counts, onPropertyValues, deliver };
+}
+
+describe("Polar Management", () => {
+  const assess = async (http: ReturnType<typeof setup>["http"]): Promise<Assessment> =>
+    ((await request(http).post("/assess").send({ routeId: ROUTE_ID })).body as { assessment: Assessment }).assessment;
+  const NOT_INSTALLED = "Polar Management is not installed: the boat sails at the fixed 5.0 kn";
+
+  it("subscribes to its property once when it starts, and unsubscribes when it stops", () => {
+    const feed = polarFeed();
+    const { plugin } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    expect(feed.names).toEqual(["polarManagement"]);
+    expect(feed.counts.unsubscribed).toBe(0);
+    void plugin.stop();
+    expect(feed.counts.unsubscribed).toBe(1);
+  });
+
+  it("assesses at the fixed speed with a warning until a record arrives", async () => {
+    const feed = polarFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    const a = await assess(http);
+    expect(a.warnings).toContain(NOT_INSTALLED);
+    expect("polar" in a).toBe(false);
+  });
+
+  it("times the next assessment from a record delivered after start", async () => {
+    const feed = polarFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    feed.deliver(polarRecord(fakePolarService()));
+    const a = await assess(http);
+    expect(a.polar).toEqual({ name: "Fixture polar", provider: "Polar Management", performanceFactor: 1 });
+    expect(a.warnings).not.toContain(NOT_INSTALLED);
+  });
+
+  it("uses a record that was already there when it started", async () => {
+    const { plugin, http } = setup(
+      {},
+      {
+        onPropertyValues: (_name, cb) => {
+          cb(polarHistory(polarRecord(fakePolarService())) as (PropertyValue | undefined)[]);
+          return () => undefined;
+        },
+      },
+    );
+    plugin.start(BOAT, () => undefined);
+    expect((await assess(http)).polar?.name).toBe("Fixture polar");
+  });
+
+  it("ignores a delivery after it has stopped, without throwing", async () => {
+    const feed = polarFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    void plugin.stop();
+    expect(() => {
+      feed.deliver(polarRecord(fakePolarService()));
+    }).not.toThrow();
+    plugin.start(BOAT, () => undefined);
+    // The listener from the first run is gone: only the second run's listener may set the service.
+    const [first] = feed.listeners;
+    first?.(polarHistory(polarRecord(fakePolarService())) as (PropertyValue | undefined)[]);
+    expect("polar" in (await assess(http))).toBe(false);
+  });
+
+  it("replaces the service when a newer record arrives after a restart", async () => {
+    const feed = polarFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    feed.listeners[0]?.(polarHistory(polarRecord(fakePolarService({ performanceFactor: 1 }))) as (PropertyValue | undefined)[]);
+    void plugin.stop();
+    plugin.start(BOAT, () => undefined);
+    feed.listeners[1]?.(
+      polarHistory(polarRecord(fakePolarService({ performanceFactor: 1 })), polarRecord(fakePolarService({ performanceFactor: 0.9 }))) as (
+        PropertyValue | undefined
+      )[],
+    );
+    expect((await assess(http)).polar?.performanceFactor).toBe(0.9);
+  });
+
+  it("goes back to the fixed speed when the newest record says it is unavailable", async () => {
+    const feed = polarFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    feed.deliver(polarRecord(fakePolarService()), polarRecord(fakePolarService({ available: false })));
+    const a = await assess(http);
+    expect(a.warnings).toContain(NOT_INSTALLED);
+    expect("polar" in a).toBe(false);
+  });
+
+  it("subscribes only once when started twice without a stop, dropping the earlier subscription", () => {
+    const feed = polarFeed();
+    const { plugin } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    plugin.start(BOAT, () => undefined);
+    expect(feed.counts.unsubscribed).toBe(1);
   });
 });

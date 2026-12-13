@@ -11,6 +11,7 @@ import { nmToM, type LatLon } from "@route-comfort/kernel";
 import type { SeaStateSource } from "@route-comfort/open-meteo";
 import type { FreeboardWriter } from "./freeboard";
 import type { Here } from "./here";
+import type { SpeedModelRead } from "./polarManagement";
 import {
   advisoryText,
   configFor,
@@ -20,6 +21,7 @@ import {
   MAX_SEGMENTS,
   pointsToAssess,
   serviceError,
+  speedFailureWarnings,
   type AssessRequest,
   type FixedStart,
   type ServiceError,
@@ -50,7 +52,8 @@ export interface ServiceDeps {
   source: SeaStateSource;
   store: AssessmentStore;
   settings: () => PluginSettings;
-  polarText: () => string | null;
+  /** The boat speed model from the active polar, if any; read once per request. */
+  speedModel: () => SpeedModelRead;
   /** The boat's Signal K figures, chosen model and their warnings; called once per assessment. */
   boatSources: () => BoatSourcesRead;
   now: () => number;
@@ -174,7 +177,7 @@ export function createService(deps: ServiceDeps): AssessmentService {
     if (req.from === undefined && (typeof asked !== "string" || asked === "")) throw serviceError(400, "routeId is required");
 
     const settings = deps.settings();
-    const { config, preset, overrides, warnings } = await configFor(req.tolerance, deps);
+    const { config, preset, overrides, warnings, speed } = await configFor(req.tolerance, deps);
 
     const nowMs = deps.now();
     const start = req.from === undefined ? undefined : await resolveStart(req, req.from, deps, nowMs);
@@ -203,6 +206,8 @@ export function createService(deps: ServiceDeps): AssessmentService {
     );
 
     const result = assessRoute(points, departuresMs, config, grid.lookup);
+    // The timeline has run: only now is it known which polar calls failed.
+    const allWarnings = [...warnings, ...speedFailureWarnings(speed, settings.boat.fallbackSpeedKn)];
     const assessment: Assessment = {
       schemaVersion: SCHEMA_VERSION,
       id: randomUUID(),
@@ -220,10 +225,11 @@ export function createService(deps: ServiceDeps): AssessmentService {
       },
       forecast: grid.meta,
       advisory: advisoryText(grid.meta),
-      warnings: [...warnings],
+      warnings: allWarnings,
       boat: config.boat,
       sources: { hazards: { ...HAZARD_SOURCE }, discomfort: { ...DISCOMFORT_SOURCE } },
       departures: result.departures,
+      ...(speed.polar === null ? {} : { polar: speed.polar }),
     };
 
     await deps.store.save(assessment);

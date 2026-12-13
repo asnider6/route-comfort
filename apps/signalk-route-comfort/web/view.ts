@@ -410,9 +410,12 @@ const boatFigures = (b: BoatProfile): readonly { readonly label: string; readonl
 const fmtField = (field: keyof BoatFields, value: number): string => FIGURES.find((f) => f.field === field)?.format(value) ?? String(value);
 const labelOf = (field: keyof BoatFields): string => FIGURES.find((f) => f.field === field)?.label ?? field;
 
-/** Where each of the boat's figures came from, then one line per disagreement between sources. */
+/** Where each of the boat's figures came from, the polar that timed the route if there was one, then one line per disagreement between sources. */
 export const boatSourcesLines = (a: Readonly<Assessment>): readonly string[] => [
   ...boatFigures(a.boat).map((f) => `${f.label} ${f.value}: ${shortProvenance(f.provenance)}`),
+  ...(a.polar === undefined
+    ? []
+    : [`Polar: ${a.polar.name ?? "unnamed"} (${a.polar.provider}, performance factor ${a.polar.performanceFactor})`]),
   ...a.boat.conflicts.map((c) => `${labelOf(c.field)}: ${c.values.map((v) => `${v.source} ${fmtField(c.field, v.value)}`).join(", ")}`),
 ];
 

@@ -9,6 +9,7 @@ import { M_PER_NM, type LatLon } from "@route-comfort/kernel";
 import { isBoatLengthMissing } from "@route-comfort/boat";
 import type { ForecastMeta } from "@route-comfort/open-meteo";
 import type { Here } from "./here";
+import type { SpeedModelRead } from "./polarManagement";
 import type { ServiceDeps } from "./service";
 import { overridesToSi, retiredOverrideWarnings, toAssessConfig, type UserThresholds } from "./settings";
 
@@ -89,18 +90,21 @@ const midpointsOf = (points: readonly LatLon[], maxLengthM: number): LatLon[] =>
 /** The assessment config for this request: settings, polar, boat, then the preset and overrides. 500 for broken settings, 409 for a boat with no length, 400 for a bad tolerance. */
 export async function configFor(
   tolerance: AssessRequest["tolerance"],
-  deps: Pick<ServiceDeps, "settings" | "polarText" | "boatSources">,
+  deps: Pick<ServiceDeps, "settings" | "speedModel" | "boatSources">,
 ): Promise<{
   readonly config: AssessConfig;
   readonly preset: Preset;
   readonly overrides: ReturnType<typeof overridesToSi>;
   readonly warnings: readonly string[];
+  /** What the boat's polar is, and which of its calls failed while the timeline ran; read the failures after timing. */
+  readonly speed: SpeedModelRead;
 }> {
   // Settings first: if they are broken it's the server's problem, not the request's. A boat with no length is the skipper's to fill in.
   const settings = deps.settings();
+  const speed = deps.speedModel();
   const base = await failingWith(
     (e) => (isBoatLengthMissing(e) ? 409 : 500),
-    () => toAssessConfig(settings, deps.polarText(), deps.boatSources()),
+    () => toAssessConfig(settings, speed.model, deps.boatSources()),
   );
 
   const preset: unknown = tolerance?.preset ?? settings.tolerance.preset;
@@ -117,8 +121,24 @@ export async function configFor(
     const retiredWarnings = retiredOverrideWarnings(tolerance?.overrides).filter((w) => !base.warnings.includes(w));
     return { overrides, retiredWarnings, thresholds: resolveThresholds(preset as Preset, overrides) };
   });
-  return { config: { ...base.config, thresholds }, preset: preset as Preset, overrides, warnings: [...base.warnings, ...retiredWarnings] };
+  return {
+    config: { ...base.config, thresholds },
+    preset: preset as Preset,
+    overrides,
+    warnings: [...speed.warnings, ...base.warnings, ...retiredWarnings],
+    speed,
+  };
 }
+
+/** The one warning for polar calls that failed while the route was timed; none when every call was answered. */
+export const speedFailureWarnings = (speed: SpeedModelRead, fallbackSpeedKn: number): readonly string[] => {
+  const reasons = speed.failures();
+  return reasons.length === 0
+    ? []
+    : [
+        `Polar Management stopped answering during this assessment (${reasons.join(", ")}): the affected segments motor at the fixed ${fallbackSpeedKn.toFixed(1)} kn.`,
+      ];
+};
 
 /** How the boat joins this route: the course's next point if it is the active route and names one, else the nearest waypoint. */
 export const joinRuleFor = (here: Here, routeId: string): JoinRule => {

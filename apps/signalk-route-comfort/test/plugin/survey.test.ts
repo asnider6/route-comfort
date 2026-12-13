@@ -11,7 +11,9 @@ import { MAX_SURVEY_SEGMENT_DEPARTURES, type SurveyCell } from "../../src/plugin
 import { segmentMaxLengthM } from "@route-comfort/route-timing";
 import { createOpenMeteoSource, type SeaStateSource } from "@route-comfort/open-meteo";
 import { fakeFetch, HOUR, T0 } from "@route-comfort/open-meteo/test-support";
-import { fixturePolarText, loadFixtureRoute } from "@route-comfort/route-timing/test-support";
+import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
+import { readSpeedModel } from "../../src/plugin/polarManagement";
+import { fakePolarService } from "../helpers/polarManagement";
 
 const PUGET = loadFixtureRoute("puget-sound");
 const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {
@@ -27,7 +29,6 @@ const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {
   },
 };
 const SETTINGS = withDefaults({ boat: { loaM: 11.25 } });
-const POLAR = fixturePolarText();
 const T0_ISO = new Date(T0).toISOString();
 
 /** A little off the track between the second and third waypoints. */
@@ -50,7 +51,7 @@ function setup(over: Partial<ServiceDeps> = {}) {
     source: createOpenMeteoSource({ fetch: fake.fetch, now, cacheMinutes: 60 }),
     store,
     settings: () => SETTINGS,
-    polarText: () => POLAR,
+    speedModel: () => readSpeedModel(fakePolarService(), 5),
     boatSources: () => ({ signalK: {}, model: null, warnings: [] }),
     now,
     here: () => Promise.resolve(HERE),

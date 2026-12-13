@@ -11,7 +11,7 @@ import {
   type KeelType,
   type SourceConflict,
 } from "@route-comfort/boat";
-import { type Polar, parsePolar, polarSpeedModel, segmentMaxLengthM } from "@route-comfort/route-timing";
+import { type BoatSpeedModel, segmentMaxLengthM } from "@route-comfort/route-timing";
 import {
   calibrate,
   DEFAULT_DOWNWIND_REEF_TWS_KN,
@@ -131,8 +131,6 @@ export interface PluginSettings {
      * makes the ship formula match a yacht measured with its rig up, so it also stands in for the mast's roll inertia.
      */
     assumedGmM: number;
-    /** An ORC/OpenCPN CSV polar; without one the boat sails at fallbackSpeedKn. */
-    polarPath?: string;
     fallbackSpeedKn: number;
     minSailSpeedKn: number;
     rollPeriodS?: number;
@@ -195,13 +193,24 @@ const OPTIONAL_BOAT_KEYS: ReadonlySet<string> = new Set([
   "keelType",
   "designCategory",
   "model",
-  "polarPath",
   "rollPeriodS",
 ] satisfies readonly (keyof PluginSettings["boat"])[]);
 
+/** Boat settings that were once offered and are no longer read. */
+const RETIRED_BOAT_KEYS: ReadonlySet<string> = new Set(["polarPath"]);
+
 /** An optional boat setting saved as null (a cleared field in the Admin UI) is one that was not entered. */
 const withoutNullOptionals = (boat: Readonly<Record<string, unknown>>): Record<string, unknown> =>
-  Object.fromEntries(Object.entries(boat).filter(([k, v]) => !(v === null && OPTIONAL_BOAT_KEYS.has(k))));
+  Object.fromEntries(Object.entries(boat).filter(([k, v]) => !RETIRED_BOAT_KEYS.has(k) && !(v === null && OPTIONAL_BOAT_KEYS.has(k))));
+
+/** One warning for each saved setting that is no longer read, so it doesn't go unnoticed. */
+export const retiredSettingWarnings = (raw: unknown): readonly string[] => {
+  const boat = isRecord(raw) && isRecord(raw.boat) ? raw.boat : {};
+  const polarPath = boat.polarPath;
+  return polarPath === undefined || polarPath === null || polarPath === ""
+    ? []
+    : ["polarPath is no longer read: import the file into Polar Management and select it."];
+};
 
 const OPTIONAL_SAIL_PLAN_KEYS: ReadonlySet<string> = new Set([
   "reefPointAwsKn",
@@ -424,28 +433,17 @@ export const conflictWarning = (c: SourceConflict): string =>
 
 export const conflictWarnings = (boat: BoatProfile): readonly string[] => boat.conflicts.map(conflictWarning);
 
-/** The polar, or a warning saying why it could not be used and that the fallback speed applies. */
-const readPolar = (polarText: string | null, fallbackSpeedKn: number): { polar: Polar | null; warnings: readonly string[] } => {
-  if (polarText === null) return { polar: null, warnings: [] };
-  try {
-    return { polar: parsePolar(polarText), warnings: [] };
-  } catch (e) {
-    const why = (e instanceof Error ? e.message : String(e)).replace(/\.$/, "");
-    return { polar: null, warnings: [`Polar file could not be used: ${why}. Using the fallback speed of ${fallbackSpeedKn} kn.`] };
-  }
-};
-
+/** The assessment config; `speedModel` is the boat's speed from its polar, or null to sail at the fixed fallback speed. */
 export function toAssessConfig(
   s: PluginSettings,
-  polarText: string | null,
+  speedModel: BoatSpeedModel | null,
   sources: BoatSourcesRead,
 ): { config: AssessConfig; warnings: string[] } {
   validateSettings(s);
-  const { polar, warnings: polarWarnings } = readPolar(polarText, s.boat.fallbackSpeedKn);
   const config: AssessConfig = {
     segmentMaxLengthM: segmentMaxLengthM(s.segmentMaxNm, s.boat.fallbackSpeedKn, s.segmentMaxMinutes),
     sailing: {
-      speedModel: polar === null ? null : polarSpeedModel(polar),
+      speedModel,
       fallbackSpeedMps: knToMps(s.boat.fallbackSpeedKn),
       minSailSpeedMps: knToMps(s.boat.minSailSpeedKn),
     },
@@ -461,7 +459,7 @@ export function toAssessConfig(
   };
   return {
     config,
-    warnings: [...retiredOverrideWarnings(s.tolerance.overrides), ...polarWarnings, ...sources.warnings, ...conflictWarnings(config.boat)],
+    warnings: [...retiredOverrideWarnings(s.tolerance.overrides), ...sources.warnings, ...conflictWarnings(config.boat)],
   };
 }
 
@@ -523,15 +521,10 @@ export const settingsSchema = (modelNames: readonly string[]) => ({
           description:
             "Used to estimate the roll period when you have not entered one. The default 0.5 m matches a measured 34 ft yacht with its rig up; timing the roll at the dock is better.",
         }),
-        polarPath: {
-          type: "string",
-          title: "Polar file path",
-          description: "ORC/OpenCPN CSV polar (TWS in kn across, TWA in ° down). Without one, the fallback speed is used.",
-        },
         fallbackSpeedKn: num("Fallback speed (kn)", {
           default: DEFAULT_SETTINGS.boat.fallbackSpeedKn,
           exclusiveMinimum: 0,
-          description: "Used without a polar, and when motoring.",
+          description: "Used without an active polar in Polar Management, and when motoring.",
         }),
         minSailSpeedKn: num("Minimum sailing speed (kn)", {
           default: DEFAULT_SETTINGS.boat.minSailSpeedKn,

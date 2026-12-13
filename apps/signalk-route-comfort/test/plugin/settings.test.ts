@@ -2,10 +2,17 @@ import { describe, expect, it } from "vitest";
 import { MODERATE, resolveThresholds } from "../../src/core/thresholds";
 import { degToRad, knToMps, nmToM } from "@route-comfort/kernel";
 import { DEFAULT_SAIL_STEPS } from "@route-comfort/sail-plan";
-import { parsePolar, polarSpeedModel } from "@route-comfort/route-timing";
-import { DEFAULT_SETTINGS, overridesToSi, settingsSchema, toAssessConfig, withDefaults } from "../../src/plugin/settings";
+import {
+  DEFAULT_SETTINGS,
+  overridesToSi,
+  retiredSettingWarnings,
+  settingsSchema,
+  toAssessConfig,
+  withDefaults,
+} from "../../src/plugin/settings";
+import { fakePolarService } from "../helpers/polarManagement";
+import { readSpeedModel } from "../../src/plugin/polarManagement";
 
-const POLAR = "twa/tws;6;10\n45;4.5;5.8\n90;5.6;6.9\n150;4.9;6.5\n";
 /** The defaults plus the one thing a boat must give: its length. */
 const WITH_LOA = withDefaults({ boat: { loaM: 11.25 } });
 const NO_SOURCES = { signalK: {}, model: null, warnings: [] } as const;
@@ -84,19 +91,12 @@ describe("toAssessConfig", () => {
     expect(JSON.stringify(boat.rollPeriodS.provenance)).toContain("assumed GM of 0.8 m");
   });
 
-  it("parses a polar", () => {
-    const { config, warnings } = toAssessConfig(WITH_LOA, POLAR, NO_SOURCES);
-    expect(config.sailing.speedModel?.speedAt(knToMps(10), degToRad(90))).toBe(
-      polarSpeedModel(parsePolar(POLAR)).speedAt(knToMps(10), degToRad(90)),
-    );
+  it("carries a speed model into the sailing config", () => {
+    const { model } = readSpeedModel(fakePolarService(), 5);
+    const { config, warnings } = toAssessConfig(WITH_LOA, model, NO_SOURCES);
+    expect(config.sailing.speedModel).toBe(model);
+    expect(config.sailing.speedModel?.speedAt(knToMps(10), degToRad(90))).toBeGreaterThan(0);
     expect(warnings).toEqual([]);
-  });
-
-  it("falls back to the fixed speed with a warning naming the error when the polar is bad", () => {
-    const { config, warnings } = toAssessConfig(WITH_LOA, "not a polar", NO_SOURCES);
-    expect(config.sailing.speedModel).toBeNull();
-    expect(warnings).toHaveLength(1);
-    expect(warnings[0]).toMatch(/^Polar file could not be used: .+\. Using the fallback speed of 5 kn\.$/);
   });
 
   it("passes the roll period through as entered", () => {
@@ -147,11 +147,17 @@ describe("withDefaults", () => {
   });
 
   it("keeps what was set and fills the rest, nested too", () => {
-    const s = withDefaults({ boat: { polarPath: "/polars/boat.csv" }, cacheMinutes: 0, windModel: "ecmwf_ifs025" });
-    expect(s.boat).toEqual({ ...DEFAULT_SETTINGS.boat, polarPath: "/polars/boat.csv" });
+    const s = withDefaults({ boat: { loaM: 11.25 }, cacheMinutes: 0, windModel: "ecmwf_ifs025" });
+    expect(s.boat).toEqual({ ...DEFAULT_SETTINGS.boat, loaM: 11.25 });
     expect(s.cacheMinutes).toBe(0);
     expect(s.windModel).toBe("ecmwf_ifs025");
     expect(s.tolerance).toEqual(DEFAULT_SETTINGS.tolerance);
+  });
+
+  it("ignores a saved polarPath", () => {
+    const s = withDefaults({ boat: { loaM: 11.25, polarPath: "/polars/boat.csv" } });
+    expect(s.boat).toEqual({ ...DEFAULT_SETTINGS.boat, loaM: 11.25 });
+    expect("polarPath" in s.boat).toBe(false);
   });
 
   it("does not share arrays with the defaults", () => {
@@ -294,7 +300,6 @@ describe("null in an optional boat setting", () => {
     "keelType",
     "designCategory",
     "model",
-    "polarPath",
     "rollPeriodS",
   ] as const;
 
@@ -391,5 +396,30 @@ describe("sail plan settings", () => {
     const heel: Record<string, unknown> = settingsSchema([]).properties.boat.properties.sailPlan.properties.reefPointHeelDeg;
     expect(heel.exclusiveMaximum).toBe(45);
     expect(heel.maximum).toBeUndefined();
+  });
+});
+
+describe("retiredSettingWarnings", () => {
+  it("says a saved polar file path is no longer read", () => {
+    expect(retiredSettingWarnings({ boat: { polarPath: "/p.csv" } })).toEqual([
+      "polarPath is no longer read: import the file into Polar Management and select it.",
+    ]);
+  });
+
+  it.each<[string, unknown]>([
+    ["no settings", undefined],
+    ["no boat", {}],
+    ["no polar path", { boat: { loaM: 11.25 } }],
+    ["a cleared polar path", { boat: { polarPath: null } }],
+    ["an empty polar path", { boat: { polarPath: "" } }],
+  ])("is silent for %s", (_, raw) => {
+    expect(retiredSettingWarnings(raw)).toEqual([]);
+  });
+});
+
+describe("settingsSchema without a polar path", () => {
+  it("has no polarPath property", () => {
+    const schema = settingsSchema([]) as { properties: { boat: { properties: Record<string, unknown> } } };
+    expect(schema.properties.boat.properties).not.toHaveProperty("polarPath");
   });
 });

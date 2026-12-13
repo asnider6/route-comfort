@@ -411,6 +411,22 @@ describe("boatSourcesLines", () => {
   it("lists a conflict after the fields, with every source and value", () => {
     expect(lines[lines.length - 1]).toBe("Draft: settings 1.68 m, Signal K environment.depth offsets 1.42 m");
   });
+
+  it("names the polar that timed the route, with its performance factor", () => {
+    const polar = { name: "PS37 racing", provider: "Polar Management", performanceFactor: 0.9 } as const;
+    const withPolar = boatSourcesLines(assessment({ boat, polar }));
+    expect(withPolar).toContain("Polar: PS37 racing (Polar Management, performance factor 0.9)");
+    expect(withPolar[withPolar.length - 1]).toBe("Draft: settings 1.68 m, Signal K environment.depth offsets 1.42 m");
+  });
+
+  it("says so when the polar has no name", () => {
+    const polar = { name: null, provider: "Polar Management", performanceFactor: 1 } as const;
+    expect(boatSourcesLines(assessment({ boat, polar }))).toContain("Polar: unnamed (Polar Management, performance factor 1)");
+  });
+
+  it("has no polar line when the boat sailed at the fixed speed", () => {
+    expect(lines.some((l) => l.startsWith("Polar:"))).toBe(false);
+  });
 });
 
 describe("departure inputs", () => {
