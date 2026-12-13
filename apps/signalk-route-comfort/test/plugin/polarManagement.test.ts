@@ -159,6 +159,36 @@ describe("readSpeedModel with awkward answers", () => {
     expect(read.failures()).toEqual(["unavailable"]);
   });
 
+  it("treats the polar's own no-data answer as a speed of 0 for that angle, not as a failure", () => {
+    const model = readSpeedModel(fakePolarService(), 5).model;
+    expect(model?.speedAt(knToMps(10), degToRad(20))).toBe(0);
+    expect(model?.unavailableReason?.()).toBeUndefined();
+  });
+
+  it("keeps no failure for a no-data or invalid-input answer to a speed or a target query", () => {
+    const queryLevel = (reason: string) => ({ value: null, state: { available: false, reason } }) as const;
+    const read = (reason: string) =>
+      readSpeedModel(serviceOf(available({ speedAt: () => queryLevel(reason), targetsAt: () => queryLevel(reason) })), 5);
+    ["no_data", "invalid_input"].forEach((reason) => {
+      const result = read(reason);
+      expect(result.model?.speedAt(TWS, 0)).toBe(0);
+      expect(result.model?.bestVmg(TWS, "up")).toEqual({ angleRad: 0, boatSpeedMps: 0 });
+      expect(result.model?.unavailableReason?.()).toBeUndefined();
+      expect(result.failures()).toEqual([]);
+    });
+  });
+
+  it("still records a provider-level reason, and a reason it does not know", () => {
+    const read = (reason: string) => {
+      const result = readSpeedModel(serviceOf(available({ speedAt: () => ({ value: null, state: { available: false, reason } }) })), 5);
+      result.model?.speedAt(TWS, 0);
+      return result;
+    };
+    expect(read("no_active_polar").failures()).toEqual(["no_active_polar"]);
+    expect(read("polar_not_found").failures()).toEqual(["polar_not_found"]);
+    expect(read("something_new").failures()).toEqual(["something_new"]);
+  });
+
   it("stops reporting a reason once a later call is answered", () => {
     const answers = [stopped, { value: 3, state: { available: true } }] as const;
     let calls = 0;

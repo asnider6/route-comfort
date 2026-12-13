@@ -72,6 +72,12 @@ const noPolarWarning = (reason: string, fallbackSpeedKn: number): string =>
     ? `No active polar in Polar Management: ${fixedSpeed(fallbackSpeedKn)}`
     : `Polar Management cannot use its active polar (${reason}): ${fixedSpeed(fallbackSpeedKn)}`;
 
+/**
+ * What polar-math says about a single query it cannot answer (no value at that angle, or a malformed query). That is the
+ * polar's answer, not the provider failing; every other reason, including one we do not know yet, is a failure to surface.
+ */
+const QUERY_LEVEL_REASONS: readonly string[] = ["no_data", "invalid_input"];
+
 /** What the timeline does when the polar gives no best-VMG point: no progress either way, so it motors rather than tacks. */
 const NO_TARGET = {
   up: { angleRad: 0, boatSpeedMps: 0 },
@@ -89,6 +95,7 @@ interface CallLog {
  * The boat speed model backed by Polar Management's active polar, and the provenance to show for it.
  * Whether there is a polar at all is decided here, once. A call that fails later (the provider stopped, say) gives
  * a speed of 0, so that segment motors with the reason in its note, and is collected in `failures()`.
+ * A polar with no value for one angle is not a failure: that is a speed of 0 there, like any angle the boat cannot sail.
  *
  * The service has no snapshots: a polar edited during an assessment can show in part of it.
  */
@@ -102,12 +109,13 @@ export function readSpeedModel(service: PolarService | undefined, fallbackSpeedK
   // eslint-disable-next-line functional/no-let -- per-assessment lifetime state: the calls that failed since this read
   let log: CallLog = { failures: [], last: undefined };
 
-  /** The value of an answered call; null (and a log entry) when the service could not answer. */
+  /** The value of an answered call; null when there is none, and a log entry when the service could not answer at all. */
   const answered = <T>(result: PolarResult<T>): T | null => {
     const reason = result.state.available ? undefined : (result.state.reason ?? "unavailable");
+    const failure = reason !== undefined && !QUERY_LEVEL_REASONS.includes(reason) ? reason : undefined;
     log = {
-      failures: reason === undefined || log.failures.includes(reason) ? log.failures : [...log.failures, reason],
-      last: reason,
+      failures: failure === undefined || log.failures.includes(failure) ? log.failures : [...log.failures, failure],
+      last: failure,
     };
     return reason === undefined ? result.value : null;
   };

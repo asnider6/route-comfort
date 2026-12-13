@@ -202,6 +202,18 @@ describe("createService.assess", () => {
       expect(a.departures).toHaveLength(4);
     });
 
+    it("treats the polar's no-data answers as the boat not sailing that angle, with the polar's numbers and no stopped warning", async () => {
+      const service = fakePolarService();
+      const handle = service.activePolar();
+      const noDataAnswer = { value: null, state: { available: false, reason: "no_data" } } as const;
+      const inIrons: PolarService = { ...service, activePolar: () => ({ ...handle, speedAt: () => noDataAnswer }) };
+      const a = await setup({ speedModel: () => readSpeedModel(inIrons, 5) }).service.assess({ routeId: "puget" });
+      const notes = a.departures.flatMap((d) => d.segments.flatMap((s) => s.notes));
+      expect(notes.some((n) => /^Polar gives 0\.0 kn at \d+° TWA in [\d.]+ kn: motoring at 5\.0 kn assumed$/.test(n))).toBe(true);
+      expect(notes.some((n) => n.includes("no_data"))).toBe(false);
+      expect(a.warnings.some((w) => w.includes("stopped answering"))).toBe(false);
+    });
+
     it("adds no stopped warning when every call is answered", async () => {
       const a = await setup().service.assess({ routeId: "puget" });
       expect(a.warnings.some((w) => w.includes("stopped answering"))).toBe(false);
