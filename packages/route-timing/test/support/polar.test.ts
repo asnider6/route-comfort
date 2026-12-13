@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { bestVmg, parsePolar, polarSpeedModel, speedAt } from "../src/polar";
+import { bestVmg, parsePolar, tableSpeedModel, speedAt } from "./tablePolar";
 import { degToRad, knToMps, mpsToKn, radToDeg } from "@route-comfort/kernel";
 
-const text = readFileSync(join(__dirname, "./fixtures/polars/test.csv"), "utf8");
+const text = readFileSync(join(__dirname, "../fixtures/polars/test.csv"), "utf8");
 const polar = parsePolar(text);
 const kn = (twsKn: number, twaDeg: number): number => mpsToKn(speedAt(polar, knToMps(twsKn), degToRad(twaDeg)));
 
@@ -115,8 +115,8 @@ describe("bestVmg", () => {
   });
 });
 
-describe("polarSpeedModel", () => {
-  const model = polarSpeedModel(polar);
+describe("tableSpeedModel", () => {
+  const model = tableSpeedModel(text);
 
   it.each([
     [10, 90],

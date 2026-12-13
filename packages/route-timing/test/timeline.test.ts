@@ -12,12 +12,12 @@ import {
   nmToM,
   radToDeg,
 } from "@route-comfort/kernel";
-import { parsePolar, polarSpeedModel } from "../src/polar";
+import { tableSpeedModel } from "./support/tablePolar";
 import { segmentRoute, type Segment } from "../src/segment";
 import { buildTimeline, type SailingParams } from "../src/timeline";
 
-const polar = parsePolar(readFileSync(join(__dirname, "./fixtures/polars/test.csv"), "utf8"));
-const params: SailingParams = { speedModel: polarSpeedModel(polar), fallbackSpeedMps: knToMps(5), minSailSpeedMps: knToMps(3) };
+const polarModel = tableSpeedModel(readFileSync(join(__dirname, "./fixtures/polars/test.csv"), "utf8"));
+const params: SailingParams = { speedModel: polarModel, fallbackSpeedMps: knToMps(5), minSailSpeedMps: knToMps(3) };
 const T0 = Date.UTC(2026, 11, 3, 8, 0, 0);
 const HOUR = 3600_000;
 
@@ -199,10 +199,10 @@ describe("buildTimeline: no data is no forecast", () => {
 });
 
 describe("buildTimeline: motoring check on made-good speed", () => {
-  const truncated = parsePolar("twa/tws;6;10;15\n45;4.5;5.8;6.4\n60;5;6.4;7\n100;5.4;6.6;7.4\n");
+  const truncated = tableSpeedModel("twa/tws;6;10;15\n45;4.5;5.8;6.4\n60;5;6.4;7\n100;5.4;6.6;7.4\n");
 
   it("motors dead downwind when gybing at 100° makes under 3 kn toward the mark", () => {
-    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 180)), { ...params, speedModel: polarSpeedModel(truncated) });
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 180)), { ...params, speedModel: truncated });
     expect(s?.mode).toBe("motoring");
     expect(mpsToKn(s?.alongLegSpeedMps ?? NaN)).toBeCloseTo(5, 9);
     expect(s?.notes.join(" ")).toMatch(/1\.1 kn made good gybing at 100° TWA in 10\.0 kn: motoring at 5\.0 kn assumed/);
@@ -228,8 +228,8 @@ describe("buildTimeline: notes tell the truth", () => {
   });
 
   it("does not blame light wind when the polar has no speed at this angle in a breeze", () => {
-    const noUpwind = parsePolar("twa/tws;6;10;15\n90;5;6.9;7.5\n135;4.5;6;7\n");
-    const [s] = buildTimeline(northLeg(5), T0, constant(wind(15, 30)), { ...params, speedModel: polarSpeedModel(noUpwind) });
+    const noUpwind = tableSpeedModel("twa/tws;6;10;15\n90;5;6.9;7.5\n135;4.5;6;7\n");
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(15, 30)), { ...params, speedModel: noUpwind });
     expect(s?.mode).toBe("motoring");
     expect(s?.notes.join(" ")).not.toMatch(/Light wind/);
     expect(s?.notes.join(" ")).toMatch(/Polar gives 0\.0 kn at 30° TWA in 15\.0 kn: motoring at 5\.0 kn assumed/);

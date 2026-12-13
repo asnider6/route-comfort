@@ -1,9 +1,9 @@
 /**
- * Boat polars in the ORC/OpenCPN CSV layout shared with signalk-weather-routing:
+ * Test support: boat polars in the ORC/OpenCPN CSV layout shared with signalk-weather-routing:
  * a header row of TWS values (kn), then one row per TWA (degrees) with boat speeds (kn).
  */
 import { wrapPi, degToRad, knToMps, radToDeg } from "@route-comfort/kernel";
-import type { BoatSpeedModel } from "./speedModel";
+import type { BoatSpeedModel } from "../../src/speedModel";
 
 export interface Polar {
   /** Strictly increasing. */
@@ -176,7 +176,7 @@ export function bestVmg(polar: Polar, twsMps: number, dir: "up" | "down"): VmgRe
 }
 
 /** The polar table as the speed model the timeline reads. */
-export const polarSpeedModel = (polar: Polar): BoatSpeedModel => ({
+const polarSpeedModel = (polar: Polar): BoatSpeedModel => ({
   speedAt: (twsMps, twaRad) => speedAt(polar, twsMps, twaRad),
   bestVmg: (twsMps, dir) => {
     const { angleRad, boatSpeedMps } = bestVmg(polar, twsMps, dir);
@@ -184,3 +184,6 @@ export const polarSpeedModel = (polar: Polar): BoatSpeedModel => ({
   },
   lightestTwsMps: polar.twsMps[0] ?? 0,
 });
+
+/** A speed model read from polar CSV text, for tests. */
+export const tableSpeedModel = (csvText: string): BoatSpeedModel => polarSpeedModel(parsePolar(csvText));

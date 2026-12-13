@@ -26,3 +26,5 @@ export function loadFixtureRoute(file: FixtureRouteName): LatLon[] {
 export function fixturePolarText(): string {
   return readFileSync(join(FIXTURES, "polars/test.csv"), "utf8");
 }
+
+export { tableSpeedModel } from "./tablePolar";
