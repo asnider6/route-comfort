@@ -9,7 +9,7 @@ The repository is a pnpm workspace: the plugin is the app in `apps/signalk-route
 ```mermaid
 flowchart TB
   web["Web app (web/)<br/>Preact components render a plain-TypeScript view model"]
-  sk["Signal K server<br/>routes, position, polar, design.* · Freeboard-SK"]
+  sk["Signal K server<br/>routes, position, design.*, Polar Management · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
   core["Pure core (src/core, packages/route-timing, packages/sea-state, packages/sail-plan)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
   source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
@@ -22,7 +22,7 @@ flowchart TB
 | Folder                  | Holds                                                                                                                                                  | May touch                                            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
 | `packages/kernel`       | Shared types, angle helpers, units, number formatting for reasons, the `Valued<T>` provenance record                                                   | Nothing: no Signal K, no network, no files, no clock |
-| `packages/route-timing` | Segmenting a route, the ETA chain from the polar and the wind, the polar parser, the route-from-here join, sunrise and sunset                          | Nothing: no Signal K, no network, no files, no clock |
+| `packages/route-timing` | Segmenting a route, the ETA chain from the polar and the wind, the boat speed model the timeline reads, the route-from-here join, sunrise and sunset   | Nothing: no Signal K, no network, no files, no clock |
 | `packages/sea-state`    | Wave physics and geometry, the conditions record, seakeeping hazards, discomfort by kind                                                               | Nothing: no Signal K, no network, no files, no clock |
 | `packages/sail-plan`    | The heel model, the sail plan and the reef schedule, heel discomfort                                                                                   | Nothing: no Signal K, no network, no files, no clock |
 | `packages/boat`         | The boat estimator, the built-in list of boat models (`data/sailboats.json`) and the Signal K `design.*` reader (`/signalk`)                           | Nothing in `.`; `/signalk` reads Signal K paths      |
@@ -39,11 +39,11 @@ Packages depend only downwards: `kernel` has no dependencies; `route-timing`, `s
 One `POST /assess` goes through six steps. Steps 1, 3 and 6 have side effects; everything between them is pure.
 
 1. **Route handler** (`src/plugin/router.ts`) checks read/write access and hands the body to the service.
-2. **Service** (`src/plugin/service.ts`) validates the departures and builds the configuration from the settings, the polar and the boat's figures (`src/plugin/inputs.ts`). One assessment runs at a time; a second request gets `429`.
+2. **Service** (`src/plugin/service.ts`) validates the departures and builds the configuration from the settings and the boat's figures (`src/plugin/inputs.ts`), and reads the boat speed model: `src/index.ts` passes `readSpeedModel` (`src/plugin/polarManagement.ts`) the Polar Management service it discovered through `app.onPropertyValues` (the latest `polarManagement` record, checked by its setter and API version, and dropped on `stop`). With no service or no active polar the model is empty and the timeline uses the fixed speed. One assessment runs at a time; a second request gets `429`.
 3. **Forecast.** `SeaStateSource.prepare(points, window)` fetches, or reuses from the cache, forecasts for every segment midpoint over the whole passage window. It returns a synchronous `ConditionsLookup`, so the core never awaits.
 4. **Core.** `assessRoute(points, departuresMs, config, lookup)` in `src/core/assess.ts`:
    1. `segmentRoute` (`packages/route-timing`) cuts the legs into segments no longer than the configured length.
-   2. `buildTimeline` (`packages/route-timing`) times each segment from the polar or the fallback speed, sailing upwind and downwind legs at the best VMG angle.
+   2. `buildTimeline` (`packages/route-timing`) times each segment from that speed model or the fallback speed, sailing upwind and downwind legs at the best VMG angle.
    3. For each segment and each tack or gybe: the conditions per wave system (`packages/sea-state`: `conditions.ts`, `waves.ts`), `evaluateHazards`, `evaluateDiscomfort` and the sail needed (`packages/sail-plan`), with the heel discomfort assembled in `src/core/discomfortSet.ts`.
    4. `sailSchedule` (`packages/sail-plan`) turns the sail needed into a reefing plan, and the heel is rechecked with the sail actually carried.
    5. Each departure gets a summary and a status (`src/core/report.ts`, `src/core/departure.ts`). Departures are compared on time differences only; nothing is scored or ranked.

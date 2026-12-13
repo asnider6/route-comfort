@@ -22,6 +22,7 @@ It's written for cruisers planning passages of a day or more, and for coastal sa
 - [Getting started](#getting-started)
 - [Reading the results](#reading-the-results)
 - [Settings](#settings)
+- [Polar Management](#polar-management)
 - [Signal K data and privacy](#signal-k-data-and-privacy)
 - [Forecast data and its terms](#forecast-data-and-its-terms)
 - [Limitations](#limitations)
@@ -43,7 +44,7 @@ What it's for:
 
 How it gets there:
 
-- **Times the passage.** It splits the route into short segments and estimates when the boat reaches each one, from your polar file or a fixed fallback speed. Upwind and downwind legs are sailed at the best VMG angle, and both tacks or gybes are rated.
+- **Times the passage.** It splits the route into short segments and estimates when the boat reaches each one, from your boat's polar in [Polar Management](#polar-management) or, without one, a fixed fallback speed. Upwind and downwind legs are sailed at the best VMG angle, and both tacks or gybes are rated.
 - **Fetches forecasts** from [Open-Meteo](https://open-meteo.com/): wind, gusts, and the sea broken into wind sea and up to three swells, for the whole passage window.
 - **Describes every segment** in plain language: point of sail, wind, the wave systems that matter and where they hit the boat, the sail you'd carry and how far it heels.
 - **Suggests a sail plan.** For each departure, when to reef and shake out, from your boat's reef point and your heel tolerance. Reefs come before they're needed, before dusk where it helps, and shake-outs wait out short lulls, the night and strong-wind hazards.
@@ -56,7 +57,7 @@ How it gets there:
 - A Signal K server, version 2 or later, on Node 22 or later.
 - **Internet access when you run an assessment**, to fetch forecasts. Saved assessments can be read later without it.
 - A route in the server's resources. [Freeboard-SK](https://github.com/SignalK/freeboard-sk), which ships with the server, is the easiest way to draw one.
-- Recommended: a polar file for your boat, and your boat's first reef point (see [Sail plan](#sail-plan)). Both make the results much better.
+- Recommended: the Polar Management plugin with a polar for your boat (see [Polar Management](#polar-management)), and your boat's first reef point (see [Sail plan](#sail-plan)). Both make the results much better.
 - The forecasts are free for **non-commercial use only**; see [Forecast data and its terms](#forecast-data-and-its-terms).
 
 ## Install
@@ -76,7 +77,7 @@ Then restart the Signal K server.
 ## Getting started
 
 1. **Enable it.** In the admin UI, under **Server → Plugin Config → Route Comfort**, enable the plugin.
-2. **Describe the boat.** At the least, set the length overall (or pick your boat model from the list, or have `design.length` in Signal K) and the fallback speed. Add the path to a polar file if you have one. Under **Sail plan (reefing)**, enter the apparent wind at which you put in your first reef.
+2. **Describe the boat.** At the least, set the length overall (or pick your boat model from the list, or have `design.length` in Signal K) and the fallback speed. Install Polar Management and give it your polar if you have one. Under **Sail plan (reefing)**, enter the apparent wind at which you put in your first reef.
 3. **Draw a route** in Freeboard-SK and save it.
 4. **Open the web app** under **Webapps → Route Comfort**. It's listed only while the plugin is enabled.
 5. **Pick the route and the departure times** to compare (by default now, +6 h, +12 h and +24 h) and run the assessment. It takes a few seconds.
@@ -127,25 +128,24 @@ In **Compare routes**, each row (passage time, hazards, each kind of discomfort)
 
 Settings use the units sailors use: knots, nautical miles, degrees, metres and hours. Internally everything is SI.
 
-| Setting                                                                                                                         | Default        | Notes                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Boat: length overall, waterline length, beam, draft (m), displacement, ballast (kg), design year, keel type, CE design category | none           | Each is optional. A figure left blank comes from Signal K, then the boat model, then an estimate, and the assessment records which.                                                                                                                                                                               |
-| Boat: model                                                                                                                     | none           | A model from the built-in list. It fills any figure not entered here or in Signal K. The list, `packages/boat/data/sailboats.json`, is from Wikipedia under CC BY-SA 4.0; see [packages/boat/data/README.md](packages/boat/data/README.md).                                                                       |
-| Boat: assumed GM (m)                                                                                                            | 0.5            | Used to estimate a roll period nobody entered; 0.5 m matches a measured yacht with its rig up.                                                                                                                                                                                                                    |
-| Boat: polar file path                                                                                                           | none           | ORC/OpenCPN CSV: a header row of wind speeds (kn), then one row per wind angle (degrees). Separators can be commas, semicolons or tabs. **Decimal commas are not supported** (`5,4` for 5.4 kn): convert them to points first. Otherwise the file is rejected with a clear error, and the fallback speed is used. |
-| Boat: fallback speed (kn)                                                                                                       | 5              | Used without a polar, and when motoring.                                                                                                                                                                                                                                                                          |
-| Boat: minimum sailing speed (kn)                                                                                                | 3              | Below this speed along the leg, the segment is motored at the fallback speed.                                                                                                                                                                                                                                     |
-| Boat: natural roll period (s)                                                                                                   | none           | Your own figure, used in place of the estimate: at the dock, rock the boat, time 10 full rolls and divide by 10. The roll checks run either way.                                                                                                                                                                  |
-| Tolerance: preset                                                                                                               | moderate       | `conservative`, `moderate` or `bold`. Sets every threshold, including the heel tolerance (15°, 20° or 25°).                                                                                                                                                                                                       |
-| Tolerance: threshold overrides                                                                                                  | none           | Each field shows the moderate value in its description. Overrides for limits that no longer exist are ignored, with a warning.                                                                                                                                                                                    |
-| Longest segment (nm)                                                                                                            | 5              |                                                                                                                                                                                                                                                                                                                   |
-| Longest segment at the fallback speed (minutes)                                                                                 | 60             | The segment length is the smaller of the two.                                                                                                                                                                                                                                                                     |
-| Departures to compare (hours from now)                                                                                          | 0, 6, 12, 24   | Used when a request gives no departures. At most 12.                                                                                                                                                                                                                                                              |
-| Longest passage (hours)                                                                                                         | 72             |                                                                                                                                                                                                                                                                                                                   |
-| Furthest the boat may be from the route for From here (nm)                                                                      | 50             | From here refuses to join a route when the boat is farther than this from the point where it would join, and says how far it is.                                                                                                                                                                                  |
-| Keep forecasts for (minutes)                                                                                                    | 60             |                                                                                                                                                                                                                                                                                                                   |
-| Wind forecast model (Open-Meteo)                                                                                                | `gfs_seamless` | Any Open-Meteo forecast model name.                                                                                                                                                                                                                                                                               |
-| Allow drawing an assessed departure on the chart                                                                                | off            | Lets **Show on chart** write notes and regions to Freeboard-SK. It draws one departure at a time, and drawing again replaces the route's earlier notes. **Clear from chart** works even with this off. Nothing is drawn unless you press the button.                                                              |
+| Setting                                                                                                                         | Default        | Notes                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Boat: length overall, waterline length, beam, draft (m), displacement, ballast (kg), design year, keel type, CE design category | none           | Each is optional. A figure left blank comes from Signal K, then the boat model, then an estimate, and the assessment records which.                                                                                                                  |
+| Boat: model                                                                                                                     | none           | A model from the built-in list. It fills any figure not entered here or in Signal K. The list, `packages/boat/data/sailboats.json`, is from Wikipedia under CC BY-SA 4.0; see [packages/boat/data/README.md](packages/boat/data/README.md).          |
+| Boat: assumed GM (m)                                                                                                            | 0.5            | Used to estimate a roll period nobody entered; 0.5 m matches a measured yacht with its rig up.                                                                                                                                                       |
+| Boat: fallback speed (kn)                                                                                                       | 5              | Used without a polar, and when motoring.                                                                                                                                                                                                             |
+| Boat: minimum sailing speed (kn)                                                                                                | 3              | Below this speed along the leg, the segment is motored at the fallback speed.                                                                                                                                                                        |
+| Boat: natural roll period (s)                                                                                                   | none           | Your own figure, used in place of the estimate: at the dock, rock the boat, time 10 full rolls and divide by 10. The roll checks run either way.                                                                                                     |
+| Tolerance: preset                                                                                                               | moderate       | `conservative`, `moderate` or `bold`. Sets every threshold, including the heel tolerance (15°, 20° or 25°).                                                                                                                                          |
+| Tolerance: threshold overrides                                                                                                  | none           | Each field shows the moderate value in its description. Overrides for limits that no longer exist are ignored, with a warning.                                                                                                                       |
+| Longest segment (nm)                                                                                                            | 5              |                                                                                                                                                                                                                                                      |
+| Longest segment at the fallback speed (minutes)                                                                                 | 60             | The segment length is the smaller of the two.                                                                                                                                                                                                        |
+| Departures to compare (hours from now)                                                                                          | 0, 6, 12, 24   | Used when a request gives no departures. At most 12.                                                                                                                                                                                                 |
+| Longest passage (hours)                                                                                                         | 72             |                                                                                                                                                                                                                                                      |
+| Furthest the boat may be from the route for From here (nm)                                                                      | 50             | From here refuses to join a route when the boat is farther than this from the point where it would join, and says how far it is.                                                                                                                     |
+| Keep forecasts for (minutes)                                                                                                    | 60             |                                                                                                                                                                                                                                                      |
+| Wind forecast model (Open-Meteo)                                                                                                | `gfs_seamless` | Any Open-Meteo forecast model name.                                                                                                                                                                                                                  |
+| Allow drawing an assessed departure on the chart                                                                                | off            | Lets **Show on chart** write notes and regions to Freeboard-SK. It draws one departure at a time, and drawing again replaces the route's earlier notes. **Clear from chart** works even with this off. Nothing is drawn unless you press the button. |
 
 ### Sail plan
 
@@ -163,12 +163,21 @@ The settings are under **Boat → Sail plan (reefing)**.
 
 The reef point calibrates the heel model; it doesn't decide when you reef. That comes from your heel tolerance, so a bolder preset reefs later. Upwind and on a reach, the plan reefs when the heel with the current sail would pass your tolerance, in the mean wind or in gusts. Downwind, where a boat barely heels, it reefs by true wind and gusts, and for a broaching risk. The downwind numbers are judgement, and the advice says so.
 
+## Polar Management
+
+Boat speed comes from the **Polar Management** plugin (`signalk-polar-management`), which this plugin recommends but does not require. Polar Management holds your boat's polar, picks the active one and applies your performance factor. Route Comfort reads speeds from it while it times a passage, and the assessment's boat section names the polar it used. The two plugins talk directly on the server; nothing is bundled and there is no install-time dependency.
+
+Without it, or when it has no active polar, assessments still run. The boat sails at the fixed fallback speed from the settings (5 kn by default), and the report warns that no polar was used.
+
+If you have a polar file, import it once in Polar Management with its "Jieter" import, which reads a semicolon-separated table (a header row of wind speeds in knots, then one row per wind angle in degrees with the boat speeds). It can also look up a polar by boat model, or import Expedition and TimeZero files. Make the polar active there; nothing is set up in Route Comfort.
+
 ## Signal K data and privacy
 
 **Reads:**
 
 - Routes, from the Resources API.
 - The boat's position (`navigation.position`) and the active route (the Course API, read only), for **From here** and **Compare routes**.
+- The boat's active polar, from Polar Management's service, when that plugin is installed.
 - The boat's design data, where present: `design.length`, `design.beam`, `design.draft`, `design.displacement`, `design.keel`, `design.hullType`.
 
 **Writes:**
@@ -197,7 +206,7 @@ The advisory line on every assessment names each model and its run time, or says
 
 What it doesn't do yet, so you know where to look elsewhere:
 
-- **No currents.** Passage timing uses your polar or the fallback speed only, and gives one arrival time with no spread.
+- **No currents.** Passage timing uses your polar (from Polar Management) or the fallback speed only, and gives one arrival time with no spread.
 - **One forecast provider.** Forecasts come from Open-Meteo, online, when you assess. There's no Signal K Weather API source and no offline GRIB.
 - **Reefing doesn't change speed.** The sail plan is advice on top of the timing, not fed back into it.
 - **No slatting.** Light air with a leftover swell, where the sails stop damping the roll, isn't rated.
@@ -229,8 +238,8 @@ Treat them as a prompt to look closer, not a verdict. They're rules of thumb fro
 **The web app isn't listed under Webapps.**
 It's listed only while the plugin is enabled. Enable it under **Server → Plugin Config**.
 
-**My polar file is rejected.**
-Check for decimal commas (`5,4`); convert them to points. The error message says which line failed.
+**The report says there is no polar, or that Polar Management is not installed.**
+Boat speed comes from the active polar in Polar Management. Install and enable it, then give it a polar (see [Polar Management](#polar-management)). Without one, every assessment still runs, with the boat at the fixed fallback speed and a warning saying so. If Polar Management rejects your file, its import message says why; check for decimal commas (`5,4`) and convert them to points.
 
 **An assessment returns `429`.**
 One assessment runs at a time. Wait for the first to finish.
@@ -265,7 +274,7 @@ The repository is a pnpm workspace in strict TypeScript. The plugin is the app i
 
 - `apps/signalk-route-comfort`: the plugin. Its `src/core` assembles the assessment, reports and departure summaries; `src/plugin` is the Signal K layer; `web/` is the Preact web app. It bundles the packages below into one installable folder.
 - `packages/kernel`: shared types, angle helpers, units, number formatting and the provenance record. Pure.
-- `packages/route-timing`: segments a route and times each segment from the polar and the wind; sunrise and sunset. Pure.
+- `packages/route-timing`: segments a route and times each segment from a boat speed model and the wind; sunrise and sunset. Pure.
 - `packages/sea-state`: wave and geometry analysis, seakeeping hazards and discomfort from the sea's motion. Pure.
 - `packages/sail-plan`: the heel model, the sail plan and the reef schedule, and heel discomfort. Pure.
 - `packages/boat`: the boat estimator, the list of boat models (CC BY-SA, licensed separately) and, in `/signalk`, the reader for Signal K's `design.*` paths. Pure apart from `/signalk`.
@@ -280,7 +289,7 @@ Each package has its own README. The packages are private and not published yet.
 ```mermaid
 flowchart TB
   web["Web app (web/)<br/>Preact components render a plain-TypeScript view model"]
-  sk["Signal K server<br/>routes, position, polar, design.* · Freeboard-SK"]
+  sk["Signal K server<br/>routes, position, design.*, Polar Management · Freeboard-SK"]
   plugin["Signal K layer (src/plugin)<br/>REST routes, settings, service, store, chart notes"]
   core["Pure core (src/core, packages/route-timing, packages/sea-state, packages/sail-plan)<br/>segment, timeline, waves, hazards, discomfort, sail plan"]
   source["SeaStateSource (packages/open-meteo)<br/>Open-Meteo, cached"]
