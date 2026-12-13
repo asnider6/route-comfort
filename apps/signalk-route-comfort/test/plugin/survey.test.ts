@@ -14,6 +14,7 @@ import { fakeFetch, HOUR, T0 } from "@route-comfort/open-meteo/test-support";
 import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 import { readSpeedModel } from "../../src/plugin/polarManagement";
 import { fakePolarService } from "../helpers/polarManagement";
+import { fakeCurrents, steadyCurrent } from "../helpers/fakeCurrents";
 
 const PUGET = loadFixtureRoute("puget-sound");
 const ROUTES: Record<string, { name: string | null; points: LatLon[] }> = {
@@ -52,6 +53,7 @@ function setup(over: Partial<ServiceDeps> = {}) {
     store,
     settings: () => SETTINGS,
     speedModel: () => readSpeedModel(fakePolarService(), 5),
+    currents: () => undefined,
     boatSources: () => ({ signalK: {}, model: null, warnings: [] }),
     now,
     here: () => Promise.resolve(HERE),
@@ -279,5 +281,35 @@ describe("survey compute budget", () => {
     const survey = await service.survey({ routeIds: ids, from: { departures: [T0_ISO] } });
     expect(survey.cells).toHaveLength(8);
     expect(calls).toEqual([800]);
+  });
+});
+
+describe("createService.survey with tidal currents", () => {
+  const from = { departures: [T0_ISO] };
+  /** At the waypoint the sound and the strait share, flowing west hard enough to change both passages. */
+  const atSharedWaypoint = {
+    id: "PCT2",
+    name: "Point Wilson",
+    position: PUGET[2] ?? { lat: 0, lon: 0 },
+    vectorCapable: true,
+    samples: steadyCurrent(T0, 120, (3 * Math.PI) / 2, 1.5),
+  };
+  const settings = withDefaults({ boat: { loaM: 11.25 }, currents: { maxStationDistanceNm: 3 } });
+
+  it("reads a station shared by two routes once, and times both with it", async () => {
+    const { api, calls } = fakeCurrents([atSharedWaypoint]);
+    const without = await setup({ settings: () => settings }).service.survey({ routeIds: ["sound", "strait"], from });
+    const survey = await setup({ settings: () => settings, currents: () => api }).service.survey({ routeIds: ["sound", "strait"], from });
+    expect(calls().timelines.map((t) => t.id)).toEqual(["PCT2"]);
+    expect(survey.warnings).toEqual([]);
+    expect(totalHours(survey.cells[0])).not.toBe(totalHours(without.cells[0]));
+    expect(totalHours(survey.cells[1])).not.toBe(totalHours(without.cells[1]));
+  });
+
+  it("still answers when the service is unavailable, with one warning", async () => {
+    const { api } = fakeCurrents([atSharedWaypoint], { rejectWith: 503 });
+    const survey = await setup({ currents: () => api }).service.survey({ routeIds: ["sound", "strait"], from });
+    expect(survey.warnings.filter((w) => /current/i.test(w))).toHaveLength(1);
+    expect(survey.cells.map((c) => totalHours(c)).every(Number.isFinite)).toBe(true);
   });
 });

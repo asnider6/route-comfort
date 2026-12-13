@@ -9,6 +9,7 @@ import type { JoinRule } from "@route-comfort/route-timing";
 import { HAZARD_SOURCE } from "@route-comfort/sea-state";
 import { nmToM, type LatLon } from "@route-comfort/kernel";
 import type { SeaStateSource } from "@route-comfort/open-meteo";
+import { fetchCurrents, type CurrentsApi } from "./currents";
 import type { FreeboardWriter } from "./freeboard";
 import type { Here } from "./here";
 import type { SpeedModelRead } from "./polarManagement";
@@ -54,6 +55,8 @@ export interface ServiceDeps {
   settings: () => PluginSettings;
   /** The boat speed model from the active polar, if any; read once per request. */
   speedModel: () => SpeedModelRead;
+  /** The tidal-currents service, if it is running; read once per request. */
+  currents: () => CurrentsApi | undefined;
   /** The boat's Signal K figures, chosen model and their warnings; called once per assessment. */
   boatSources: () => BoatSourcesRead;
   now: () => number;
@@ -198,16 +201,19 @@ export function createService(deps: ServiceDeps): AssessmentService {
       nmToM(settings.maxJoinNm),
     );
 
-    const grid = await failingWith(502, () =>
-      deps.source.prepare(mids, {
-        startMs: Math.min(...departuresMs),
-        endMs: Math.max(...departuresMs) + settings.maxPassageHours * HOUR_MS,
-      }),
-    );
+    const window = {
+      startMs: Math.min(...departuresMs),
+      endMs: Math.max(...departuresMs) + settings.maxPassageHours * HOUR_MS,
+    };
+    // The currents fetch never rejects, so a sea-state failure is still the 502 it was.
+    const [grid, currents] = await Promise.all([
+      failingWith(502, () => deps.source.prepare(mids, window)),
+      fetchCurrents(deps.currents(), mids, window, settings.currents),
+    ]);
 
-    const result = assessRoute(points, departuresMs, config, grid.lookup);
+    const result = assessRoute(points, departuresMs, config, grid.lookup, currents.input);
     // The timeline has run: only now is it known which polar calls failed.
-    const allWarnings = [...warnings, ...speedFailureWarnings(speed, settings.boat.fallbackSpeedKn)];
+    const allWarnings = [...warnings, ...speedFailureWarnings(speed, settings.boat.fallbackSpeedKn), ...currents.warnings];
     const assessment: Assessment = {
       schemaVersion: SCHEMA_VERSION,
       id: randomUUID(),

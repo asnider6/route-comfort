@@ -13,6 +13,7 @@ import { fakeApp } from "./helpers/fakeApp";
 import { fakeFetch, T0 } from "@route-comfort/open-meteo/test-support";
 import { pluginRouter } from "./helpers/pluginRouter";
 import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
+import { fakeCurrents, currentsHistory, currentsRecord, steadyCurrent } from "./helpers/fakeCurrents";
 import { fakePolarService, polarHistory, polarRecord } from "./helpers/polarManagement";
 
 const ROUTE_ID = "a1b2c3d4-0000-4000-8000-000000000001";
@@ -279,13 +280,14 @@ describe("stop", () => {
   });
 });
 
-/** A server's property values for one name: records each listener, lets a test deliver a history, counts unsubscribes. */
-function polarFeed() {
+/** A server's property values: records every subscription, and for one name each listener, lets a test deliver a history, counts unsubscribes. */
+function propertyFeed(name: string, historyOf: (...records: readonly PropertyValue[]) => readonly unknown[]) {
   const names: string[] = [];
   const listeners: ((history: (PropertyValue | undefined)[]) => void)[] = [];
   const counts = { unsubscribed: 0 };
-  const onPropertyValues: ServerAPI["onPropertyValues"] = (name, cb) => {
-    names.push(name);
+  const onPropertyValues: ServerAPI["onPropertyValues"] = (subscribed, cb) => {
+    names.push(subscribed);
+    if (subscribed !== name) return () => undefined;
     listeners.push(cb);
     return () => {
       counts.unsubscribed += 1;
@@ -293,11 +295,14 @@ function polarFeed() {
   };
   const deliver = (...records: readonly PropertyValue[]): void => {
     listeners.forEach((cb) => {
-      cb(polarHistory(...records) as (PropertyValue | undefined)[]);
+      cb(historyOf(...records) as (PropertyValue | undefined)[]);
     });
   };
   return { names, listeners, counts, onPropertyValues, deliver };
 }
+
+const polarFeed = () => propertyFeed("polarManagement", polarHistory);
+const currentsFeed = () => propertyFeed("currentsApi", currentsHistory);
 
 describe("Polar Management", () => {
   const assess = async (http: ReturnType<typeof setup>["http"]): Promise<Assessment> =>
@@ -308,7 +313,7 @@ describe("Polar Management", () => {
     const feed = polarFeed();
     const { plugin } = setup({}, { onPropertyValues: feed.onPropertyValues });
     plugin.start(BOAT, () => undefined);
-    expect(feed.names).toEqual(["polarManagement"]);
+    expect(feed.names).toEqual(["polarManagement", "currentsApi"]);
     expect(feed.counts.unsubscribed).toBe(0);
     void plugin.stop();
     expect(feed.counts.unsubscribed).toBe(1);
@@ -389,6 +394,116 @@ describe("Polar Management", () => {
 
   it("subscribes only once when started twice without a stop, dropping the earlier subscription", () => {
     const feed = polarFeed();
+    const { plugin } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    plugin.start(BOAT, () => undefined);
+    expect(feed.counts.unsubscribed).toBe(1);
+  });
+});
+
+describe("tidal-currents", () => {
+  const assess = async (http: ReturnType<typeof setup>["http"]): Promise<Assessment> =>
+    ((await request(http).post("/assess").send({ routeId: ROUTE_ID })).body as { assessment: Assessment }).assessment;
+  /** Water flowing east at 1 m/s, from a station by the route's second segment. */
+  const stationBySecondSegment = (name = "Possession Sound") => ({
+    id: "PCT1",
+    name,
+    position: { lat: 47.8, lon: -122.465 },
+    vectorCapable: true,
+    samples: steadyCurrent(T0, 120, Math.PI / 2, 1),
+  });
+  const secondSegment = (a: Assessment) => a.departures[0]?.segments[1];
+
+  it("subscribes to its property once when it starts, and unsubscribes when it stops", () => {
+    const feed = currentsFeed();
+    const { plugin } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    expect(feed.names.filter((n) => n === "currentsApi")).toHaveLength(1);
+    expect(feed.counts.unsubscribed).toBe(0);
+    void plugin.stop();
+    expect(feed.counts.unsubscribed).toBe(1);
+  });
+
+  it("leaves the outputs as they were, with no warning, when no record has arrived", async () => {
+    const feed = currentsFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    const a = await assess(http);
+    expect(a.warnings.filter((w) => /current/i.test(w))).toEqual([]);
+    expect(a.departures.flatMap((d) => d.segments).filter((s) => "current" in s)).toEqual([]);
+  });
+
+  it("times the next assessment with a record delivered after start", async () => {
+    const feed = currentsFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    feed.deliver(currentsRecord(fakeCurrents([stationBySecondSegment()]).api));
+    const a = await assess(http);
+    expect(secondSegment(a)?.current?.source.stationName).toBe("Possession Sound");
+    expect(secondSegment(a)?.notes.some((n) => /^Current /.test(n))).toBe(true);
+  });
+
+  it("uses a record that was already there when it started", async () => {
+    const api = fakeCurrents([stationBySecondSegment()]).api;
+    const { plugin, http } = setup(
+      {},
+      {
+        onPropertyValues: (name, cb) => {
+          if (name === "currentsApi") cb(currentsHistory(currentsRecord(api)) as (PropertyValue | undefined)[]);
+          return () => undefined;
+        },
+      },
+    );
+    plugin.start(BOAT, () => undefined);
+    expect(secondSegment(await assess(http))?.current).toBeDefined();
+  });
+
+  it("ignores a delivery after it has stopped, without throwing", async () => {
+    const feed = currentsFeed();
+    const api = fakeCurrents([stationBySecondSegment()]).api;
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    void plugin.stop();
+    expect(() => {
+      feed.deliver(currentsRecord(api));
+    }).not.toThrow();
+    plugin.start(BOAT, () => undefined);
+    // The listener from the first run is gone: only the second run's listener may set the service.
+    feed.listeners[0]?.(currentsHistory(currentsRecord(api)) as (PropertyValue | undefined)[]);
+    expect(secondSegment(await assess(http))?.current).toBeUndefined();
+  });
+
+  it("replaces the service when a newer record arrives", async () => {
+    const feed = currentsFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    feed.deliver(
+      currentsRecord(fakeCurrents([stationBySecondSegment("Old Station")]).api),
+      currentsRecord(fakeCurrents([stationBySecondSegment("New Station")]).api),
+    );
+    expect(secondSegment(await assess(http))?.current?.source.stationName).toBe("New Station");
+  });
+
+  it("goes back to no currents, with no warning, when the newest record is empty", async () => {
+    const feed = currentsFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    feed.deliver(currentsRecord(fakeCurrents([stationBySecondSegment()]).api), currentsRecord(undefined));
+    const a = await assess(http);
+    expect(secondSegment(a)?.current).toBeUndefined();
+    expect(a.warnings.filter((w) => /current/i.test(w))).toEqual([]);
+  });
+
+  it("treats a newest record that is not version 1 as no service", async () => {
+    const feed = currentsFeed();
+    const { plugin, http } = setup({}, { onPropertyValues: feed.onPropertyValues });
+    plugin.start(BOAT, () => undefined);
+    feed.deliver(currentsRecord(fakeCurrents([stationBySecondSegment()]).api), currentsRecord({ version: 2 } as never));
+    expect(secondSegment(await assess(http))?.current).toBeUndefined();
+  });
+
+  it("subscribes only once when started twice without a stop, dropping the earlier subscription", () => {
+    const feed = currentsFeed();
     const { plugin } = setup({}, { onPropertyValues: feed.onPropertyValues });
     plugin.start(BOAT, () => undefined);
     plugin.start(BOAT, () => undefined);

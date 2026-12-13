@@ -15,6 +15,10 @@ import { HOUR_MS, hazard, rated, segment } from "../helpers/reports";
 import { loadFixtureRoute } from "@route-comfort/route-timing/test-support";
 import { readSpeedModel, type PolarService } from "../../src/plugin/polarManagement";
 import { fakePolarService } from "../helpers/polarManagement";
+import { fakeCurrents, steadyCurrent, type FakeStation } from "../helpers/fakeCurrents";
+import { timelineStepMinutes, type CurrentsApi } from "../../src/plugin/currents";
+import { segmentMaxLengthM, segmentRoute } from "@route-comfort/route-timing";
+import type { SeaStateSource } from "@route-comfort/open-meteo";
 import { loadBoatModels } from "@route-comfort/boat";
 import type { Here } from "../../src/plugin/here";
 
@@ -47,6 +51,7 @@ function setup(over: Partial<ServiceDeps> = {}, fake: FakeOptions = {}, settings
     store,
     settings: () => settings,
     speedModel: () => readSpeedModel(fakePolarService(), 5),
+    currents: () => undefined,
     boatSources: () => ({ signalK: {}, model: null, warnings: [] }),
     now,
     here: () => Promise.resolve(HERE),
@@ -632,5 +637,116 @@ describe("createService.assess from here", () => {
     const a = await setup().service.assess({ routeId: "puget" });
     expect(a.inputs.from).toBeUndefined();
     expect(a.departures[0]?.segments[0]?.start).toEqual(PUGET[0]);
+  });
+});
+
+describe("createService.assess with tidal currents", () => {
+  const flowingEast = (id: string, name: string, position: LatLon): FakeStation => ({
+    id,
+    name,
+    position,
+    vectorCapable: true,
+    samples: steadyCurrent(T0, 120, Math.PI / 2, 1),
+  });
+  /** A station beside the route's second segment only. */
+  const bySecondSegment = flowingEast("PCT1", "Possession Sound", { lat: 47.8, lon: -122.465 });
+  const segmentCount = segmentRoute(PUGET, segmentMaxLengthM(5, 5, 60)).length;
+  const currentLines = (warnings: readonly string[]): readonly string[] => warnings.filter((w) => /current/i.test(w));
+
+  it("reports the current, with its numbers and station, on the segment beside the station only", async () => {
+    const { api } = fakeCurrents([bySecondSegment]);
+    const a = await setup({ currents: () => api }).service.assess({ routeId: "puget" });
+    const segments = a.departures[0]?.segments ?? [];
+    expect(segments.filter((s) => s.current !== undefined).map((s) => s.index)).toEqual([1]);
+    expect(segments[1]?.current).toMatchObject({ source: { stationId: "PCT1", stationName: "Possession Sound", estimated: false } });
+    const note = segments[1]?.notes.find((n) => n.startsWith("Current "));
+    expect(note).toMatch(
+      /^Current 1\.9 kn (with|against|across) the leg \(predicted, Possession Sound, 0\.\d nm away\): \d\.\d kn through the water, \d\.\d kn made good$/,
+    );
+    expect(currentLines(a.warnings)).toEqual([]);
+  });
+
+  it("assesses a route with no current, and no warning, when no service is running", async () => {
+    const without = await setup().service.assess({ routeId: "puget" });
+    expect(without.departures.flatMap((d) => d.segments).filter((s) => s.current !== undefined)).toEqual([]);
+    expect(currentLines(without.warnings)).toEqual([]);
+  });
+
+  it("still succeeds when the service answers 503, with one warning and no current anywhere", async () => {
+    const { api } = fakeCurrents([bySecondSegment], { rejectWith: 503 });
+    const a = await setup({ currents: () => api }).service.assess({ routeId: "puget" });
+    expect(currentLines(a.warnings)).toEqual(["Tidal currents could not list stations (status 503: tidal-currents has no currents)"]);
+    expect(a.departures.flatMap((d) => d.segments).filter((s) => s.current !== undefined)).toEqual([]);
+    expect(a.departures[0]?.segments.length).toBe(segmentCount);
+  });
+
+  it("reads each station once for a week of departures, over the window the forecast is read for", async () => {
+    const { api, calls } = fakeCurrents([bySecondSegment]);
+    const seen: { startMs: number; endMs: number }[] = [];
+    const base = createOpenMeteoSource({ fetch: fakeFetch({ now: () => T0 }).fetch, now: () => T0, cacheMinutes: 60 });
+    const source: SeaStateSource = {
+      ...base,
+      prepare: (mids, window) => {
+        seen.push(window);
+        return base.prepare(mids, window);
+      },
+    };
+    const departures = Array.from({ length: 12 }, (_, i) => new Date(T0 + i * 12 * HOUR).toISOString());
+    await setup({ currents: () => api, source }).service.assess({ routeId: "puget", departures });
+    expect(calls().timelines).toHaveLength(1);
+    expect(calls().find).toHaveLength(segmentCount);
+    const [window] = seen;
+    expect(seen).toHaveLength(1);
+    expect(calls().timelines[0]).toEqual({
+      id: "PCT1",
+      startIso: new Date(window?.startMs ?? 0).toISOString(),
+      endIso: new Date(window?.endMs ?? 0).toISOString(),
+      stepMinutes: timelineStepMinutes((window?.endMs ?? 0) - (window?.startMs ?? 0)),
+    });
+  });
+
+  /** Resolves once `count` callers have arrived, so a caller that waits before the next one starts can never get there. */
+  const meeting = (count: number): { arrive: () => Promise<void>; arrived: () => number } => {
+    let arrived = 0;
+    let open: () => void = () => undefined;
+    const opened = new Promise<void>((resolve) => {
+      open = resolve;
+    });
+    return {
+      arrive: async () => {
+        arrived += 1;
+        if (arrived >= count) open();
+        await opened;
+      },
+      arrived: () => arrived,
+    };
+  };
+
+  /** A service with a station at every query point; each answer waits until every midpoint has been asked about. */
+  const everywhere = (): { api: CurrentsApi; asked: () => number; read: () => number } => {
+    const searches = meeting(segmentCount);
+    const reads = meeting(segmentCount);
+    const api: CurrentsApi = {
+      version: 1,
+      findStations: async (lat, lon) => {
+        await searches.arrive();
+        return [{ id: `S${lat},${lon}`, name: "Here", type: "harmonic", distanceKm: 0.1, vectorCapable: true }];
+      },
+      getTimeline: async () => {
+        await reads.arrive();
+        return { estimated: false, timeline: steadyCurrent(T0, 120, Math.PI / 2, 1) };
+      },
+    };
+    return { api, asked: searches.arrived, read: reads.arrived };
+  };
+
+  it("gives every segment of the route its current, with every midpoint and station asked about at once", async () => {
+    const { api, asked, read } = everywhere();
+    const a = await setup({ currents: () => api }).service.assess({ routeId: "puget" });
+    expect(asked()).toBe(segmentCount);
+    expect(read()).toBe(segmentCount);
+    const segments = a.departures.flatMap((d) => d.segments);
+    expect(segments).toHaveLength(segmentCount * a.departures.length);
+    expect(segments.filter((s) => s.current === undefined)).toEqual([]);
   });
 });

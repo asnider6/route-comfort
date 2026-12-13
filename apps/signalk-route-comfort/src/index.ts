@@ -14,6 +14,7 @@ import { createAssessmentProvider } from "./plugin/resourceProvider";
 import { registerRoutes } from "./plugin/router";
 import { readSignalKBoat } from "@route-comfort/boat/signalk";
 import { createService, serviceError, type AssessmentService } from "./plugin/service";
+import { latestCurrentsApi, type CurrentsApi } from "./plugin/currents";
 import { latestPolarService, readSpeedModel, type PolarService } from "./plugin/polarManagement";
 import { retiredSettingWarnings, settingsSchema, toAssessConfig, withDefaults, type PluginSettings } from "./plugin/settings";
 import { createStore, type AssessmentStore } from "./plugin/store";
@@ -71,15 +72,17 @@ function fileState(path: string): FreeboardState {
 
 /** Polar Management's property: its record carries the in-process service while it runs. */
 const POLAR_PROPERTY = "polarManagement";
+/** tidal-currents' property: its record carries the in-process service while it runs. */
+const CURRENTS_PROPERTY = "currentsApi";
 
-/** What the plugin knows of Polar Management between start and stop; a new run starts a new generation. */
-interface PolarFeed {
+/** What the plugin knows of another plugin's service between start and stop; a new run starts a new generation. */
+interface Feed<S> {
   readonly generation: number;
-  readonly service: PolarService | undefined;
+  readonly service: S | undefined;
   readonly unsubscribe: () => void;
 }
 
-const idleFeed = (generation: number): PolarFeed => ({ generation, service: undefined, unsubscribe: () => undefined });
+const idleFeed = <S>(generation: number): Feed<S> => ({ generation, service: undefined, unsubscribe: () => undefined });
 
 export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>): Plugin {
   const here = (): Promise<Here> =>
@@ -91,7 +94,9 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
   // eslint-disable-next-line functional/no-let -- plugin lifetime state
   let running: Running | undefined;
   // eslint-disable-next-line functional/no-let -- plugin lifetime state: the latest Polar Management service, replaced as records arrive
-  let polarFeed: PolarFeed = idleFeed(0);
+  let polarFeed: Feed<PolarService> = idleFeed(0);
+  // eslint-disable-next-line functional/no-let -- plugin lifetime state: the latest tidal-currents service, replaced as records arrive
+  let currentsFeed: Feed<CurrentsApi> = idleFeed(0);
 
   // The model list is read once, at construction. If it can't be, the plugin runs with an empty list and says so at start.
   const noModels: BoatModels = loadBoatModels({ boats: [] });
@@ -152,6 +157,13 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
         if (polarFeed.generation === generation) polarFeed = { ...polarFeed, service: latestPolarService(history) };
       });
       polarFeed = { ...polarFeed, unsubscribe };
+      currentsFeed.unsubscribe();
+      const currentsGeneration = currentsFeed.generation + 1;
+      currentsFeed = idleFeed(currentsGeneration);
+      const unsubscribeCurrents = app.onPropertyValues(CURRENTS_PROPERTY, (history) => {
+        if (currentsFeed.generation === currentsGeneration) currentsFeed = { ...currentsFeed, service: latestCurrentsApi(history) };
+      });
+      currentsFeed = { ...currentsFeed, unsubscribe: unsubscribeCurrents };
       // Signal K is read at assessment time only, so this check sees settings and the model alone. When neither
       // has a length, a stand-in Signal K length lets every other problem still surface; the gap is a note.
       const chosen = modelSource(boatModels, settings.boat.model);
@@ -202,6 +214,7 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
           store: assessments,
           settings: () => settings,
           speedModel: () => readSpeedModel(polarFeed.service, settings.boat.fallbackSpeedKn),
+          currents: () => currentsFeed.service,
           boatSources() {
             const sk = readSignalKBoat((path) => app.getSelfPath(path));
             const m = modelSource(boatModels, settings.boat.model);
@@ -227,6 +240,8 @@ export default function createPlugin(app: ServerAPI, deps?: Partial<PluginDeps>)
     stop() {
       polarFeed.unsubscribe();
       polarFeed = idleFeed(polarFeed.generation + 1);
+      currentsFeed.unsubscribe();
+      currentsFeed = idleFeed(currentsFeed.generation + 1);
       running = undefined;
     },
 

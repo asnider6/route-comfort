@@ -18,6 +18,7 @@ import {
   type AssessRequest,
   type FixedStart,
 } from "./inputs";
+import { fetchCurrents } from "./currents";
 import type { ServiceDeps } from "./service";
 
 const HOUR_MS = 3_600_000;
@@ -143,17 +144,18 @@ export async function runSurvey(req: SurveyRequest, deps: ServiceDeps): Promise<
     );
   }
 
-  const grid = await failingWith(502, () =>
-    deps.source.prepare(
-      readable.flatMap((p) => p.mids),
-      { startMs: Math.min(...departuresMs), endMs: Math.max(...departuresMs) + settings.maxPassageHours * HOUR_MS },
-    ),
-  );
+  const mids = readable.flatMap((p) => p.mids);
+  const window = { startMs: Math.min(...departuresMs), endMs: Math.max(...departuresMs) + settings.maxPassageHours * HOUR_MS };
+  // One currents fetch for every route, so a station several routes pass is read once. It never rejects, so a sea-state failure is still the 502.
+  const [grid, currents] = await Promise.all([
+    failingWith(502, () => deps.source.prepare(mids, window)),
+    fetchCurrents(deps.currents(), mids, window, settings.currents),
+  ]);
 
   const raw: readonly SurveyCell[] = prepared.flatMap((p): readonly SurveyCell[] =>
     "error" in p
       ? departuresMs.map((ms) => ({ routeId: p.routeId, routeName: p.routeName, departure: isoOf(ms), error: p.error }))
-      : routeSummaries(p.points, [...departuresMs], config, grid.lookup).map((summary) => ({
+      : routeSummaries(p.points, [...departuresMs], config, grid.lookup, currents.input).map((summary) => ({
           routeId: p.routeId,
           routeName: p.routeName,
           departure: summary.departure,
@@ -170,7 +172,7 @@ export async function runSurvey(req: SurveyRequest, deps: ServiceDeps): Promise<
   return {
     forecast: grid.meta,
     advisory: advisoryText(grid.meta),
-    warnings: [...warnings, ...speedFailureWarnings(speed, settings.boat.fallbackSpeedKn)],
+    warnings: [...warnings, ...speedFailureWarnings(speed, settings.boat.fallbackSpeedKn), ...currents.warnings],
     cells,
   };
 }
