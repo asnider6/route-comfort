@@ -17,9 +17,11 @@ import type { Assessment } from "../../src/plugin/store";
 import type { Survey } from "../../src/plugin/survey";
 import { marineForecastEndMs } from "@route-comfort/open-meteo";
 import { weekGrid } from "../../web/week";
+import { degToRad } from "@route-comfort/kernel";
 import { fakeApp } from "../helpers/fakeApp";
 import { fakeFetch, HOUR, T0 } from "@route-comfort/open-meteo/test-support";
 import { pluginRouter } from "../helpers/pluginRouter";
+import { currentsHistory, currentsRecord, fakeCurrents, steadyCurrent } from "../helpers/fakeCurrents";
 import { fakePolarService, polarHistory, polarRecord } from "../helpers/polarManagement";
 import { BASELINE_DIR, matchBaseline, UPDATE_GOLDEN, useFakeWallClock } from "./support";
 
@@ -51,6 +53,22 @@ const SETTINGS = {
 const NO_POLAR = polarHistory();
 const WITH_POLAR = polarHistory(polarRecord(fakePolarService()));
 
+/** What tidal-currents has published: nothing, or a flood at Point Wilson flowing west with the Puget Sound route's leg to Port Angeles. */
+const NO_CURRENTS = currentsHistory();
+const WITH_FLOOD = currentsHistory(
+  currentsRecord(
+    fakeCurrents([
+      {
+        id: "PWL1",
+        name: "Point Wilson",
+        position: { lat: 48.15, lon: -122.8 },
+        vectorCapable: true,
+        samples: steadyCurrent(T0, 120, degToRad(268), 1),
+      },
+    ]).api,
+  ),
+);
+
 interface Written {
   readonly type: string;
   readonly id: string;
@@ -72,12 +90,13 @@ function setup(
   settings: Record<string, unknown> = SETTINGS,
   dataDir: string = mkdtempSync(join(tmpdir(), "route-comfort-golden-")),
   polarValues: readonly unknown[] = NO_POLAR,
+  currentsValues: readonly unknown[] = NO_CURRENTS,
 ) {
   const written: Written[] = [];
   const app = fakeApp({
     getDataDirPath: () => dataDir,
-    onPropertyValues: (_name: string, cb: (history: never) => void) => {
-      cb(polarValues as never);
+    onPropertyValues: (name: string, cb: (history: never) => void) => {
+      cb((name === "currentsApi" ? currentsValues : polarValues) as never);
       return () => undefined;
     },
     registerResourceProvider: (_p: ResourceProvider) => undefined,
@@ -151,6 +170,13 @@ describe("golden outputs", () => {
 
   it("assess-puget-polar", async () => {
     matchBaseline("assess-puget-polar", await post(setup(SETTINGS, undefined, WITH_POLAR).http, "/assess", { routeId: PUGET }));
+  });
+
+  it("assess-puget-currents", async () => {
+    matchBaseline(
+      "assess-puget-currents",
+      await post(setup(SETTINGS, undefined, NO_POLAR, WITH_FLOOD).http, "/assess", { routeId: PUGET }),
+    );
   });
 
   it("assess-newport-polar", async () => {

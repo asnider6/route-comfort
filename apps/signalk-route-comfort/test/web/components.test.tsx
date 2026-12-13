@@ -191,6 +191,27 @@ describe("App", () => {
     expect(within(table).queryByText("Roll period")).toBeNull();
   });
 
+  it('shows a current in the working under "Current", for the segment that has one only', async () => {
+    const base = assessmentOf([{ startMs: T0, specs: [calm(), calm()] }]);
+    const [first, ...others] = base.departures[0]?.segments ?? [];
+    const current = {
+      setRad: Math.PI / 2,
+      driftMps: 1,
+      source: { stationId: "PCT1", stationName: "Point Wilson", distanceM: 1852, estimated: false },
+    };
+    const withCurrent: Assessment = {
+      ...base,
+      departures: base.departures.map((d) => ({ ...d, segments: first === undefined ? [] : [{ ...first, current }, ...others] })),
+    };
+    await runAssessment(fakeApi({ assess: () => Promise.resolve(withCurrent) }).api);
+    const table = screen.getByRole("table", { name: "Segments" });
+    fireEvent.click(within(table).getByRole("button", { name: "Why for segment 1" }));
+    expect(within(table).getByRole("heading", { name: "Current" })).toBeTruthy();
+    expect(table.textContent).toContain("Point Wilson, 1 nm away: 1.9 kn setting 90°");
+    fireEvent.click(within(table).getByRole("button", { name: "Why for segment 2" }));
+    expect(within(table).getAllByRole("heading", { name: "Current" })).toHaveLength(1);
+  });
+
   it("switching a segment's tack shows the other tack's text, safety and discomfort", async () => {
     await runAssessment(fakeApi().api);
     const table = screen.getByRole("table", { name: "Segments" });
