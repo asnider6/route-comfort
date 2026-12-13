@@ -23,6 +23,7 @@ It's written for cruisers planning passages of a day or more, and for coastal sa
 - [Reading the results](#reading-the-results)
 - [Settings](#settings)
 - [Polar Management](#polar-management)
+- [Tidal currents](#tidal-currents)
 - [Signal K data and privacy](#signal-k-data-and-privacy)
 - [Forecast data and its terms](#forecast-data-and-its-terms)
 - [Limitations](#limitations)
@@ -58,6 +59,7 @@ How it gets there:
 - **Internet access when you run an assessment**, to fetch forecasts. Saved assessments can be read later without it.
 - A route in the server's resources. [Freeboard-SK](https://github.com/SignalK/freeboard-sk), which ships with the server, is the easiest way to draw one.
 - Recommended: the Polar Management plugin with a polar for your boat (see [Polar Management](#polar-management)), and your boat's first reef point (see [Sail plan](#sail-plan)). Both make the results much better.
+- Recommended for coastal passages and tidal straits: the tidal-currents plugin (see [Tidal currents](#tidal-currents)).
 - The forecasts are free for **non-commercial use only**; see [Forecast data and its terms](#forecast-data-and-its-terms).
 
 ## Install
@@ -143,6 +145,8 @@ Settings use the units sailors use: knots, nautical miles, degrees, metres and h
 | Departures to compare (hours from now)                                                                                          | 0, 6, 12, 24   | Used when a request gives no departures. At most 12.                                                                                                                                                                                                 |
 | Longest passage (hours)                                                                                                         | 72             |                                                                                                                                                                                                                                                      |
 | Furthest the boat may be from the route for From here (nm)                                                                      | 50             | From here refuses to join a route when the boat is farther than this from the point where it would join, and says how far it is.                                                                                                                     |
+| Tidal currents: furthest station (nm)                                                                                           | 2              | A leg uses the nearest current station only if it is within this distance of the leg's midpoint. Used only when the tidal-currents plugin is running.                                                                                                |
+| Tidal currents: lowest speed made good (kn)                                                                                     | 1              | The speed along a leg is never taken below this once a foul current is applied.                                                                                                                                                                      |
 | Keep forecasts for (minutes)                                                                                                    | 60             |                                                                                                                                                                                                                                                      |
 | Wind forecast model (Open-Meteo)                                                                                                | `gfs_seamless` | Any Open-Meteo forecast model name.                                                                                                                                                                                                                  |
 | Allow drawing an assessed departure on the chart                                                                                | off            | Lets **Show on chart** write notes and regions to Freeboard-SK. It draws one departure at a time, and drawing again replaces the route's earlier notes. **Clear from chart** works even with this off. Nothing is drawn unless you press the button. |
@@ -171,6 +175,16 @@ Without it, or when it has no active polar, assessments still run. The boat sail
 
 If you have a polar file, import it once in Polar Management with its "Jieter" import, which reads a semicolon-separated table (a header row of wind speeds in knots, then one row per wind angle in degrees with the boat speeds). It can also look up a polar by boat model, or import Expedition and TimeZero files. Make the polar active there; nothing is set up in Route Comfort.
 
+## Tidal currents
+
+Tidal currents come from the **tidal-currents** plugin, which this plugin recommends but does not require. It matters on coastal passages and in tidal straits, where the stream is a large part of the boat's speed; offshore, with no station nearby, nothing changes. Route Comfort reads predictions from it while it times a passage. For each segment it uses the nearest current station within range of the segment's midpoint (2 nm by default), and applies the current at the time the boat reaches it. The segment's notes give the current, the station and how far away it is, and the speed through the water and made good.
+
+The current changes only the timing: the speed along each leg, and so each arrival time. It is applied to sailed legs and to motored ones, and a foul current never takes the speed below the lowest speed made good in the settings. The wind and waves are not adjusted for it; see [Limitations](#limitations).
+
+Without the plugin, or when no station is in range, assessments run as before. The timing ignores the tide, and the report says nothing about it. If the plugin is running but a station list or timeline can't be read, the report carries a warning and those segments are timed without a current.
+
+Routes from other plugins that put routes into Signal K, such as `weather-router-plus`, appear in the server's routes like any other, so you can pick them in **Compare routes**. Nothing in this plugin is specific to them.
+
 ## Signal K data and privacy
 
 **Reads:**
@@ -178,6 +192,7 @@ If you have a polar file, import it once in Polar Management with its "Jieter" i
 - Routes, from the Resources API.
 - The boat's position (`navigation.position`) and the active route (the Course API, read only), for **From here** and **Compare routes**.
 - The boat's active polar, from Polar Management's service, when that plugin is installed.
+- Tidal current predictions, from the tidal-currents plugin's service, when that plugin is running.
 - The boat's design data, where present: `design.length`, `design.beam`, `design.draft`, `design.displacement`, `design.keel`, `design.hullType`.
 
 **Writes:**
@@ -206,7 +221,7 @@ The advisory line on every assessment names each model and its run time, or says
 
 What it doesn't do yet, so you know where to look elsewhere:
 
-- **No currents.** Passage timing uses your polar (from Polar Management) or the fallback speed only, and gives one arrival time with no spread.
+- **Currents only near tide stations, and the wind is taken over the ground, not over the water.** A current is applied only where the tidal-currents plugin has a station within range of the segment, and the forecast wind is not corrected for the boat's motion through the water. A current is read only inside the forecast window, so a passage slowed past the window's end loses its current for the late segments, as it loses its forecast. Timing still gives one arrival time with no spread.
 - **One forecast provider.** Forecasts come from Open-Meteo, online, when you assess. There's no Signal K Weather API source and no offline GRIB.
 - **Reefing doesn't change speed.** The sail plan is advice on top of the timing, not fed back into it.
 - **No slatting.** Light air with a leftover swell, where the sails stop damping the roll, isn't rated.
