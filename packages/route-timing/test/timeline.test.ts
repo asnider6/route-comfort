@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   wrapPi,
   type ConditionsLookup,
@@ -15,6 +15,7 @@ import {
 import { tableSpeedModel } from "./support/tablePolar";
 import { segmentRoute, type Segment } from "../src/segment";
 import { buildTimeline, type SailingParams } from "../src/timeline";
+import type { CurrentInput, CurrentLookup, CurrentReading, CurrentSource } from "../src/current";
 
 const polarModel = tableSpeedModel(readFileSync(join(__dirname, "./fixtures/polars/test.csv"), "utf8"));
 const params: SailingParams = { speedModel: polarModel, fallbackSpeedMps: knToMps(5), minSailSpeedMps: knToMps(3) };
@@ -255,5 +256,137 @@ describe("buildTimeline: a speed model that failed", () => {
   it("keeps the polar wording when the model gives no reason", () => {
     const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), { ...params, speedModel: failed });
     expect(s?.notes[0]).toMatch(/^Polar gives 0\.0 kn/);
+  });
+});
+
+describe("buildTimeline: currents", () => {
+  const north = 0;
+  const east = Math.PI / 2;
+  const south = Math.PI;
+  const pointWilson: CurrentSource = { stationId: "pw", stationName: "Point Wilson", distanceM: nmToM(0.6), estimated: false };
+  const reading = (setRad: number, driftKn: number, source: CurrentSource = pointWilson): CurrentReading => ({
+    setRad,
+    driftMps: knToMps(driftKn),
+    source,
+  });
+  const currentAt = (setRad: number, driftKn: number, source: CurrentSource = pointWilson): CurrentInput => ({
+    lookup: () => reading(setRad, driftKn, source),
+    minHeadwayMps: knToMps(1),
+  });
+  const alongKn = (s: { alongLegSpeedMps: number } | undefined): number => mpsToKn(s?.alongLegSpeedMps ?? NaN);
+
+  it("adds a current setting along the leg to a beam reach", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, currentAt(north, 2));
+    expect(s?.mode).toBe("direct");
+    expect(alongKn(s)).toBeCloseTo(8.9, 6);
+    expect(s?.current?.source.stationName).toBe("Point Wilson");
+    expect(((s?.endMs ?? 0) - T0) / HOUR).toBeCloseTo(5 / 8.9, 6);
+  });
+
+  it("subtracts a current setting against the leg", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, currentAt(south, 2));
+    expect(alongKn(s)).toBeCloseTo(4.9, 6);
+  });
+
+  it("crabs into a cross current on a beam reach", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, currentAt(east, 3));
+    expect(alongKn(s)).toBeCloseTo(Math.sqrt(6.9 ** 2 - 9), 6);
+  });
+
+  it("explains the current in the note, with the numbers", () => {
+    const [against] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, currentAt(south, 2));
+    const note = against?.notes.join(" ") ?? "";
+    expect(note).toContain("2.0 kn");
+    expect(note).toContain("against");
+    expect(note).toContain("Point Wilson");
+    expect(note).toContain("0.6 nm");
+    expect(note).toContain("6.9 kn through the water");
+    expect(note).toContain("4.9 kn made good");
+    expect(note).toContain("predicted");
+    expect(note).not.toContain("estimated");
+    const [withIt] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, currentAt(north, 2));
+    expect(withIt?.notes.join(" ")).toMatch(/\bwith\b/);
+    expect(withIt?.notes.join(" ")).not.toContain("against");
+    const [across] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, currentAt(east, 3));
+    expect(across?.notes.join(" ")).toContain("across");
+  });
+
+  it("says estimated when the current station is not a prediction for this spot", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, currentAt(north, 2, { ...pointWilson, estimated: true }));
+    expect(s?.notes.join(" ")).toContain("estimated");
+    expect(s?.notes.join(" ")).not.toContain("predicted");
+  });
+
+  it("keeps the existing notes ahead of the current note", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), { ...params, speedModel: null }, currentAt(north, 1));
+    expect(s?.notes[0]).toBe("No polar: fixed 5.0 kn");
+    expect(s?.notes).toHaveLength(2);
+  });
+
+  it("adds the along-leg current to the speed made good while tacking and keeps both tacks", () => {
+    const [plain] = buildTimeline(northLeg(5), T0, constant(wind(10, 0)), params);
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 0)), params, currentAt(south, 1));
+    expect(plain ? alongKn(plain) : NaN).toBeCloseTo(4.1, 2);
+    expect(alongKn(s)).toBeCloseTo(3.1, 2);
+    expect(s?.mode).toBe("tacking");
+    expect(s?.options).toEqual(plain?.options);
+    expect(s?.notes.join(" ")).toContain("5.8 kn through the water");
+  });
+
+  it("never turns tacking into direct, however strongly the current sets with the boat", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 0)), params, currentAt(north, 5));
+    expect(s?.mode).toBe("tacking");
+    expect(s?.options).toHaveLength(2);
+    expect(alongKn(s)).toBeCloseTo(9.1, 2);
+  });
+
+  it("adds the current to the fixed motoring speed", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), { ...params, speedModel: null }, currentAt(north, 1));
+    expect(s?.mode).toBe("motoring");
+    expect(alongKn(s)).toBeCloseTo(6, 6);
+    expect(s?.notes.join(" ")).toContain("5.0 kn through the water");
+    expect(s?.notes.join(" ")).toContain("6.0 kn made good");
+  });
+
+  it("floors the speed when the current is nearly as fast as the boat, and says so with both numbers", () => {
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), { ...params, speedModel: null }, currentAt(south, 4.5));
+    expect(alongKn(s)).toBeCloseTo(1, 6);
+    const note = s?.notes.join(" ") ?? "";
+    expect(note).toContain("floored");
+    expect(note).toContain("5.0 kn through the water");
+    expect(note).toContain("4.5 kn");
+  });
+
+  it("does not read the current for a segment with no forecast", () => {
+    const lookup = vi.fn<CurrentLookup>(() => reading(north, 2));
+    const [s] = buildTimeline(northLeg(5), T0, () => undefined, params, { lookup, minHeadwayMps: knToMps(1) });
+    expect(s?.mode).toBe("noForecast");
+    expect(s ? "current" in s : true).toBe(false);
+    expect(lookup).not.toHaveBeenCalled();
+  });
+
+  it("reads the current at the start for the estimate and at the midpoint time for the plan", () => {
+    const lookup = vi.fn<CurrentLookup>((_pos, timeMs) => reading(north, timeMs < T0 + 10 * 60_000 ? 0 : 2));
+    const [s] = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, { lookup, minHeadwayMps: knToMps(1) });
+    const midMs = T0 + (5 / 6.9 / 2) * HOUR;
+    expect(lookup.mock.calls.map((c) => c[1])).toHaveLength(2);
+    expect(lookup.mock.calls[0]?.[1]).toBe(T0);
+    expect(Math.abs((lookup.mock.calls[1]?.[1] ?? NaN) - midMs)).toBeLessThan(1000);
+    expect(alongKn(s)).toBeCloseTo(8.9, 6);
+    expect(s?.current?.driftMps).toBeCloseTo(knToMps(2), 9);
+    expect(Math.abs((s?.lookupMs ?? NaN) - midMs)).toBeLessThan(1000);
+  });
+
+  it("leaves the segment exactly as without currents when the current has no answer for that time", () => {
+    const plain = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params);
+    const outside = buildTimeline(northLeg(5), T0, constant(wind(10, 90)), params, { lookup: () => undefined, minHeadwayMps: knToMps(1) });
+    expect(outside).toEqual(plain);
+    expect(outside[0] ? "current" in outside[0] : true).toBe(false);
+  });
+
+  it("chains the made-good speed into the next segment's start time", () => {
+    const [a, b] = buildTimeline(northLeg(10), T0, constant(wind(10, 90)), params, currentAt(north, 2));
+    expect(b?.startMs).toBe(a?.endMs);
+    expect(((a?.endMs ?? 0) - T0) / HOUR).toBeCloseTo(5 / 8.9, 6);
   });
 });

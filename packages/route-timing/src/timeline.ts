@@ -15,6 +15,7 @@ import {
 } from "@route-comfort/kernel";
 import type { BoatSpeedModel } from "./speedModel";
 import type { Segment } from "./segment";
+import { madeGoodWithCurrent, type CurrentInput, type CurrentReading, type MadeGood } from "./current";
 
 export type { SailedOption, SegmentMode };
 
@@ -35,6 +36,8 @@ export interface TimedSegment {
   alongLegSpeedMps: number;
   options: SailedOption[];
   notes: string[];
+  /** The tidal current that was applied to alongLegSpeedMps; absent when none applied. */
+  current?: CurrentReading;
 }
 
 interface Plan {
@@ -42,6 +45,7 @@ interface Plan {
   alongLegSpeedMps: number;
   options: SailedOption[];
   notes: string[];
+  current?: CurrentReading;
 }
 
 const kn = (mps: number): string => `${mpsToKn(mps).toFixed(1)} kn`;
@@ -148,6 +152,45 @@ function planSegment(segment: Segment, c: PointConditions, params: SailingParams
   };
 }
 
+const NM_PER_M = 1 / 1852;
+
+/** Across when the cross component is bigger than the along component; otherwise with or against by the sign of the along component. */
+const currentDirection = ({ alongCurrentMps, acrossCurrentMps }: MadeGood): "with" | "against" | "across" => {
+  if (Math.abs(alongCurrentMps) < Math.abs(acrossCurrentMps)) return "across";
+  return alongCurrentMps >= 0 ? "with" : "against";
+};
+
+const currentNote = (current: CurrentReading, throughWaterMps: number, madeGood: MadeGood): string => {
+  const { source } = current;
+  const where = `${source.stationName}, ${(source.distanceM * NM_PER_M).toFixed(1)} nm away`;
+  const kind = source.estimated ? "estimated" : "predicted";
+  const speeds = `${kn(throughWaterMps)} through the water`;
+  const floorNote = madeGood.floored
+    ? `, floored at ${kn(madeGood.alongLegMps)} made good (${speeds} against ${kn(current.driftMps)} of current)`
+    : `, ${kn(madeGood.alongLegMps)} made good`;
+  return `Current ${kn(current.driftMps)} ${currentDirection(madeGood)} the leg (${kind}, ${where}): ${speeds}${floorNote}`;
+};
+
+/** Adds the current to a plan's speed along the leg; the sailed options stay as they are. */
+function applyCurrent(segment: Segment, plan: Plan, current: CurrentReading | undefined, minHeadwayMps: number): Plan {
+  if (current === undefined || plan.mode === "noForecast") return plan;
+  const throughWaterMps = plan.options[0]?.boatSpeedMps ?? plan.alongLegSpeedMps;
+  const madeGood = madeGoodWithCurrent({
+    kind: plan.mode === "direct" || plan.mode === "motoring" ? "held" : "tacked",
+    throughWaterMps,
+    sailedAlongLegMps: plan.alongLegSpeedMps,
+    legBearingRad: segment.bearingRad,
+    current,
+    minHeadwayMps,
+  });
+  return {
+    ...plan,
+    alongLegSpeedMps: madeGood.alongLegMps,
+    notes: [...plan.notes, currentNote(current, throughWaterMps, madeGood)],
+    current,
+  };
+}
+
 const hasWind = (c: PointConditions): boolean =>
   c.twsMps !== null && c.twdRad !== null && Number.isFinite(c.twsMps) && Number.isFinite(c.twdRad);
 
@@ -165,8 +208,9 @@ export function buildTimeline(
   segments: Segment[],
   departureMs: number,
   rawLookup: ConditionsLookup,
-  params: SailingParams,
+  ...rest: readonly [params: SailingParams, currents?: CurrentInput]
 ): TimedSegment[] {
+  const [params, currents] = rest;
   const lookup: ConditionsLookup = (pos, timeMs) => {
     const c = rawLookup(pos, timeMs);
     return c !== undefined && hasWind(c) ? c : undefined;
@@ -190,11 +234,15 @@ export function buildTimeline(
       };
       return { segment, startMs, endMs: startMs + durationMs(plan.alongLegSpeedMps), lookupMs: startMs, conditions: undefined, ...plan };
     }
-    // One fixed-point pass: estimate the speed, then re-read the forecast at the midpoint time.
-    const estimate = planSegment(segment, atStart, params);
+    const planAt = (c: PointConditions, timeMs: number): Plan =>
+      currents === undefined
+        ? planSegment(segment, c, params)
+        : applyCurrent(segment, planSegment(segment, c, params), currents.lookup(segment.mid, timeMs), currents.minHeadwayMps);
+    // One fixed-point pass: estimate the speed, then re-read the forecast and the current at the midpoint time.
+    const estimate = planAt(atStart, startMs);
     const midMs = startMs + durationMs(estimate.alongLegSpeedMps) / 2;
     const atMid = lookup(segment.mid, midMs);
-    const plan = atMid === undefined ? estimate : planSegment(segment, atMid, params);
+    const plan = atMid === undefined ? estimate : planAt(atMid, midMs);
     return {
       segment,
       startMs,
