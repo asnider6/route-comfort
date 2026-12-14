@@ -1,6 +1,6 @@
 # signalk-route-comfort
 
-[![verify](https://github.com/asnider6/signalk-route-comfort/actions/workflows/verify.yml/badge.svg)](https://github.com/asnider6/signalk-route-comfort/actions/workflows/verify.yml)
+[![verify](https://github.com/asnider6/route-comfort/actions/workflows/verify.yml/badge.svg)](https://github.com/asnider6/route-comfort/actions/workflows/verify.yml)
 
 A [Signal K](https://signalk.org) server plugin that reads the sea along a route you drew in Freeboard-SK and answers two questions before you go: **is any of it dangerous for this boat, and which route and departure time fit the limits you set for this trip?**
 
@@ -67,11 +67,11 @@ How it gets there:
 The plugin isn't published to the Signal K App Store. Install it from source on the machine running the server:
 
 ```sh
-git clone https://github.com/asnider6/signalk-route-comfort.git
-cd signalk-route-comfort
+git clone https://github.com/asnider6/route-comfort.git
+cd route-comfort
 pnpm install
 pnpm build
-cd ~/.signalk && npm install /path/to/signalk-route-comfort/apps/signalk-route-comfort
+cd ~/.signalk && npm install /path/to/route-comfort/apps/signalk-route-comfort
 ```
 
 Then restart the Signal K server.
@@ -401,7 +401,7 @@ I wrote this with Claude Code as a pair programmer. I set the goals and made the
 
 ## Issues
 
-Bugs and ideas: [GitHub issues](https://github.com/asnider6/signalk-route-comfort/issues).
+Bugs and ideas: [GitHub issues](https://github.com/asnider6/route-comfort/issues).
 
 ## License
 

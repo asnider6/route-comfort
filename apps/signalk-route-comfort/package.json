@@ -7,8 +7,10 @@
   "author": "asnider6",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asnider6/signalk-route-comfort.git"
+    "url": "git+https://github.com/asnider6/route-comfort.git",
+    "directory": "apps/signalk-route-comfort"
   },
+  "bugs": "https://github.com/asnider6/route-comfort/issues",
   "main": "dist/index.js",
   "files": [
     "dist",
