@@ -1,6 +1,6 @@
 # signalk-route-comfort
 
-[![verify](https://github.com/asnider6/route-comfort/actions/workflows/verify.yml/badge.svg)](https://github.com/asnider6/route-comfort/actions/workflows/verify.yml)
+[![ci](https://github.com/asnider6/route-comfort/actions/workflows/ci.yml/badge.svg)](https://github.com/asnider6/route-comfort/actions/workflows/ci.yml)
 
 A [Signal K](https://signalk.org) server plugin that reads the sea along a route you drew in Freeboard-SK and answers two questions before you go: **is any of it dangerous for this boat, and which route and departure time fit the limits you set for this trip?**
 
