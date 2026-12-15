@@ -5,6 +5,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 3
     cooldown:
       default-days: 7
     groups:
@@ -15,8 +16,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 3
     cooldown:
       default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
     groups:
       dependencies:
         update-types: [minor, patch]
