@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@route-comfort/kernel": "workspace:*",
-    "suncalc": "~1.9.0"
+    "suncalc": "~2.1.4"
   },
   "devDependencies": {
     "@types/suncalc": "^1.9.2"
