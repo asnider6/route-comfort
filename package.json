@@ -19,7 +19,7 @@
     "check:pack": "pnpm --filter signalk-route-comfort check-pack"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.0",
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^22.20.7",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
